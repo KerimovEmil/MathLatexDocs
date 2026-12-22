@@ -1,0 +1,476 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{The Laplace Transform}\\[4pt]\large Elementary Transforms, Shifting and Scaling Properties, Convolution, and Applications}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Definition and Elementary Transforms}\label{lt:sec:definition-elementary}
+% ==============================================================================
+
+\begin{definition}[Laplace Transform]\label{lt:def:laplace}
+Let $f : [0, \infty) \to \R$ (or $\C$) be a function such that the improper integral below converges. The \emph{Laplace transform} of $f$, denoted $\Lop\{f(t)\}$ or $F(s)$, is defined by
+\[
+  \Lop\{f(t)\} = \int_{0}^{\infty} f(t)\, e^{-st} \dd t = F(s).
+\]
+\end{definition}
+
+\begin{proposition}[Linearity of the Laplace Transform]\label{lt:prop:linearity}
+By the linearity of integration, whenever $\Lop\{f(t)\}$ and $\Lop\{g(t)\}$ exist and $k$ is a constant,
+\begin{align*}
+  \Lop\{f(t) + g(t)\} &= \Lop\{f(t)\} + \Lop\{g(t)\}, \\
+  \Lop\{k\, f(t)\} &= k\, \Lop\{f(t)\}.
+\end{align*}
+\end{proposition}
+
+\begin{theorem}[Exponential and Constant Functions]\label{lt:thm:exp}
+For any $a \in \R$ and $s > a$,
+\[
+  \Lop\{e^{at}\} = \frac{1}{s - a}.
+\]
+In particular, setting $a = 0$, for $s > 0$,
+\[
+  \Lop\{1\} = \frac{1}{s}.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lt:def:laplace},
+\[
+  \Lop\{e^{at}\}
+  = \int_{0}^{\infty} e^{at}\, e^{-st} \dd t
+  = \int_{0}^{\infty} e^{(a-s)t} \dd t.
+\]
+If $s > a$, then $a - s < 0$, so $e^{(a-s)t} \to 0$ as $t \to \infty$, and therefore
+\[
+  \Lop\{e^{at}\}
+  = \left. \frac{1}{a - s}\, e^{(a-s)t} \right|_{0}^{\infty}
+  = 0 - \frac{1}{a - s}
+  = \frac{1}{s - a}.
+\]
+Setting $a = 0$ immediately gives $\Lop\{1\} = \frac{1}{s}$ for $s > 0$.
+\end{proof}
+
+\begin{theorem}[Power Functions]\label{lt:thm:power}
+For any $p > -1$ and $s > 0$,
+\[
+  \Lop\{t^p\} = \frac{\Gamma(p+1)}{s^{p+1}},
+\]
+where $\Gamma$ denotes \extref{gf:sec:definition}{the Gamma function}.
+\end{theorem}
+
+\begin{proof}
+For $s > 0$, rewriting $t^p$ in terms of the scaled variable $st$ gives
+\begin{align*}
+  \Lop\{t^p\}
+  = \int_{0}^{\infty} e^{-st}\, t^p \dd t
+  &= \int_{0}^{\infty} e^{-st}\, \frac{(st)^{p+1-1}}{s^{p+1-1}} \dd t \\
+  &= \frac{1}{s^{p+1}} \int_{0}^{\infty} e^{-st}\, (st)^{(p+1)-1} \dd(st)
+  = \frac{\Gamma(p+1)}{s^{p+1}},
+\end{align*}
+where the last step uses the integral definition $\Gamma(z) = \int_{0}^{\infty} e^{-u} u^{z-1} \dd u$ from \extref{gf:sec:definition}{the Gamma function} with $u = st$ and $z = p + 1 > 0$.
+\end{proof}
+
+\begin{example}[Specific Power Functions]\label{lt:ex:power-examples}
+Applying \cref{lt:thm:power} for $s > 0$:
+\begin{itemize}
+  \item If $p = 4$, then
+  \[
+    \Lop\{t^4\} = \frac{\Gamma(5)}{s^5} = \frac{4!}{s^5}.
+  \]
+  \item If $p = \frac{1}{2}$, recall from \extref{gf:sec:definition}{the Gamma function} that $\Gamma(a+1) = a\,\Gamma(a)$ and $\Gamma\!\left(\frac{1}{2}\right) = \sqrt{\pi}$, so $\Gamma\!\left(\frac{3}{2}\right) = \frac{1}{2}\Gamma\!\left(\frac{1}{2}\right) = \frac{\sqrt{\pi}}{2}$. Hence,
+  \[
+    \Lop\{\sqrt{t}\} = \frac{\Gamma\!\left(1 + \frac{1}{2}\right)}{s^{3/2}} = \frac{\sqrt{\pi}}{2\, s^{3/2}}.
+  \]
+\end{itemize}
+\end{example}
+
+\begin{theorem}[Laplace Transform of $\sin(at)$]\label{lt:thm:sin}
+For any $a \in \R$ and $s > 0$,
+\[
+  \Lop\{\sin(at)\} = \frac{a}{s^2 + a^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+We integrate by parts using $\int u' v = u v - \int u v'$. First, set
+\[
+  u' = e^{-st}, \quad u = -\frac{1}{s} e^{-st},
+  \qquad
+  v = \sin(at), \quad v' = a\cos(at).
+\]
+For $s > 0$, since $|\sin(at)| \le 1$ and $e^{-st} \to 0$ as $t \to \infty$, we obtain
+\begin{align}
+  \Lop\{\sin(at)\}
+  &= \int_{0}^{\infty} \sin(at)\, e^{-st} \dd t \nonumber \\
+  &= \left. -\frac{\sin(at)}{s}\, e^{-st} \right|_{0}^{\infty}
+     + \frac{a}{s} \int_{0}^{\infty} e^{-st} \cos(at) \dd t \nonumber \\
+  &= \frac{a}{s} \int_{0}^{\infty} e^{-st} \cos(at) \dd t
+  = \frac{a}{s}\, \Lop\{\cos(at)\}. \label{lt:eq:sin-cos-relation}
+\end{align}
+Applying integration by parts a second time to $\int_{0}^{\infty} e^{-st} \cos(at) \dd t$, with
+\[
+  u' = e^{-st}, \quad u = -\frac{1}{s} e^{-st},
+  \qquad
+  v = \cos(at), \quad v' = -a\sin(at),
+\]
+yields
+\begin{align*}
+  \Lop\{\sin(at)\}
+  &= \frac{a}{s}\left[ \left. -\frac{\cos(at)}{s}\, e^{-st} \right|_{0}^{\infty}
+     - \frac{a}{s} \int_{0}^{\infty} e^{-st} \sin(at) \dd t \right] \\
+  &= \frac{a}{s}\left( \frac{1}{s} - \frac{a}{s}\,\Lop\{\sin(at)\} \right)
+  = \frac{a}{s^2} - \frac{a^2}{s^2}\,\Lop\{\sin(at)\}.
+\end{align*}
+Collecting the $\Lop\{\sin(at)\}$ terms on the left-hand side,
+\[
+  \Lop\{\sin(at)\}\left(1 + \frac{a^2}{s^2}\right) = \frac{a}{s^2}
+  \implies
+  \Lop\{\sin(at)\} = \frac{a}{s^2\left(1 + \frac{a^2}{s^2}\right)} = \frac{a}{s^2 + a^2}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Laplace Transform of $\cos(at)$]\label{lt:thm:cos}
+For any $a \in \R$ and $s > 0$,
+\[
+  \Lop\{\cos(at)\} = \frac{s}{s^2 + a^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+If $a \neq 0$, then by \eqref{lt:eq:sin-cos-relation} and \cref{lt:thm:sin},
+\[
+  \Lop\{\cos(at)\} = \frac{s}{a}\,\Lop\{\sin(at)\} = \frac{s}{a} \cdot \frac{a}{s^2 + a^2} = \frac{s}{s^2 + a^2}.
+\]
+If $a = 0$, then $\cos(0) = 1$, and by \cref{lt:thm:exp}, $\Lop\{1\} = \frac{1}{s} = \frac{s}{s^2 + 0^2}$.
+\end{proof}
+
+% ==============================================================================
+\section{Step Functions, Shifting Theorems, and Scaling}\label{lt:sec:shifting-scaling}
+% ==============================================================================
+
+\begin{definition}[Heaviside Step Function]\label{lt:def:heaviside}
+For any $c \in \R$, the \emph{Heaviside step function} $u_c(t) = H(t - c)$ is defined by
+\[
+  u_c(t) = H(t - c) =
+  \begin{cases}
+    0, & t < c, \\
+    1, & t \ge c.
+  \end{cases}
+\]
+\end{definition}
+
+\begin{proposition}[Laplace Transform of the Heaviside Function]\label{lt:prop:heaviside}
+For $c > 0$ (and also $c = 0$) and $s > 0$,
+\[
+  \Lop\{u_c(t)\} = \frac{e^{-sc}}{s}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $u_c(t) = 0$ on $[0, c)$ and $u_c(t) = 1$ on $[c, \infty)$,
+\begin{align*}
+  \Lop\{u_c(t)\}
+  &= \int_{0}^{\infty} u_c(t)\, e^{-st} \dd t
+  = \int_{c}^{\infty} e^{-st} \dd t \\
+  &= \left. -\frac{1}{s}\, e^{-st} \right|_{c}^{\infty}
+  = 0 - \left(-\frac{e^{-sc}}{s}\right)
+  = \frac{e^{-sc}}{s}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Time-Shifting Theorem]\label{lt:thm:time-shift}
+Let $c > 0$ and define the shifted function
+\[
+  g(t) = u_c(t)\, f(t - c) =
+  \begin{cases}
+    0, & t < c, \\
+    f(t - c), & t \ge c.
+  \end{cases}
+\]
+If $F(s) = \Lop\{f(t)\}$ exists, then
+\[
+  \Lop\{u_c(t)\, f(t - c)\} = e^{-sc}\, \Lop\{f(t)\} = e^{-sc}\, F(s).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lt:def:heaviside},
+\[
+  \Lop\{u_c(t)\, f(t - c)\}
+  = \int_{0}^{\infty} u_c(t)\, f(t - c)\, e^{-st} \dd t
+  = \int_{c}^{\infty} f(t - c)\, e^{-st} \dd t.
+\]
+Substitute $\tau = t - c$, so $t = \tau + c$ and $\dd t = \dd\tau$ (with $\tau = 0$ when $t = c$ and $\tau \to \infty$ as $t \to \infty$):
+\begin{align*}
+  \Lop\{u_c(t)\, f(t - c)\}
+  &= \int_{0}^{\infty} f(\tau)\, e^{-s(\tau + c)} \dd\tau \\
+  &= e^{-sc} \int_{0}^{\infty} f(\tau)\, e^{-s\tau} \dd\tau
+  = e^{-sc}\, \Lop\{f(t)\}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Frequency-Shifting Theorem]\label{lt:thm:freq-shift}
+If $F(s) = \Lop\{f(t)\}$ exists for $s > s_0$, then for any $c \in \R$ and $s > s_0 + c$,
+\[
+  \Lop\{e^{ct}\, f(t)\} = F(s - c).
+\]
+\end{theorem}
+
+\begin{proof}
+Using \cref{lt:def:laplace},
+\[
+  \Lop\{e^{ct}\, f(t)\}
+  = \int_{0}^{\infty} f(t)\, e^{ct}\, e^{-st} \dd t
+  = \int_{0}^{\infty} f(t)\, e^{-(s - c)t} \dd t.
+\]
+Setting $p = s - c$, this becomes
+\[
+  \Lop\{e^{ct}\, f(t)\}
+  = \int_{0}^{\infty} f(t)\, e^{-pt} \dd t
+  = F(p) = F(s - c). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Scaling Property]\label{lt:thm:scaling}
+If $F(s) = \Lop\{f(t)\}$ exists and $a > 0$, then
+\[
+  \Lop\!\left\{f\!\left(\frac{t}{a}\right)\right\} = a\, F(as),
+\]
+or equivalently, replacing $a$ by $1/a$,
+\[
+  \Lop\{f(at)\} = \frac{1}{a}\, F\!\left(\frac{s}{a}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lt:def:laplace},
+\[
+  \Lop\!\left\{f\!\left(\frac{t}{a}\right)\right\}
+  = \int_{0}^{\infty} e^{-st}\, f\!\left(\frac{t}{a}\right) \dd t.
+\]
+Make the substitution $u = \frac{t}{a}$, so $t = au$ and $\dd t = a \dd u$. Since $a > 0$, the limits of integration remain $0$ to $\infty$:
+\[
+  \Lop\!\left\{f\!\left(\frac{t}{a}\right)\right\}
+  = \int_{0}^{\infty} e^{-(au)s}\, a\, f(u) \dd u
+  = a \int_{0}^{\infty} e^{-u(as)}\, f(u) \dd u
+  = a\, F(as). \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Laplace Transform of the Shifted Dirac Delta Function]\label{lt:prop:dirac-delta}
+Recall \extref{dd:def:dirac-delta}{the Dirac delta function} $\delta(t)$, which satisfies $\delta(t - t_0) = 0$ for $t \neq t_0$ and $\int_{-\infty}^{\infty} \delta(t - t_0) \dd t = 1$, and therefore acts as an evaluation functional on continuous functions $f \mapsto f(t_0)$ via the sifting property:
+\[
+  \int_{-\infty}^{\infty} f(t)\, \delta(t - t_0) \dd t
+  = \int_{-\infty}^{\infty} f(t_0)\, \delta(t - t_0) \dd t
+  = f(t_0) \int_{-\infty}^{\infty} \delta(t - t_0) \dd t
+  = f(t_0).
+\]
+Consequently, the Laplace transform of the shifted Dirac delta function $\delta(t - t_0)$ is
+\[
+  \Lop\{\delta(t - t_0)\} =
+  \begin{cases}
+    e^{-s t_0}, & t_0 > 0, \\
+    0, & t_0 < 0.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Applying the sifting property to the integral $\Lop\{\delta(t - t_0)\} = \int_{0}^{\infty} \delta(t - t_0)\, e^{-st} \dd t$: if $t_0 > 0$, the impulse lies inside the integration domain $(0, \infty)$, yielding $e^{-s t_0}$; if $t_0 < 0$, the impulse lies outside $[0, \infty)$ where $\delta(t - t_0) = 0$, yielding $0$.
+\end{proof}
+
+% ==============================================================================
+\section{The Convolution Theorem}\label{lt:sec:convolution}
+% ==============================================================================
+
+\begin{definition}[Convolution]\label{lt:def:convolution}
+For two functions $f, g$ defined on $[0, \infty)$, their \emph{convolution} $f * g$ is defined for $t \ge 0$ by
+\[
+  (f * g)(t) = \int_{0}^{t} f(\tau)\, g(t - \tau) \dd\tau.
+\]
+Convolution is commutative, i.e., $(f * g)(t) = (g * f)(t)$. Indeed, substituting $u = t - \tau$ ($\dd u = -\dd\tau$, with $\tau = 0 \implies u = t$ and $\tau = t \implies u = 0$) gives
+\[
+  (f * g)(t)
+  = \int_{t}^{0} f(t - u)\, g(u)(-\dd u)
+  = \int_{0}^{t} g(u)\, f(t - u) \dd u
+  = (g * f)(t).
+\]
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % Shaded integration region 0 <= tau <= t
+  \fill[blue!10] (0,0) -- (3.2,0) -- (3.2,3.2) -- cycle;
+  % Axes
+  \draw[->, thick] (0,0) -- (3.7,0) node[right] {$t$};
+  \draw[->, thick] (0,0) -- (0,3.5) node[above] {$\tau$};
+  % Line tau = t
+  \draw[thick, blue!70!black] (0,0) -- (3.2,3.2) node[above right, black] {$\tau = t$};
+  % Horizontal integration strips (fixed tau, t from tau to infinity)
+  \draw[->, >=stealth, red!70!black] (0.5,0.5) -- (1.4,0.5);
+  \draw[->, >=stealth, red!70!black] (1.1,1.1) -- (2.0,1.1);
+  \draw[->, >=stealth, red!70!black] (1.7,1.7) -- (2.6,1.7);
+  \draw[->, >=stealth, red!70!black] (2.3,2.3) -- (3.2,2.3);
+  \node[align=center, font=\footnotesize] at (2.35, 0.85) {$0 \le \tau \le t < \infty$};
+\end{tikzpicture}
+\caption{Region of integration $\{(\tau, t) : 0 \le \tau \le t < \infty\}$ for the Convolution Theorem. Arrows indicate integrating first over $t \in [\tau, \infty)$ for fixed $\tau \ge 0$.}
+\label{lt:fig:convolution-region}
+\end{figure}
+
+\begin{theorem}[Convolution Theorem]\label{lt:thm:convolution}
+Let $F(s) = \Lop\{f(t)\}$ and $G(s) = \Lop\{g(t)\}$ converge absolutely for $\operatorname{Re}(s) > s_0$. Then
+\[
+  \Lop\{(f * g)(t)\} = F(s)\, G(s),
+\]
+or equivalently,
+\[
+  \Lop^{-1}\{F(s)\, G(s)\} = (f * g)(t) = \int_{0}^{t} f(\tau)\, g(t - \tau) \dd\tau.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{lt:def:laplace,lt:def:convolution},
+\[
+  \Lop\{(f * g)(t)\}
+  = \int_{0}^{\infty} e^{-st} \left( \int_{0}^{t} f(\tau)\, g(t - \tau) \dd\tau \right) \dd t.
+\]
+The double integral is taken over the wedge $\{(\tau, t) : 0 \le \tau \le t < \infty\}$ shown in \cref{lt:fig:convolution-region}. Interchanging the order of integration (justified by Fubini's theorem in the region of absolute convergence), we integrate first with respect to $t$ from $\tau$ to $\infty$, and then with respect to $\tau$ from $0$ to $\infty$:
+\[
+  \Lop\{(f * g)(t)\}
+  = \int_{\tau = 0}^{\infty} f(\tau) \left( \int_{t = \tau}^{\infty} e^{-st}\, g(t - \tau) \dd t \right) \dd\tau.
+\]
+In the inner integral, make the substitution $u = t - \tau$, so $t = u + \tau$ and $\dd t = \dd u$ (with $u = 0$ when $t = \tau$):
+\begin{align*}
+  \Lop\{(f * g)(t)\}
+  &= \int_{\tau = 0}^{\infty} f(\tau) \left( \int_{u = 0}^{\infty} e^{-s(u + \tau)}\, g(u) \dd u \right) \dd\tau \\
+  &= \left( \int_{0}^{\infty} f(\tau)\, e^{-s\tau} \dd\tau \right)
+     \left( \int_{0}^{\infty} g(u)\, e^{-su} \dd u \right)
+  = F(s)\, G(s). \qedhere
+\end{align*}
+\end{proof}
+
+% ==============================================================================
+\section{Applications}\label{lt:sec:applications}
+% ==============================================================================
+
+\subsection{Laplace Transforms of \texorpdfstring{$t^p \ln t$}{t\textasciicircum p ln t} and \texorpdfstring{$\ln t$}{ln t}}\label{lt:subsec:ln-t}
+
+\begin{proposition}[Laplace Transform of $t^p \ln t$]\label{lt:prop:tp-ln-t}
+For any $p > -1$ and $s > 0$,
+\[
+  \Lop\{t^p \ln t\}
+  = \int_{0}^{\infty} e^{-st}\, t^p \ln(t) \dd t
+  = \frac{\Gamma'(p+1) - (\ln s)\,\Gamma(p+1)}{s^{p+1}}.
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{lt:thm:power}, for $p > -1$ and $s > 0$,
+\[
+  \int_{0}^{\infty} t^p\, e^{-st} \dd t
+  = \frac{\Gamma(p+1)}{s^{p+1}}
+  = \Gamma(p+1)\, s^{-(p+1)}.
+\]
+Differentiating both sides with respect to $p$ (writing $t^p = e^{p\ln t}$ inside the integral and $s^{-(p+1)} = e^{-(p+1)\ln s}$ on the right-hand side) gives
+\begin{align*}
+  \int_{0}^{\infty} e^{-st}\, e^{p\ln t} \ln(t) \dd t
+  &= \int_{0}^{\infty} e^{-st}\, t^p \ln(t) \dd t \\
+  &= \Gamma'(p+1)\, s^{-(p+1)} + \Gamma(p+1)\, e^{-(p+1)\ln s}(-\ln s) \\
+  &= \Gamma'(p+1)\, s^{-(p+1)} - (\ln s)\,\Gamma(p+1)\, s^{-(p+1)} \\
+  &= \frac{\Gamma'(p+1) - (\ln s)\,\Gamma(p+1)}{s^{p+1}}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Laplace Transform of $\ln t$]\label{lt:thm:ln-t}
+For any $s > 0$,
+\[
+  \Lop\{\ln t\} = -\frac{\gamma + \ln s}{s},
+\]
+where $\gamma$ is the Euler--Mascheroni constant.
+\end{theorem}
+
+\begin{proof}
+Setting $p = 0$ in \cref{lt:prop:tp-ln-t} and using $\Gamma(1) = 1$, we obtain
+\[
+  \Lop\{\ln t\} = \frac{\Gamma'(1) - \ln s}{s}.
+\]
+From \extref{gf:sec:digamma-function}{the Digamma function}, recall that
+\[
+  \psi(n) = \frac{\Gamma'(n)}{\Gamma(n)} = -\gamma + H_{n-1},
+\]
+where $H_k = \sum_{j=1}^{k} \frac{1}{j}$ is the $k$-th harmonic number (with $H_0 = 0$). Evaluating at $n = 1$ gives
+\[
+  \psi(1) = \frac{\Gamma'(1)}{\Gamma(1)} = \Gamma'(1) = -\gamma + H_0 = -\gamma.
+\]
+Substituting $\Gamma'(1) = -\gamma$ yields
+\[
+  \Lop\{\ln t\} = -\frac{\gamma + \ln s}{s}. \qedhere
+\]
+\end{proof}
+
+\subsection{Convolution Proof of the Beta--Gamma Relation}\label{lt:subsec:beta-gamma}
+
+\begin{theorem}[Beta--Gamma Relation via Laplace Convolution]\label{lt:thm:beta-gamma-laplace}
+For all $p, q > 0$, \extref{gf:sec:relation-to-the-beta-function}{the Beta function}
+\[
+  B(p, q) = \int_{0}^{1} u^{p - 1}(1 - u)^{q - 1} \dd u
+\]
+satisfies
+\[
+  B(p, q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p + q)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $f(t) = t^m$ and $g(t) = t^n$ with $m, n > -1$ (in particular, $m, n \in \Z^+$). We compute the convolution $(t^m * t^n)(t)$ in two ways.
+
+\paragraph{Direct computation.}
+By \cref{lt:def:convolution},
+\[
+  (t^m * t^n)(t) = \int_{0}^{t} (t - \tau)^m\, \tau^n \dd\tau.
+\]
+For $t > 0$, make the substitution $u = \frac{t - \tau}{t}$, so $t - \tau = tu$, $\tau = t(1 - u)$, and $\dd u = -\frac{\dd\tau}{t}$ (giving $\dd\tau = -t \dd u$, with $\tau = 0 \implies u = 1$ and $\tau = t \implies u = 0$):
+\begin{align*}
+  (t^m * t^n)(t)
+  &= \int_{1}^{0} (tu)^m \bigl(t(1 - u)\bigr)^n (-t) \dd u \\
+  &= \int_{0}^{1} t^m\, t^n\, t\, u^m (1 - u)^n \dd u \\
+  &= t^{m+n+1} \int_{0}^{1} u^m (1 - u)^n \dd u
+  = t^{m+n+1}\, B(m + 1, n + 1).
+\end{align*}
+
+\paragraph{Via the Laplace transform.}
+Using \cref{lt:thm:power} ($\Lop\{t^p\} = \frac{\Gamma(p+1)}{s^{p+1}}$) and the Convolution Theorem (\cref{lt:thm:convolution}), we have for $s > 0$:
+\begin{align*}
+  \Lop\{t^m * t^n\}
+  &= \frac{\Gamma(m + 1)}{s^{m+1}} \cdot \frac{\Gamma(n + 1)}{s^{n+1}} \\
+  &= \Gamma(m + 1)\,\Gamma(n + 1) \cdot \frac{\Gamma(m + n + 2)}{\Gamma(m + n + 2)} \cdot \frac{1}{s^{m+n+2}} \\
+  &= \frac{\Gamma(m + 1)\,\Gamma(n + 1)}{\Gamma(m + n + 2)} \cdot \frac{\Gamma(m + n + 2)}{s^{m+n+2}} \\
+  &= \frac{\Gamma(m + 1)\,\Gamma(n + 1)}{\Gamma(m + n + 2)}\, \Lop\{t^{m+n+1}\}.
+\end{align*}
+Taking the inverse Laplace transform of both sides (and equating with the direct computation above) gives
+\[
+  (t^m * t^n)(t)
+  = \frac{\Gamma(m + 1)\,\Gamma(n + 1)}{\Gamma(m + n + 2)}\, t^{m+n+1}
+  = t^{m+n+1}\, B(m + 1, n + 1).
+\]
+Cancelling $t^{m+n+1}$ (for $t > 0$) yields
+\[
+  B(m + 1, n + 1) = \frac{\Gamma(m + 1)\,\Gamma(n + 1)}{\Gamma(m + n + 2)}.
+\]
+Re-indexing $p = m + 1 > 0$ and $q = n + 1 > 0$, we conclude that
+\[
+  B(p, q) = \frac{\Gamma(p)\,\Gamma(q)}{\Gamma(p + q)}. \qedhere
+\]
+\end{proof}
+
+\end{document}
