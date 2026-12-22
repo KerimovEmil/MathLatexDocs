@@ -1,4 +1,4 @@
-﻿\documentclass[a4paper]{article}
+\documentclass[a4paper]{article}
 
 \input{preamble}
 
@@ -18,7 +18,7 @@ $$
 = \int_{0}^{\infty} t\sum\limits_{n=1}^{\infty} e^{-n\alpha t}dt
 $$
 
-By the Dominant Convergence Theorem: (Include Reference)
+By the \extref{mt:thm:dct}{Dominated Convergence Theorem}:
 
 $$ \int_{0}^{\infty} t\sum\limits_{n=1}^{\infty} e^{-n\alpha t} dt
 =\sum\limits_{n=1}^{\infty} \int_{0}^{\infty}  te^{-n\alpha t}dt$$
@@ -30,14 +30,14 @@ $$
 =\frac{1}{\alpha^2}\sum\limits_{n=1}^{\infty} \frac{1}{n^2}\Gamma(2)
 $$
 
-Recall $\Gamma(2) = 1! = 1$ (Include Reference)
+Recall $\Gamma(2) = 1! = 1$ (see \extref{gf:sec:relation-to-the-factorial-function}{Gamma Function relation to factorial}).
 
 $$\frac{1}{\alpha^2}\sum\limits_{n=1}^{\infty} \frac{1}{n^2}\Gamma(2)
 =\frac{1}{\alpha^2}\sum\limits_{n=1}^{\infty} \frac{1}{n^2}
 = \frac{1}{\alpha^2} \zeta(2)
 $$
 
-Recall $\zeta(2) = \frac{\pi^2}{6}$ (Include Reference)
+Recall $\zeta(2) = \frac{\pi^2}{6}$ (see \extref{zf:even zeta}{Euler's formula for $\zeta(2)$}).
 
 $$
 =>   \int_{0}^{\infty}\frac{t}{e^{\alpha t}-1}dt

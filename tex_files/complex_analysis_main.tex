@@ -1,0 +1,926 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{Complex Analysis and Residue Calculus}\\[4pt]\large Holomorphic Functions, Cauchy's Integral Theorem and Formula, Contour Integration, and Infinite Series Summation}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Complex Numbers and Coordinates in the Plane}\label{ca:sec:complex-numbers}
+% ==============================================================================
+
+A complex number $z \in \C$ and its complex conjugate $\bar{z}$ are written in Cartesian and polar form as
+\[
+  z = x + iy, \qquad \bar{z} = x - iy, \qquad z = r e^{i\theta},
+\]
+where $r = \sqrt{x^2 + y^2}$, $\theta = \arg(z)$ (with $\tan\theta = y/x$ in the appropriate quadrant), $\operatorname{Re}(z) = x$, $\operatorname{Im}(z) = y$, and Euler's formula reads $e^{i\theta} = \cos\theta + i\sin\theta$.
+
+Solving for $x$ and $y$ in terms of $z$ and $\bar{z}$ gives
+\begin{equation}\label{ca:eq:xy-in-z}
+  x = \frac{z + \bar{z}}{2}, \qquad y = \frac{z - \bar{z}}{2i}.
+\end{equation}
+Thus points in the plane may be specified by either $(x,y)$ or $(z,\bar{z})$. The Jacobian determinant of the coordinate transformation $(z,\bar{z}) \mapsto (x,y)$ has modulus
+\[
+  \left|\det \begin{pmatrix} \dfrac{\partial x}{\partial z} & \dfrac{\partial x}{\partial \bar{z}} \\[8pt] \dfrac{\partial y}{\partial z} & \dfrac{\partial y}{\partial \bar{z}} \end{pmatrix}\right|
+  = \left|\det \begin{pmatrix} \dfrac{1}{2} & \dfrac{1}{2} \\[8pt] \dfrac{1}{2i} & -\dfrac{1}{2i} \end{pmatrix}\right|
+  = \left|-\frac{1}{4i} - \frac{1}{4i}\right|
+  = \left|\frac{i}{2}\right| = \frac{1}{2},
+\]
+so the area element transforms as $\dd x\dd y = \frac{1}{2}|\dd z\dd\bar{z}|$.
+
+Viewing two complex numbers $z_1 = x_1 + iy_1$ and $z_2 = x_2 + iy_2$ as two-dimensional vectors in the $xy$-plane, their dot product and cross product are
+\[
+  z_1 \cdot z_2 = x_1 x_2 + y_1 y_2,
+  \qquad
+  z_1 \times z_2 = \det \begin{pmatrix} \hat{\mathbf{i}} & \hat{\mathbf{j}} & \hat{\mathbf{k}} \\ x_1 & y_1 & 0 \\ x_2 & y_2 & 0 \end{pmatrix} = (x_1 y_2 - x_2 y_1)\,\hat{\mathbf{k}}.
+\]
+Multiplying $\bar{z}_1$ and $z_2$ combines both products into a single complex identity:
+\begin{equation}\label{ca:eq:dot-cross}
+  \bar{z}_1 z_2 = (x_1 - iy_1)(x_2 + iy_2) = (x_1 x_2 + y_1 y_2) + i(x_1 y_2 - y_1 x_2) = (z_1 \cdot z_2) + i(z_1 \times z_2)_z.
+\end{equation}
+
+% ==============================================================================
+\section{Holomorphic Functions, Cauchy--Riemann Equations, and Wirtinger Derivatives}\label{ca:sec:holomorphic}
+% ==============================================================================
+
+Write a complex-valued function $f(z)$ in terms of its real and imaginary parts as
+\[
+  f(z) = u(x,y) + i v(x,y).
+\]
+For $f$ to be \emph{analytic} (or \emph{holomorphic}) at $z$, its complex derivative
+\begin{equation}\label{ca:eq:complex-derivative}
+  \begin{aligned}
+    f'(z) &= \lim_{\Delta z \to 0} \frac{f(z + \Delta z) - f(z)}{\Delta z} \\
+    &= \lim_{\substack{\Delta x \to 0 \\ \Delta y \to 0}} \frac{u(x+\Delta x, y+\Delta y) - u(x,y) + i\bigl[v(x+\Delta x, y+\Delta y) - v(x,y)\bigr]}{\Delta x + i\Delta y}
+  \end{aligned}
+\end{equation}
+must exist independently of the path along which $\Delta z = \Delta x + i\Delta y \to 0$.
+
+\begin{theorem}[Cauchy--Riemann Equations: Necessity and Sufficiency]\label{ca:thm:cauchy-riemann}
+Let $f(z) = u(x,y) + iv(x,y)$ be defined in a neighborhood of $z = x + iy$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Necessity:} If $f$ is complex-differentiable at $z$, then the first partial derivatives of $u$ and $v$ exist at $(x,y)$ and satisfy the \emph{Cauchy--Riemann equations}:
+  \begin{equation}\label{ca:eq:cr-equations}
+    \boxed{\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} \qquad \text{and} \qquad \frac{\partial v}{\partial x} = -\frac{\partial u}{\partial y}.}
+  \end{equation}
+  \item \textbf{Sufficiency:} Conversely, if $u(x,y)$ and $v(x,y)$ are real-differentiable at $(x,y)$ and satisfy the Cauchy--Riemann equations \eqref{ca:eq:cr-equations} at $(x,y)$, then $f$ is complex-differentiable at $z$ with derivative
+  \[
+    f'(z) = u_x - i u_y = u_x + i v_x.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i) Necessity.} The limit \eqref{ca:eq:complex-derivative} exists only if it yields the same value along every path to $0$.
+
+\emph{Path 1} ($\Delta y = 0$, $\Delta x \to 0$):
+\begin{align*}
+  f'(z) &= \lim_{\Delta x \to 0} \frac{u(x+\Delta x, y) - u(x,y)}{\Delta x} + i\lim_{\Delta x \to 0} \frac{v(x+\Delta x, y) - v(x,y)}{\Delta x} \\
+  &= \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x}.
+\end{align*}
+
+\emph{Path 2} ($\Delta x = 0$, $\Delta y \to 0$):
+\begin{align*}
+  f'(z) &= \lim_{\Delta y \to 0} \frac{u(x, y+\Delta y) - u(x,y)}{i\Delta y} + \lim_{\Delta y \to 0} \frac{v(x, y+\Delta y) - v(x,y)}{\Delta y} \\
+  &= -i\frac{\partial u}{\partial y} + \frac{\partial v}{\partial y}.
+\end{align*}
+Equating the real and imaginary parts of the two expressions immediately yields \eqref{ca:eq:cr-equations}.
+
+\medskip
+\emph{(ii) Sufficiency.} Recall that a real-valued function $u(x,y)$ is real-differentiable at $(x,y)$ if we can write
+\[
+  u(x+h_1, y+h_2) = u(x,y) + u_x(x,y) h_1 + u_y(x,y) h_2 + |h|\,r_1(h),
+\]
+where $h = h_1 + i h_2$ (with $|h| = \sqrt{h_1^2 + h_2^2}$) and $r_1(h) \to 0$ as $(h_1, h_2) \to (0,0)$. Likewise,
+\[
+  v(x+h_1, y+h_2) = v(x,y) + v_x(x,y) h_1 + v_y(x,y) h_2 + |h|\,r_2(h),
+\]
+with $r_2(h) \to 0$ as $h \to 0$. Since $f = u + iv$, we compute
+\begin{align*}
+  f(z+h) - f(z) &= \bigl(u(x+h_1, y+h_2) - u(x,y)\bigr) + i\bigl(v(x+h_1, y+h_2) - v(x,y)\bigr) \\
+  &= u_x(x,y) h_1 + u_y(x,y) h_2 + |h|\,r_1(h) \\
+  &\quad + i\bigl(v_x(x,y) h_1 + v_y(x,y) h_2 + |h|\,r_2(h)\bigr).
+\end{align*}
+Let $r(h) = r_1(h) + i r_2(h)$, so that $|h|\,r_1(h) + i|h|\,r_2(h) = |h|\,r(h)$ with $r(h) \to 0$ as $h \to 0$. Substituting the Cauchy--Riemann conditions $v_x = -u_y$ and $v_y = u_x$, we obtain
+\begin{align*}
+  f(z+h) - f(z) &= u_x(x,y) h_1 + u_y(x,y) h_2 - i u_y(x,y) h_1 + i u_x(x,y) h_2 + |h|\,r(h) \\
+  &= (u_x - i u_y)(h_1 + i h_2) + |h|\,r(h) \\
+  &= (u_x - i u_y) h + |h|\,r(h).
+\end{align*}
+Dividing by $h$ and letting $h \to 0$, since $|h|/h$ has unit modulus and $r(h) \to 0$, we conclude that
+\[
+  f'(z) = \lim_{h \to 0} \frac{f(z+h) - f(z)}{h} = u_x - i u_y = u_x + i v_x. \qedhere
+\]
+\end{proof}
+
+\subsection{Harmonic Functions}\label{ca:subsec:harmonic}
+
+Assuming $u$ and $v$ have continuous second partial derivatives so that mixed partials commute ($\frac{\partial^2}{\partial x\partial y} = \frac{\partial^2}{\partial y\partial x}$), differentiating the Cauchy--Riemann equations \eqref{ca:eq:cr-equations} gives
+\[
+  \frac{\partial^2 u}{\partial x\partial y} = \frac{\partial^2 v}{\partial y^2}
+  \quad\text{and}\quad
+  \frac{\partial^2 u}{\partial y\partial x} = -\frac{\partial^2 v}{\partial x^2}
+  \implies \frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} = 0,
+\]
+as well as
+\[
+  \frac{\partial^2 u}{\partial x^2} = \frac{\partial^2 v}{\partial x\partial y}
+  \quad\text{and}\quad
+  \frac{\partial^2 u}{\partial y^2} = -\frac{\partial^2 v}{\partial y\partial x}
+  \implies \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0.
+\]
+Defining the two-dimensional Laplacian $\nabla^2 \equiv \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}$, we have
+\begin{equation}\label{ca:eq:harmonic}
+  \nabla^2 u = 0 \qquad \text{and} \qquad \nabla^2 v = 0,
+\end{equation}
+so both the real and imaginary parts of an analytic function are \emph{harmonic functions}.
+
+\subsection{Wirtinger Derivatives}\label{ca:subsec:wirtinger}
+
+Define the complex differential operators
+\[
+  \nabla \equiv \frac{\partial}{\partial x} + i\frac{\partial}{\partial y},
+  \qquad
+  \overline{\nabla} \equiv \frac{\partial}{\partial x} - i\frac{\partial}{\partial y}.
+\]
+To express $\nabla$ and $\overline{\nabla}$ in terms of derivatives with respect to $z = x + iy$ and $\bar{z} = x - iy$, write $F(x,y) = F\!\left(\frac{z+\bar{z}}{2}, \frac{z-\bar{z}}{2i}\right) = G(z,\bar{z})$. By the chain rule,
+\begin{align*}
+  \frac{\partial F}{\partial x} &= \frac{\partial F}{\partial z}\frac{\partial z}{\partial x} + \frac{\partial F}{\partial \bar{z}}\frac{\partial \bar{z}}{\partial x} = \frac{\partial F}{\partial z} + \frac{\partial F}{\partial \bar{z}}
+  \implies \frac{\partial}{\partial x} = \frac{\partial}{\partial z} + \frac{\partial}{\partial \bar{z}}, \\
+  \frac{\partial F}{\partial y} &= \frac{\partial F}{\partial z}\frac{\partial z}{\partial y} + \frac{\partial F}{\partial \bar{z}}\frac{\partial \bar{z}}{\partial y} = i\frac{\partial F}{\partial z} - i\frac{\partial F}{\partial \bar{z}}
+  \implies \frac{\partial}{\partial y} = i\left(\frac{\partial}{\partial z} - \frac{\partial}{\partial \bar{z}}\right).
+\end{align*}
+Substituting these relations into $\nabla$ and $\overline{\nabla}$ yields the \emph{Wirtinger operators}:
+\begin{equation}\label{ca:eq:wirtinger}
+  \boxed{\nabla \equiv \frac{\partial}{\partial x} + i\frac{\partial}{\partial y} = 2\frac{\partial}{\partial \bar{z}},}
+  \qquad
+  \boxed{\overline{\nabla} \equiv \frac{\partial}{\partial x} - i\frac{\partial}{\partial y} = 2\frac{\partial}{\partial z}.}
+\end{equation}
+Applying $\nabla$ to $F = P + iQ$ gives
+\[
+  \nabla F = \left(\frac{\partial}{\partial x} + i\frac{\partial}{\partial y}\right)(P + iQ)
+  = \left(\frac{\partial P}{\partial x} - \frac{\partial Q}{\partial y}\right) + i\left(\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}\right).
+\]
+By the Cauchy--Riemann equations \eqref{ca:eq:cr-equations}, $F(x,y) = G(z,\bar{z})$ is analytic if and only if $\nabla F = 0$, i.e.,
+\begin{equation}\label{ca:eq:dbar-zero}
+  \frac{\partial G}{\partial \bar{z}} = 0,
+\end{equation}
+which expresses succinctly that an analytic function has no dependence on $\bar{z}$.
+
+% ==============================================================================
+\section{Green's Theorem and Cauchy's Integral Theorem}\label{ca:sec:cauchy-integral-theorem}
+% ==============================================================================
+
+\begin{theorem}[Green's Theorem in Real and Complex Forms]\label{ca:thm:greens-theorem}
+Let $R$ be a simply connected plane region bounded by a piecewise smooth, positively (counterclockwise) oriented simple closed curve $C$, and let $P(x,y), Q(x,y) \in C^1(\overline{R})$.
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Real form:}
+  \begin{equation}\label{ca:eq:greens-real}
+    \oint_C \bigl(P\dd x + Q\dd y\bigr) = \iint_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dd x\dd y.
+  \end{equation}
+  \item \textbf{Complex form:} For $B(z,\bar{z}) = P(x,y) + iQ(x,y)$,
+  \begin{equation}\label{ca:eq:greens-complex}
+    \boxed{\oint_C B(z,\bar{z})\dd z = 2i\iint_R \frac{\partial B}{\partial \bar{z}}\dd x\dd y.}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Axes
+  \draw[-{Stealth}] (-0.3,0) -- (4.5,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,3.5) node[above] {$y$};
+  % Bounding dashes
+  \draw[dashed, gray] (1.0,0) node[below, black] {$e$} -- (1.0,1.7);
+  \draw[dashed, gray] (3.4,0) node[below, black] {$f$} -- (3.4,1.7);
+  \draw[dashed, gray] (0,0.8) node[left, black] {$g$} -- (2.2,0.8);
+  \draw[dashed, gray] (0,2.7) node[left, black] {$h$} -- (2.2,2.7);
+  % Region R
+  \draw[thick, fill=blue!6] (1.0,1.7) .. controls (1.0,2.4) and (1.6,2.7) .. (2.2,2.7)
+    .. controls (2.9,2.7) and (3.4,2.3) .. (3.4,1.7)
+    .. controls (3.4,1.1) and (2.8,0.8) .. (2.2,0.8)
+    .. controls (1.5,0.8) and (1.0,1.1) .. (1.0,1.7);
+  % Orientation arrows
+  \draw[-{Stealth}, thick] (2.3,2.7) -- (2.1,2.7);
+  \draw[-{Stealth}, thick] (2.1,0.8) -- (2.3,0.8);
+  % Points E, F, G, H
+  \fill (1.0,1.7) circle (1.5pt) node[left] {$E$};
+  \fill (3.4,1.7) circle (1.5pt) node[right] {$F$};
+  \fill (2.2,0.8) circle (1.5pt) node[below] {$G$};
+  \fill (2.2,2.7) circle (1.5pt) node[above] {$H$};
+  \node at (2.2,1.75) {$R$};
+  \node[above right] at (3.0,2.4) {$y = y_2(x)$};
+  \node[below right] at (3.0,1.0) {$y = y_1(x)$};
+\end{tikzpicture}
+\caption{Simply connected region $R$ bounded by a positively oriented curve $C$ passing through $E, G, F, H$.}
+\label{ca:fig:greens}
+\end{figure}
+
+\begin{proof}
+\emph{(i) Real form.} Assume $R$ is both vertically simple ($e \le x \le f$, $y_1(x) \le y \le y_2(x)$) and horizontally simple ($g \le y \le h$, $x_1(y) \le x \le x_2(y)$), as depicted in Figure~\ref{ca:fig:greens}. Integrating $\partial P / \partial y$ over $R$:
+\begin{align*}
+  \iint_R \frac{\partial P}{\partial y}\dd x\dd y
+  &= \int_{x=e}^{f} \int_{y=y_1(x)}^{y_2(x)} \frac{\partial P}{\partial y}\dd y\dd x
+  = \int_e^f \Bigl[P(x,y)\Bigr]_{y_1(x)}^{y_2(x)}\dd x \\
+  &= \int_e^f P\bigl(x, y_2(x)\bigr)\dd x - \int_e^f P\bigl(x, y_1(x)\bigr)\dd x \\
+  &= -\left(\int_e^f P\bigl(x, y_1(x)\bigr)\dd x + \int_f^e P\bigl(x, y_2(x)\bigr)\dd x\right)
+  = -\oint_C P\dd x,
+\end{align*}
+so $\oint_C P\dd x = -\iint_R \frac{\partial P}{\partial y}\dd x\dd y$. Similarly, integrating $\partial Q / \partial x$ over $R$:
+\begin{align*}
+  \iint_R \frac{\partial Q}{\partial x}\dd x\dd y
+  &= \int_{y=g}^{h} \int_{x=x_1(y)}^{x_2(y)} \frac{\partial Q}{\partial x}\dd x\dd y
+  = \int_g^h Q\bigl(x_2(y), y\bigr)\dd y - \int_g^h Q\bigl(x_1(y), y\bigr)\dd y \\
+  &= \int_g^h Q\bigl(x_2(y), y\bigr)\dd y + \int_h^g Q\bigl(x_1(y), y\bigr)\dd y
+  = \oint_C Q\dd y.
+\end{align*}
+Adding the two identities gives \eqref{ca:eq:greens-real}.
+
+\medskip
+\emph{(ii) Complex form.} Expand $B(z,\bar{z})\dd z = (P + iQ)(\dd x + i\dd y)$ and apply \eqref{ca:eq:greens-real} to the real and imaginary parts:
+\begin{align*}
+  \oint_C B(z,\bar{z})\dd z
+  &= \oint_C (P\dd x - Q\dd y) + i\oint_C (Q\dd x + P\dd y) \\
+  &= -\iint_R \left(\frac{\partial Q}{\partial x} + \frac{\partial P}{\partial y}\right)\dd x\dd y
+     + i\iint_R \left(\frac{\partial P}{\partial x} - \frac{\partial Q}{\partial y}\right)\dd x\dd y \\
+  &= i\iint_R \left[\left(\frac{\partial P}{\partial x} - \frac{\partial Q}{\partial y}\right) + i\left(\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}\right)\right]\dd x\dd y \\
+  &= i\iint_R \nabla B\dd x\dd y = 2i\iint_R \frac{\partial B}{\partial \bar{z}}\dd x\dd y,
+\end{align*}
+where the last step uses \eqref{ca:eq:wirtinger}.
+\end{proof}
+
+\begin{theorem}[Cauchy's Integral Theorem]\label{ca:thm:cauchy-integral-theorem}
+If $f(z)$ is analytic (with continuous derivative) inside and on a simple closed contour $C$, then
+\begin{equation}\label{ca:eq:cauchy-integral-theorem}
+  \boxed{\oint_C f(z)\dd z = 0.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $f(z) = B(z,\bar{z})$ is analytic inside and on $C$, it has no dependence on $\bar{z}$, so $\frac{\partial B}{\partial \bar{z}} = 0$ by \eqref{ca:eq:dbar-zero}. Substituting into the complex Green's theorem \eqref{ca:eq:greens-complex} immediately yields $\oint_C f(z)\dd z = 0$.
+\end{proof}
+
+\subsection{Path Independence and Contour Deformation}\label{ca:subsec:deformation}
+
+Two fundamental consequences follow directly from Cauchy's Integral Theorem:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Path independence.} Decompose a closed curve $C$ enclosing an analytic region into two arcs $C_1$ and $C_2$ connecting the same two endpoints, where $C_2$ traverses in the reverse direction relative to $C_1$. Then
+  \begin{align*}
+    0 &= \oint_C f(z)\dd z = \int_{C_1} f(z)\dd z + \int_{C_2} f(z)\dd z \\
+    &\implies \int_{C_1} f(z)\dd z = -\int_{C_2} f(z)\dd z = \int_{C_2'} f(z)\dd z,
+  \end{align*}
+  where $C_2'$ is $C_2$ with reversed orientation so that $C_1$ and $C_2'$ share the same starting and ending points. Hence the integral of an analytic function in a simply connected region is path independent.
+
+  \item \textbf{Contour deformation.} Suppose $C_1$ and $C_2$ are two positively oriented simple closed curves with $C_2$ inside $C_1$, and $f(z)$ is analytic on $C_1$, on $C_2$, and in the annular region between them. Introduce a crosscut $DE$ joining $C_1$ to $C_2$ (Figure~\ref{ca:fig:deformation}). The closed path $DEFGEDHJKLD$ encloses a simply connected region containing no singularities, so by Theorem~\ref{ca:thm:cauchy-integral-theorem}:
+  \[
+    \int_{DE} f(z)\dd z + \int_{EFGE} f(z)\dd z + \int_{ED} f(z)\dd z + \int_{DHJKLD} f(z)\dd z = 0.
+  \]
+  Because $\int_{DE} f(z)\dd z = -\int_{ED} f(z)\dd z$, the crosscut integrals cancel:
+  \[
+    \int_{EFGE} f(z)\dd z = -\int_{DHJKLD} f(z)\dd z.
+  \]
+  Noting that $DHJKLD$ traverses $C_1$ counterclockwise while $EFGE$ traverses $C_2$ clockwise, reversing the orientation of $EFGE$ gives
+  \begin{equation}\label{ca:eq:deformation}
+    \oint_{C_1} f(z)\dd z = \oint_{C_2} f(z)\dd z,
+  \end{equation}
+  as long as no singularities of $f$ lie between $C_1$ and $C_2$.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  % Outer contour C1
+  \draw[thick] (0,0) ellipse (2.1 and 1.35);
+  % Inner contour C2
+  \draw[thick] (-0.1,0) circle (0.75);
+  % Crosscut DE
+  \draw[thick, -{Stealth}] (-2.1,0.06) -- (-0.85,0.06);
+  \draw[thick, -{Stealth}] (-0.85,-0.06) -- (-2.1,-0.06);
+  % Orientation arrows on C1 (counterclockwise: D -> H -> J -> K -> L -> D)
+  \draw[-{Stealth}, thick] (0.15,1.35) -- (-0.15,1.35);
+  \draw[-{Stealth}, thick] (-0.15,-1.35) -- (0.15,-1.35);
+  % Orientation arrows on C2 (clockwise: E -> F -> G -> E)
+  \draw[-{Stealth}, thick] (-0.25,0.74) -- (0.05,0.74);
+  % Labels
+  \node[left] at (-2.1,0) {$D$};
+  \node[below left] at (-1.45,-1.0) {$H$};
+  \node[below] at (0.3,-1.35) {$J$};
+  \node[right] at (2.1,0) {$K$};
+  \node[above] at (0,1.35) {$L$};
+  \node[above right] at (0.4,1.25) {$C_1$};
+  \node[right] at (-0.83,0.18) {$E$};
+  \node[right] at (0.65,0) {$F$};
+  \node[below] at (-0.1,-0.75) {$G$};
+  \node[below] at (-0.1,0.68) {$C_2$};
+\end{tikzpicture}
+\caption{Contour deformation via crosscut $DE$: integrating along $DEFGEDHJKLD$ shows $\oint_{C_1} f(z)\dd z = \oint_{C_2} f(z)\dd z$.}
+\label{ca:fig:deformation}
+\end{figure}
+
+\subsection{The Fundamental Contour Integral \texorpdfstring{$\oint_C \frac{\dd z}{(z-a)^n}$}{oint dz/(z-a)\textasciicircum n}}\label{ca:subsec:fundamental-contour}
+
+As an immediate application of contour deformation, we evaluate $\oint_C \frac{\dd z}{(z-a)^n}$ for $n \in \Z$:
+\begin{itemize}
+  \item If $z = a$ lies \emph{outside} $C$, then $(z-a)^{-n}$ is analytic everywhere inside $C$, so $\oint_C \frac{\dd z}{(z-a)^n} = 0$.
+  \item If $z = a$ lies \emph{inside} $C$, deform $C$ to a small circle $\Gamma\colon |z-a| = \epsilon$, parametrized by $z = a + \epsilon e^{i\theta}$, $\dd z = i\epsilon e^{i\theta}\dd\theta$ for $0 \le \theta \le 2\pi$. For $n = 1$:
+  \begin{equation}\label{ca:eq:fundamental-n1}
+    \oint_C \frac{\dd z}{z-a} = \oint_\Gamma \frac{\dd z}{z-a} = \int_0^{2\pi} \frac{i\epsilon e^{i\theta}\dd\theta}{\epsilon e^{i\theta}} = 2\pi i.
+  \end{equation}
+  For any integer $n \ge 2$ (indeed any integer $n \ne 1$):
+  \begin{align}
+    \oint_C \frac{\dd z}{(z-a)^n}
+    &= \int_0^{2\pi} \frac{i\epsilon e^{i\theta}}{\epsilon^n e^{ni\theta}}\dd\theta
+    = \frac{i}{\epsilon^{n-1}} \int_0^{2\pi} e^{(1-n)i\theta}\dd\theta \nonumber \\
+    &= \frac{1}{(1-n)\epsilon^{n-1}} \Bigl[e^{(1-n)i\theta}\Bigr]_0^{2\pi}
+    = \frac{e^{2\pi i(1-n)} - 1}{(1-n)\epsilon^{n-1}} = 0. \label{ca:eq:fundamental-ngeq2}
+  \end{align}
+\end{itemize}
+
+% ==============================================================================
+\section{Cauchy's Integral Formula}\label{ca:sec:cauchy-integral-formula}
+% ==============================================================================
+
+\begin{theorem}[Cauchy's Integral Formula]\label{ca:thm:cauchy-integral-formula}
+Let $f(z)$ be analytic inside and on a positively oriented simple closed contour $C$, and let $a$ be any point strictly inside $C$. Then $f$ is infinitely differentiable at $a$, and for every integer $n \ge 0$,
+\begin{equation}\label{ca:eq:cauchy-integral-formula}
+  \boxed{f^{(n)}(a) = \frac{n!}{2\pi i} \oint_C \frac{f(z)}{(z-a)^{n+1}}\dd z.}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Base case ($n = 0$).} By contour deformation \eqref{ca:eq:deformation}, replace $C$ by a small circle $|z-a| = \epsilon$ parametrized by $z = a + \epsilon e^{i\theta}$, $\dd z = i\epsilon e^{i\theta}\dd\theta$ ($0 \le \theta \le 2\pi$):
+\[
+  \oint_C \frac{f(z)}{z-a}\dd z
+  = \int_0^{2\pi} \frac{f(a+\epsilon e^{i\theta})\,i\epsilon e^{i\theta}}{\epsilon e^{i\theta}}\dd\theta
+  = i\int_0^{2\pi} f(a+\epsilon e^{i\theta})\dd\theta.
+\]
+Taking the limit as $\epsilon \to 0^+$ and using the continuity of $f$ at $a$, we obtain
+\[
+  \oint_C \frac{f(z)}{z-a}\dd z = i\int_0^{2\pi} f(a)\dd\theta = 2\pi i\, f(a)
+  \implies f(a) = \frac{1}{2\pi i} \oint_C \frac{f(z)}{z-a}\dd z.
+\]
+
+\emph{Higher derivatives ($n \ge 1$).} The formula for $f'(a)$ follows either from the difference quotient $\lim_{h \to 0} \frac{f(a+h)-f(a)}{h}$ or directly by differentiating with respect to $a$ under the integral sign:
+\[
+  f'(a) = \frac{1}{2\pi i}\oint_C \frac{f(z)}{(z-a)^2}\dd z.
+\]
+Proceeding by induction, differentiating \eqref{ca:eq:cauchy-integral-formula} with respect to $a$ gives
+\[
+  f^{(n+1)}(a) = \frac{n!}{2\pi i}\oint_C \frac{(n+1)f(z)}{(z-a)^{n+2}}\dd z
+  = \frac{(n+1)!}{2\pi i}\oint_C \frac{f(z)}{(z-a)^{n+2}}\dd z. \qedhere
+\]
+\end{proof}
+
+% ==============================================================================
+\section{Jordan's Lemma and the Dirichlet Integral}\label{ca:sec:jordan-dirichlet}
+% ==============================================================================
+
+\begin{lemma}[Jordan's Lemma]\label{ca:lem:jordan}
+Let $\Gamma_R$ be the upper semicircular arc $z = Re^{i\theta}$ ($0 \le \theta \le \pi$), let $m > 0$, and suppose that on $\Gamma_R$ a function $F(z)$ satisfies $|F(z)| \le \frac{M}{R^k}$ for constants $M > 0$ and $k > 0$. Then
+\begin{equation}\label{ca:eq:jordan}
+  \lim_{R \to \infty} \int_{\Gamma_R} e^{imz} F(z)\dd z = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Parametrizing $\Gamma_R$ by $z = Re^{i\theta}$ with $\dd z = iRe^{i\theta}\dd\theta$, we have
+\begin{align*}
+  \left|\int_{\Gamma_R} e^{imz} F(z)\dd z\right|
+  &= \left|\int_0^\pi e^{imR e^{i\theta}} F(Re^{i\theta})\,iRe^{i\theta}\dd\theta\right| \\
+  &\le \int_0^\pi \bigl|e^{imR\cos\theta}\, e^{-mR\sin\theta}\, F(Re^{i\theta})\, iRe^{i\theta}\bigr|\dd\theta \\
+  &= \int_0^\pi e^{-mR\sin\theta}\, |F(Re^{i\theta})|\, R\dd\theta \\
+  &\le \frac{M}{R^{k-1}} \int_0^\pi e^{-mR\sin\theta}\dd\theta.
+\end{align*}
+By the symmetry $\sin(\pi - \theta) = \sin\theta$,
+\[
+  \frac{M}{R^{k-1}} \int_0^\pi e^{-mR\sin\theta}\dd\theta
+  = \frac{2M}{R^{k-1}} \int_0^{\pi/2} e^{-mR\sin\theta}\dd\theta.
+\]
+Since $\sin\theta$ is concave on $[0, \pi/2]$, its graph lies above the secant line connecting $(0,0)$ to $(\pi/2, 1)$, giving \emph{Jordan's inequality} $\sin\theta \ge \frac{2\theta}{\pi}$ for $0 \le \theta \le \pi/2$. Therefore,
+\begin{align*}
+  \left|\int_{\Gamma_R} e^{imz} F(z)\dd z\right|
+  &\le \frac{2M}{R^{k-1}} \int_0^{\pi/2} e^{-2mR\theta/\pi}\dd\theta \\
+  &= \frac{2M}{R^{k-1}} \left(-\frac{\pi}{2mR}\right)\bigl(e^{-mR} - 1\bigr)
+  = \frac{1 - e^{-mR}}{R^k}\cdot \frac{M\pi}{m}.
+\end{align*}
+Because $k > 0$ and $m > 0$, this upper bound tends to $0$ as $R \to \infty$.
+\end{proof}
+
+As a first major application of Cauchy's Integral Theorem and Jordan's Lemma, we obtain a contour-integration proof of the Dirichlet integral (compare with \extref{ft:thm:dirichlet-integral}{the Fourier-integral proof}).
+
+\begin{theorem}[Dirichlet Integral via Contour Integration]\label{ca:thm:dirichlet-integral}
+\begin{equation}\label{ca:eq:dirichlet}
+  \boxed{\int_0^\infty \frac{\sin x}{x}\dd x = \frac{\pi}{2}.}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % Axes
+  \draw[-{Stealth}] (-3.2,0) -- (3.2,0) node[right] {$\operatorname{Re}(z)$};
+  \draw[-{Stealth}] (0,-0.4) -- (0,3.1) node[above] {$\operatorname{Im}(z)$};
+  % Outer semicircle BDEFG
+  \draw[thick] (2.5,0) arc (0:180:2.5);
+  \draw[-{Stealth}, thick] (1.77,1.77) -- (1.70,1.83);
+  \draw[-{Stealth}, thick] (-1.77,1.77) -- (-1.83,1.70);
+  % Inner indentation HJA (clockwise)
+  \draw[thick] (-0.55,0) arc (180:0:0.55);
+  \draw[-{Stealth}, thick] (-0.05,0.55) -- (0.05,0.55);
+  % Real axis segments
+  \draw[thick, -{Stealth}] (-2.5,0) -- (-1.5,0);
+  \draw[thick] (-1.5,0) -- (-0.55,0);
+  \draw[thick, -{Stealth}] (0.55,0) -- (1.5,0);
+  \draw[thick] (1.5,0) -- (2.5,0);
+  % Radius R
+  \draw[dashed] (0,0) -- (-1.25,2.165) node[midway, left] {$R$};
+  % Labels
+  \fill (-2.5,0) circle (1.3pt) node[below] {$-R$} node[above left] {$G$};
+  \fill (-0.55,0) circle (1.3pt) node[below] {$-\epsilon$} node[above left] {$H$};
+  \fill (0.55,0) circle (1.3pt) node[below] {$\epsilon$} node[above right] {$A$};
+  \fill (2.5,0) circle (1.3pt) node[below] {$R$} node[above right] {$B$};
+  \node[above right] at (0.05,0.52) {$J$};
+  \node[above right] at (1.85,1.8) {$D$};
+  \node[above right] at (0,2.52) {$E$};
+  \node[above left] at (-1.85,1.8) {$F$};
+\end{tikzpicture}
+\caption{Indented semicircular contour $C'$ avoiding the simple pole at $z = 0$.}
+\label{ca:fig:dirichlet}
+\end{figure}
+
+\begin{proof}
+Consider the indented semicircular contour $C'$ in the upper half-plane shown in Figure~\ref{ca:fig:dirichlet}. Since $\frac{e^{iz}}{z}$ is analytic inside and on $C'$, Cauchy's Integral Theorem (Theorem~\ref{ca:thm:cauchy-integral-theorem}) gives
+\[
+  \oint_{C'} \frac{e^{iz}}{z}\dd z = 0.
+\]
+Splitting $C'$ into its four pieces:
+\[
+  \int_{-R}^{-\epsilon} \frac{e^{ix}}{x}\dd x
+  + \int_{HJA} \frac{e^{iz}}{z}\dd z
+  + \int_{\epsilon}^{R} \frac{e^{ix}}{x}\dd x
+  + \int_{BDEFG} \frac{e^{iz}}{z}\dd z = 0.
+\]
+Replacing $x$ with $-x$ in the first integral yields $-\int_\epsilon^R \frac{e^{-ix}}{x}\dd x$. Combining it with the third integral:
+\[
+  \int_\epsilon^R \frac{e^{ix} - e^{-ix}}{x}\dd x + \int_{HJA} \frac{e^{iz}}{z}\dd z + \int_{BDEFG} \frac{e^{iz}}{z}\dd z = 0,
+\]
+and since $e^{ix} - e^{-ix} = 2i\sin x$,
+\[
+  2i \int_\epsilon^R \frac{\sin x}{x}\dd x = -\int_{HJA} \frac{e^{iz}}{z}\dd z - \int_{BDEFG} \frac{e^{iz}}{z}\dd z.
+\]
+Now let $\epsilon \to 0^+$ and $R \to \infty$:
+\begin{itemize}
+  \item On the outer semicircle $BDEFG$, $|F(z)| = \left|\frac{1}{z}\right| = \frac{1}{R}$ ($M = 1, k = 1, m = 1$), so by Jordan's Lemma (Lemma~\ref{ca:lem:jordan}),
+  \[
+    \lim_{R \to \infty} \int_{BDEFG} \frac{e^{iz}}{z}\dd z = 0.
+  \]
+  \item On the inner semicircle $HJA$, parametrize $z = \epsilon e^{i\theta}$ with $\dd z = i\epsilon e^{i\theta}\dd\theta$ as $\theta$ runs from $\pi$ to $0$:
+  \[
+    -\int_{HJA} \frac{e^{iz}}{z}\dd z
+    = -\int_\pi^0 \frac{e^{i\epsilon e^{i\theta}}}{\epsilon e^{i\theta}}\, i\epsilon e^{i\theta}\dd\theta
+    = i\int_0^\pi e^{i\epsilon e^{i\theta}}\dd\theta
+    \xrightarrow{\epsilon \to 0^+} i\int_0^\pi \dd\theta = \pi i.
+  \]
+\end{itemize}
+Substituting both limits gives $2i\int_0^\infty \frac{\sin x}{x}\dd x = \pi i$, whence $\int_0^\infty \frac{\sin x}{x}\dd x = \frac{\pi}{2}$.
+\end{proof}
+
+% ==============================================================================
+\section{The Residue Theorem}\label{ca:sec:residue-theorem}
+% ==============================================================================
+
+\begin{theorem}[Cauchy's Residue Theorem]\label{ca:thm:residue-theorem}
+Let $g(z)$ be analytic inside and on a positively oriented simple closed contour $C$, except at finitely many isolated singularities $a_1, a_2, \dots, a_m$ strictly inside $C$. Then
+\begin{equation}\label{ca:eq:residue-theorem}
+  \boxed{\oint_C g(z)\dd z = 2\pi i \sum_{k=1}^{m} \Res(g, a_k).}
+\end{equation}
+In particular:
+\begin{itemize}
+  \item If $a$ is a \textbf{simple pole} of $g$ (i.e.\ $g(z) = \frac{f(z)}{z-a}$ with $f$ analytic near $a$), then
+  \begin{equation}\label{ca:eq:res-simple}
+    \Res(g, a) = \lim_{z \to a} (z - a)g(z).
+  \end{equation}
+  \item More generally, if $a$ is a \textbf{pole of order $p$} (i.e.\ $g(z) = \frac{f(z)}{(z-a)^p}$ with $f$ analytic near $a$), then
+  \begin{equation}\label{ca:eq:res-order-p}
+    \Res(g, a) = \frac{1}{(p-1)!} \lim_{z \to a} \frac{\dd^{p-1}}{\dd z^{p-1}}\Bigl[(z - a)^p g(z)\Bigr].
+  \end{equation}
+\end{itemize}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % Outer contour C
+  \draw[thick] (0,0) ellipse (2.4 and 1.45);
+  \draw[-{Stealth}, thick] (0.15,1.45) -- (-0.15,1.45);
+  \node[above right] at (1.5,1.15) {$C$};
+  % Small circles around a1, a2, a3
+  \draw[thick] (-1.0,0.2) circle (0.38);
+  \draw[-{Stealth}, thick] (-0.95,0.58) -- (-1.05,0.58);
+  \fill (-1.0,0.2) circle (1.3pt) node[below] {$a_1$};
+  \node[above left] at (-1.25,0.45) {$C_1$};
+
+  \draw[thick] (0.95,0.35) circle (0.38);
+  \draw[-{Stealth}, thick] (1.0,0.73) -- (0.9,0.73);
+  \fill (0.95,0.35) circle (1.3pt) node[below] {$a_2$};
+  \node[above right] at (1.2,0.58) {$C_2$};
+
+  \draw[thick] (0.05,-0.55) circle (0.38);
+  \draw[-{Stealth}, thick] (0.1,-0.17) -- (0.0,-0.17);
+  \fill (0.05,-0.55) circle (1.3pt) node[below] {$a_3$};
+  \node[right] at (0.43,-0.55) {$C_3$};
+\end{tikzpicture}
+\caption{Deforming $C$ around multiple isolated singularities $a_1, a_2, a_3$ into small positively oriented circles $C_1, C_2, C_3$.}
+\label{ca:fig:residue}
+\end{figure}
+
+\begin{proof}
+Suppose first that $g$ has a single simple pole at $z = a$ inside $C$, so $g(z) = \frac{f(z)}{z-a}$ with $f$ analytic inside and on $C$. By Cauchy's Integral Formula (Theorem~\ref{ca:thm:cauchy-integral-formula} with $n = 0$),
+\[
+  \oint_C g(z)\dd z = \oint_C \frac{f(z)}{z-a}\dd z = 2\pi i\, f(a) = 2\pi i \lim_{z \to a} (z-a)g(z).
+\]
+If instead $g(z) = \frac{f(z)}{(z-a)^p}$ has a pole of order $p$, applying Theorem~\ref{ca:thm:cauchy-integral-formula} with $n = p - 1$ yields
+\begin{align*}
+  \oint_C g(z)\dd z &= \oint_C \frac{f(z)}{(z-a)^p}\dd z = \frac{2\pi i}{(p-1)!}\, f^{(p-1)}(a) \\
+  &= \frac{2\pi i}{(p-1)!} \lim_{z \to a} \frac{\dd^{p-1}}{\dd z^{p-1}}\Bigl[(z-a)^p g(z)\Bigr].
+\end{align*}
+When $g$ has multiple isolated singularities $a_1, \dots, a_m$ inside $C$, enclose each $a_k$ in a small positively oriented circle $C_k$ (Figure~\ref{ca:fig:residue}) and join each $C_k$ to $C$ by a crosscut. Because the resulting closed path encloses no singularities, its contour integral vanishes and the crosscut integrals cancel in pairs, giving
+\begin{align*}
+  \oint_C g(z)\dd z - \sum_{k=1}^{m} \oint_{C_k} g(z)\dd z &= 0 \\
+  \implies \oint_C g(z)\dd z &= \sum_{k=1}^{m} \oint_{C_k} g(z)\dd z = 2\pi i \sum_{k=1}^{m} \Res(g, a_k). \qedhere
+\end{align*}
+\end{proof}
+
+% ==============================================================================
+\section{Further Applications of Contour Integration}\label{ca:sec:contour-applications}
+% ==============================================================================
+
+\subsection{The Fresnel Integrals}\label{ca:subsec:fresnel}
+
+\begin{theorem}[Fresnel Integrals]\label{ca:thm:fresnel-integrals}
+\begin{equation}\label{ca:eq:fresnel}
+  \boxed{\int_0^\infty \cos(x^2)\dd x = \int_0^\infty \sin(x^2)\dd x = \frac{1}{2}\sqrt{\frac{\pi}{2}}.}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  % Axes
+  \draw[-{Stealth}] (-0.3,0) -- (3.3,0) node[right] {$x$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,2.7) node[above] {$y$};
+  % Pie-slice contour OAB
+  \draw[thick, -{Stealth}] (0,0) -- (1.4,0);
+  \draw[thick] (1.4,0) -- (2.6,0);
+  \draw[thick] (2.6,0) arc (0:45:2.6);
+  \draw[-{Stealth}, thick] (2.40,1.00) -- (2.37,1.07);
+  \draw[thick, -{Stealth}] (1.838,1.838) -- (0.92,0.92);
+  \draw[thick] (0.92,0.92) -- (0,0);
+  % Angle arc
+  \draw (0.65,0) arc (0:45:0.65);
+  \node at (0.95,0.32) {$\pi/4$};
+  % Labels
+  \fill (0,0) circle (1.3pt) node[below left] {$O$};
+  \fill (2.6,0) circle (1.3pt) node[below] {$A(R)$};
+  \fill (1.838,1.838) circle (1.3pt) node[above right] {$B(Re^{i\pi/4})$};
+\end{tikzpicture}
+\caption{The $45^\circ$ pie-slice contour $OAB$ used to evaluate the Fresnel integrals.}
+\label{ca:fig:fresnel}
+\end{figure}
+
+\begin{proof}
+Since $e^{iz^2}$ is analytic everywhere in $\C$, integrating it around the $45^\circ$ sector $C = OAB$ of radius $R$ (Figure~\ref{ca:fig:fresnel}) gives $\oint_C e^{iz^2}\dd z = 0$ by Theorem~\ref{ca:thm:cauchy-integral-theorem}:
+\[
+  \int_0^R e^{ix^2}\dd x + \int_{AB} e^{iz^2}\dd z + \int_{BO} e^{iz^2}\dd z = 0.
+\]
+Parametrize $AB$ by $z = Re^{i\theta}$ ($0 \le \theta \le \pi/4$, $\dd z = iRe^{i\theta}\dd\theta$) and $BO$ by $z = re^{i\pi/4}$ ($r$ from $R$ to $0$, $\dd z = e^{i\pi/4}\dd r$, so $iz^2 = i r^2 e^{i\pi/2} = -r^2$):
+\[
+  \int_0^R e^{ix^2}\dd x + \int_0^{\pi/4} e^{iR^2 e^{2i\theta}} iRe^{i\theta}\dd\theta + e^{i\pi/4}\int_R^0 e^{-r^2}\dd r = 0.
+\]
+We show that the arc integral vanishes as $R \to \infty$. Substituting $\varphi = 2\theta$ (so $\dd\theta = \frac{1}{2}\dd\varphi$ and $0 \le \varphi \le \pi/2$) and applying Jordan's inequality $\sin\varphi \ge \frac{2\varphi}{\pi}$ on $[0,\pi/2]$:
+\begin{align*}
+  \left|\int_0^{\pi/4} e^{iR^2 e^{2i\theta}} iRe^{i\theta}\dd\theta\right|
+  &\le \int_0^{\pi/4} \bigl|e^{iR^2(\cos 2\theta + i\sin 2\theta)}\bigr|\, R\dd\theta
+  = \int_0^{\pi/4} e^{-R^2\sin(2\theta)} R\dd\theta \\
+  &= \frac{R}{2} \int_0^{\pi/2} e^{-R^2\sin\varphi}\dd\varphi
+  \le \frac{R}{2} \int_0^{\pi/2} e^{-2R^2\varphi/\pi}\dd\varphi \\
+  &= \frac{R}{2}\left[-\frac{\pi}{2R^2} e^{-2R^2\varphi/\pi}\right]_0^{\pi/2}
+  = \frac{\pi}{4R}\bigl(1 - e^{-R^2}\bigr) \xrightarrow{R \to \infty} 0.
+\end{align*}
+Taking $R \to \infty$ and using the Gaussian integral $\int_0^\infty e^{-r^2}\dd r = \frac{\sqrt{\pi}}{2}$ (see \extref{gi:sec:parameterized-integrals}{the Gaussian Integral}), we obtain
+\[
+  \int_0^\infty e^{ix^2}\dd x
+  = e^{i\pi/4}\int_0^\infty e^{-r^2}\dd r
+  = \left(\frac{1}{\sqrt{2}} + \frac{i}{\sqrt{2}}\right)\frac{\sqrt{\pi}}{2}
+  = \frac{1}{2}\sqrt{\frac{\pi}{2}} + i\,\frac{1}{2}\sqrt{\frac{\pi}{2}}.
+\]
+Writing $e^{ix^2} = \cos(x^2) + i\sin(x^2)$ and equating real and imaginary parts gives \eqref{ca:eq:fresnel}.
+\end{proof}
+
+\subsection{Euler's Reflection Integral via a Keyhole Contour}\label{ca:subsec:euler-reflection}
+
+Compare the following contour-integration proof with \extref{gf:sec:using-the-gamma-function-for-euler-integrals}{the Gamma-function evaluation}.
+
+\begin{theorem}[Euler's Reflection Integral]\label{ca:thm:euler-reflection-integral}
+For $0 < p < 1$,
+\begin{equation}\label{ca:eq:euler-reflection}
+  \boxed{\int_0^\infty \frac{x^{p-1}}{1+x}\dd x = \frac{\pi}{\sin(\pi p)}.}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  % Axes
+  \draw[-{Stealth}] (-2.8,0) -- (2.9,0) node[right] {$\operatorname{Re}(z)$};
+  \draw[-{Stealth}] (0,-2.5) -- (0,2.5) node[above] {$\operatorname{Im}(z)$};
+  % Outer circle of radius R = 2.0 (angle 4 deg to 356 deg)
+  \draw[thick] (4:2.0) arc (4:356:2.0);
+  \draw[-{Stealth}, thick] (135:2.0) -- (138:2.0);
+  \draw[-{Stealth}, thick] (225:2.0) -- (228:2.0);
+  % Inner circle of radius eps = 0.45 (clockwise: 342 deg to 18 deg)
+  \draw[thick] (18:0.45) arc (18:342:0.45);
+  \draw[-{Stealth}, thick] (180:0.45) -- (172:0.45);
+  % Upper and lower lips of branch cut
+  \draw[thick, -{Stealth}] (0.428,0.139) -- (1.25,0.139);
+  \draw[thick] (1.25,0.139) -- (1.995,0.139);
+  \draw[thick, -{Stealth}] (1.995,-0.139) -- (1.25,-0.139);
+  \draw[thick] (1.25,-0.139) -- (0.428,-0.139);
+  % Pole at z = -1
+  \fill (-1.0,0) circle (1.6pt) node[below] {$-1$};
+  % Radius labels
+  \draw[dashed] (0,0) -- (115:2.0) node[midway, left] {$R$};
+  \node[above right] at (45:0.42) {$\epsilon$};
+\end{tikzpicture}
+\caption{Keyhole contour $C$ enclosing the simple pole at $z = -1$ and avoiding the branch point at $z = 0$ along the positive real axis.}
+\label{ca:fig:keyhole}
+\end{figure}
+
+\begin{proof}
+Consider the contour integral $\oint_C \frac{z^{p-1}}{z+1}\dd z$, where $C$ is the keyhole contour of Figure~\ref{ca:fig:keyhole} with outer radius $R$, inner radius $\epsilon$, and branch cut along the positive real axis (so $z^{p-1} = e^{(p-1)\operatorname{Log} z}$ with $0 < \arg z < 2\pi$).
+
+Inside $C$, the integrand has a single simple pole at $z = -1 = e^{i\pi}$, with residue
+\[
+  \lim_{z \to -1} (z+1)\frac{z^{p-1}}{z+1} = \lim_{z \to e^{i\pi}} z^{p-1} = e^{i\pi(p-1)}.
+\]
+By the Residue Theorem (Theorem~\ref{ca:thm:residue-theorem}),
+\[
+  \oint_C \frac{z^{p-1}}{z+1}\dd z = 2\pi i\, e^{i\pi(p-1)}.
+\]
+On the other hand, splitting $C$ into the upper lip ($\arg z = 0$), the outer circle ($z = Re^{i\theta}$), the lower lip ($\arg z = 2\pi$), and the inner circle ($z = \epsilon e^{i\theta}$, clockwise) yields
+\begin{align*}
+  \oint_C \frac{z^{p-1}}{z+1}\dd z
+  &= \int_\epsilon^R \frac{x^{p-1}}{x+1}\dd x
+   + \int_0^{2\pi} \frac{(Re^{i\theta})^{p-1}}{Re^{i\theta} + 1}\, iRe^{i\theta}\dd\theta \\
+  &\quad + \int_R^\epsilon \frac{(x e^{2\pi i})^{p-1}}{xe^{2\pi i} + 1}\dd x
+   + \int_{2\pi}^0 \frac{(\epsilon e^{i\theta})^{p-1}}{\epsilon e^{i\theta} + 1}\, i\epsilon e^{i\theta}\dd\theta.
+\end{align*}
+Taking $\epsilon = 1/R$ and letting $R \to \infty$ (since $0 < p < 1$, the outer arc is bounded by $\frac{2\pi R^p}{R-1} \to 0$ and the inner arc is bounded by $\frac{2\pi \epsilon^p}{1-\epsilon} \to 0$), both circular integrals vanish, leaving
+\[
+  \int_0^\infty \frac{x^{p-1}}{x+1}\dd x - e^{2\pi i(p-1)}\int_0^\infty \frac{x^{p-1}}{x+1}\dd x = 2\pi i\, e^{i\pi(p-1)},
+\]
+or
+\[
+  \bigl(1 - e^{2\pi i(p-1)}\bigr)\int_0^\infty \frac{x^{p-1}}{x+1}\dd x = 2\pi i\, e^{i\pi(p-1)}.
+\]
+Solving for the integral and simplifying:
+\begin{align*}
+  \int_0^\infty \frac{x^{p-1}}{x+1}\dd x
+  &= \frac{2\pi i\, e^{i\pi(p-1)}}{1 - e^{2\pi i(p-1)}}
+   = \frac{2\pi i}{e^{-i\pi(p-1)} - e^{i\pi(p-1)}}
+   = \frac{2\pi i}{e^{i\pi} e^{-i\pi p} - e^{-i\pi} e^{i\pi p}} \\
+  &= \frac{2\pi i}{-e^{-i\pi p} + e^{i\pi p}}
+   = \pi \cdot \frac{2i}{e^{i\pi p} - e^{-i\pi p}}
+   = \frac{\pi}{\sin(\pi p)}. \qedhere
+\end{align*}
+\end{proof}
+
+% ==============================================================================
+\section{Infinite Series Summation via Residues}\label{ca:sec:series-summation}
+% ==============================================================================
+
+For each positive integer $N$, let $C_N$ denote the positively oriented square contour with vertices at $\bigl(\pm(N+\frac{1}{2}), \pm(N+\frac{1}{2})\bigr)$ (Figure~\ref{ca:fig:square-contour}). Because $C_N$ stays bounded away from all integers $z \in \Z$, both $\cot(\pi z)$ and $\csc(\pi z)$ are uniformly bounded on $C_N$: there exists a constant $A > 0$ independent of $N$ such that $|\cot(\pi z)| \le A$ and $|\csc(\pi z)| \le A$ for all $z \in C_N$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Axes
+  \draw[-{Stealth}] (-3.2,0) -- (3.2,0) node[right] {$\operatorname{Re}(z)$};
+  \draw[-{Stealth}] (0,-2.8) -- (0,2.8) node[above] {$\operatorname{Im}(z)$};
+  % Square C_N
+  \draw[thick] (-2.2,-2.2) rectangle (2.2,2.2);
+  \draw[-{Stealth}, thick] (2.2,-0.1) -- (2.2,0.1);
+  \draw[-{Stealth}, thick] (0.1,2.2) -- (-0.1,2.2);
+  \draw[-{Stealth}, thick] (-2.2,0.1) -- (-2.2,-0.1);
+  \draw[-{Stealth}, thick] (-0.1,-2.2) -- (0.1,-2.2);
+  \node[above right] at (2.2,2.2) {$C_N$};
+  % Integer poles
+  \foreach \x in {-1.6,-0.8,0,0.8,1.6} {
+    \fill (\x,0) circle (1.5pt);
+  }
+  \node[below] at (0,-0.08) {$0$};
+  \node[below] at (0.8,-0.08) {$1$};
+  \node[below] at (1.6,-0.08) {$N$};
+  \node[below] at (-1.6,-0.08) {$-N$};
+  \node[below right] at (2.2,-0.05) {\footnotesize $N+\frac{1}{2}$};
+  \node[below left] at (-2.2,-0.05) {\footnotesize $-N-\frac{1}{2}$};
+\end{tikzpicture}
+\caption{Square contour $C_N$ enclosing the integer poles $z = 0, \pm 1, \dots, \pm N$ and remaining uniformly bounded away from $\Z$.}
+\label{ca:fig:square-contour}
+\end{figure}
+
+\subsection{Summation via \texorpdfstring{$\pi\cot(\pi z)$}{pi cot(pi z)}}\label{ca:subsec:cot-summation}
+
+\begin{theorem}[Series Summation via $\pi\cot(\pi z)$]\label{ca:thm:cot-summation}
+Let $f(z)$ be meromorphic on $\C$ with finitely many poles, none of which are integers, and suppose $|f(z)| \le \frac{M}{|z|^k}$ on $C_N$ for constants $k > 1$ and $M$ independent of $N$. Then
+\begin{equation}\label{ca:eq:cot-summation}
+  \boxed{\sum_{n=-\infty}^{\infty} f(n) = -\sum_{\text{poles of } f} \Res\bigl(\pi\cot(\pi z) f(z)\bigr).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider the integral $\oint_{C_N} \pi\cot(\pi z) f(z)\dd z$. The function $\pi\cot(\pi z) = \frac{\pi\cos(\pi z)}{\sin(\pi z)}$ has simple poles at $z = n$ for $n = 0, \pm 1, \dots, \pm N$. Computing the residue at each integer $z = n$ via L'Hôpital's rule gives
+\begin{align*}
+  \lim_{z \to n} (z-n)\pi\cot(\pi z) f(z)
+  &= \lim_{z \to n} \frac{(z-n)\pi\cos(\pi z) f(z)}{\sin(\pi z)} \\
+  &\stackrel{\text{L'H}}{=} \lim_{z \to n} \frac{\pi\cos(\pi z) f(z)}{\pi\cos(\pi z)}
+  = f(n).
+\end{align*}
+By the Residue Theorem (Theorem~\ref{ca:thm:residue-theorem}), for $N$ large enough that $C_N$ encloses all poles of $f$,
+\[
+  \oint_{C_N} \pi\cot(\pi z) f(z)\dd z
+  = 2\pi i \sum_{n=-N}^{N} f(n) + 2\pi i\, S,
+\]
+where $S$ denotes the sum of residues of $\pi\cot(\pi z)f(z)$ at the poles of $f$.
+
+On $C_N$, we have $|\cot(\pi z)| \le A$, $|z| \ge N + \frac{1}{2} > N$, and the perimeter of $C_N$ is $4(2N+1) = 8N + 4$. Hence
+\[
+  \left|\oint_{C_N} \pi\cot(\pi z) f(z)\dd z\right| \le \pi A \cdot \frac{M}{N^k} \cdot (8N + 4) \xrightarrow{N \to \infty} 0,
+\]
+since $k > 1$. Taking the limit $N \to \infty$ gives $2\pi i \sum_{n=-\infty}^{\infty} f(n) = -2\pi i\, S$, which yields \eqref{ca:eq:cot-summation}.
+\end{proof}
+
+\begin{theorem}[Hyperbolic Cotangent Series]\label{ca:thm:coth-sum}
+For any $a \ne 0$ (with $a \notin i\Z$),
+\begin{equation}\label{ca:eq:coth-sum}
+  \boxed{\sum_{n=-\infty}^{\infty} \frac{1}{n^2 + a^2} = \frac{\pi}{a}\coth(\pi a).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{ca:thm:cot-summation} to $f(z) = \frac{1}{z^2 + a^2}$, which satisfies $|f(z)| = O(|z|^{-2})$ ($k = 2 > 1$) and has simple poles at $z = ia$ and $z = -ia$. Using $\cot(i\theta) = -i\coth\theta = \frac{\coth\theta}{i}$, the residues of $\pi\cot(\pi z)f(z)$ at these two poles are
+\begin{align*}
+  \Res\bigl(\pi\cot(\pi z) f(z),\, ia\bigr)
+  &= \left.\frac{\pi\cot(\pi z)(z - ia)}{z^2 + a^2}\right|_{z = ia}
+   = \frac{\pi\cot(\pi i a)}{2ia} \\
+  &= \frac{\pi\coth(\pi a)}{i \cdot 2ia}
+   = -\frac{\pi\coth(\pi a)}{2a}, \\[4pt]
+  \Res\bigl(\pi\cot(\pi z) f(z),\, -ia\bigr)
+  &= \left.\frac{\pi\cot(\pi z)(z + ia)}{z^2 + a^2}\right|_{z = -ia}
+   = \frac{\pi\cot(-\pi i a)}{-2ia} \\
+  &= \frac{-\pi\coth(\pi a)}{i(-2ia)}
+   = -\frac{\pi\coth(\pi a)}{2a}.
+\end{align*}
+Summing the residues and negating by \eqref{ca:eq:cot-summation} gives
+\[
+  \sum_{n=-\infty}^{\infty} \frac{1}{n^2 + a^2}
+  = -\left(-\frac{\pi\coth(\pi a)}{2a} - \frac{\pi\coth(\pi a)}{2a}\right)
+  = \frac{\pi}{a}\coth(\pi a). \qedhere
+\]
+\end{proof}
+
+\begin{example}[The Basel Problem: Shared Pole at $z = 0$]\label{ca:ex:basel}
+When $a = 0$, $f(z) = \frac{1}{z^2}$ shares a pole with $\cot(\pi z)$ at $z = 0$, producing a triple pole of $\frac{\pi\cot(\pi z)}{z^2}$ at $z = 0$. Integrating around $C_N$ and letting $N \to \infty$ (where the contour integral vanishes since $|1/z^2| = O(N^{-2})$) gives
+\[
+  0 = 2\pi i \left(\sum_{n=1}^{\infty} \frac{1}{n^2} + \sum_{n=-\infty}^{-1} \frac{1}{n^2}\right)
+    + 2\pi i\, \Res\!\left(\frac{\pi\cot(\pi z)}{z^2}, 0\right).
+\]
+Since $\sum_{n=1}^{\infty} \frac{1}{n^2} = \sum_{n=-\infty}^{-1} \frac{1}{n^2}$, we have
+\[
+  2\sum_{n=1}^{\infty} \frac{1}{n^2} = -\Res\!\left(\frac{\pi\cot(\pi z)}{z^2}, 0\right).
+\]
+Using the triple-pole residue formula \eqref{ca:eq:res-order-p} with $p = 3$:
+\[
+  \Res\!\left(\frac{\pi\cot(\pi z)}{z^2}, 0\right)
+  = \lim_{z \to 0} \frac{1}{2!} \frac{\dd^2}{\dd z^2}\!\left(\frac{\pi\cot(\pi z)}{z^2}\cdot z^3\right)
+  = \frac{\pi}{2}\lim_{z \to 0} \frac{\dd^2}{\dd z^2}\bigl(z\cot(\pi z)\bigr).
+\]
+First note that
+\[
+  \frac{\dd}{\dd z}\bigl(\cot(\pi z)\bigr)
+  = \frac{\dd}{\dd z}\bigl(\cos(\pi z)\sin^{-1}(\pi z)\bigr)
+  = -\pi - \pi\frac{\cos^2(\pi z)}{\sin^2(\pi z)}
+  = -\frac{\pi}{\sin^2(\pi z)}.
+\]
+Hence
+\begin{align*}
+  \frac{\pi}{2}\frac{\dd^2}{\dd z^2}\bigl(z\cot(\pi z)\bigr)
+  &= \frac{\pi}{2}\frac{\dd}{\dd z}\!\left(\cot(\pi z) - \frac{\pi z}{\sin^2(\pi z)}\right) \\
+  &= \frac{\pi}{2}\left[-\frac{\pi}{\sin^2(\pi z)} - \frac{\pi}{\sin^2(\pi z)} - \pi z\frac{\dd}{\dd z}\bigl(\sin^{-2}(\pi z)\bigr)\right] \\
+  &= -\frac{\pi^2}{2}\left[\frac{2}{\sin^2(\pi z)} - \frac{2\pi z\cos(\pi z)}{\sin^3(\pi z)}\right] \\
+  &= -\pi^2\left[\frac{\sin(\pi z) - \pi z\cos(\pi z)}{\sin^3(\pi z)}\right].
+\end{align*}
+Evaluating the limit as $z \to 0$ via L'Hôpital's rule:
+\begin{align*}
+  \Res\!\left(\frac{\pi\cot(\pi z)}{z^2}, 0\right)
+  &= -\pi^2 \lim_{z \to 0} \frac{\pi\cos(\pi z) - \pi\cos(\pi z) + \pi^2 z\sin(\pi z)}{3\pi\sin^2(\pi z)\cos(\pi z)} \\
+  &= -\pi^2 \lim_{z \to 0} \frac{\pi z}{3\sin(\pi z)} \cdot \lim_{z \to 0} \frac{1}{\cos(\pi z)}
+  = -\frac{\pi^2}{3}.
+\end{align*}
+Therefore $2\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{3}$, and we recover
+\[
+  \boxed{\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}.}
+\]
+\end{example}
+
+\subsection{Alternating Series Summation via \texorpdfstring{$\pi\csc(\pi z)$}{pi csc(pi z)}}\label{ca:subsec:csc-summation}
+
+To sum an alternating series $\sum_{n=-\infty}^{\infty} (-1)^n f(n)$, we replace $\pi\cot(\pi z)$ with $\pi\csc(\pi z)$, which also has simple poles at all integers $z \in \Z$ but with alternating residues $(-1)^n$.
+
+\begin{theorem}[Alternating Series Summation via $\pi\csc(\pi z)$]\label{ca:thm:csc-summation}
+Let $f(z)$ be meromorphic on $\C$ with finitely many poles, none of which are integers, and suppose $|f(z)| \le \frac{M}{|z|^k}$ on $C_N$ for constants $k > 1$ and $M$ independent of $N$. Then
+\begin{equation}\label{ca:eq:csc-summation}
+  \boxed{\sum_{n=-\infty}^{\infty} (-1)^n f(n) = -\sum_{\text{poles of } f} \Res\bigl(\pi\csc(\pi z) f(z)\bigr).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The function $\pi\csc(\pi z) = \frac{\pi}{\sin(\pi z)}$ has simple poles at every integer $z = n \in \Z$. By L'Hôpital's rule, the residue of $\pi\csc(\pi z) f(z)$ at $z = n$ is
+\begin{align*}
+  \lim_{z \to n} (z-n)\pi\csc(\pi z) f(z)
+  &= \lim_{z \to n} \frac{\pi(z-n) f(z)}{\sin(\pi z)} \\
+  &\stackrel{\text{L'H}}{=} \lim_{z \to n} \frac{\pi f(z)}{\pi\cos(\pi z)}
+  = \frac{f(n)}{\cos(n\pi)} = (-1)^n f(n),
+\end{align*}
+since $\cos(n\pi) = (-1)^n$ for $n \in \Z$. Integrating $\pi\csc(\pi z) f(z)$ around $C_N$ and letting $N \to \infty$ (where the contour integral tends to $0$ because $|\csc(\pi z)| \le A$ and $k > 1$) yields
+\[
+  0 = 2\pi i \left[\sum_{n=-\infty}^{\infty} (-1)^n f(n) + \sum_{\text{poles of } f} \Res\bigl(\pi\csc(\pi z) f(z)\bigr)\right],
+\]
+which gives \eqref{ca:eq:csc-summation}.
+\end{proof}
+
+\begin{example}[Alternating Shifted Reciprocal-Square Series]\label{ca:ex:alt-shifted-square}
+For any $a \notin \Z$, evaluate $\sum_{n=-\infty}^{\infty} \frac{(-1)^n}{(n+a)^2}$.
+
+Take $f(z) = \frac{1}{(z+a)^2}$, which has a double pole at $z = -a$. By Theorem~\ref{ca:thm:csc-summation} and \eqref{ca:eq:res-order-p} with $p = 2$:
+\begin{align*}
+  \sum_{n=-\infty}^{\infty} \frac{(-1)^n}{(n+a)^2}
+  &= -\lim_{z \to -a} \frac{\dd}{\dd z}\!\left(\frac{\pi}{\sin(\pi z)}\cdot \frac{(z+a)^2}{(z+a)^2}\right) \\
+  &= -\lim_{z \to -a} \left(-\frac{\pi^2\cos(\pi z)}{\sin^2(\pi z)}\right)
+   = \frac{\pi^2\cos(-\pi a)}{\sin^2(-\pi a)}
+   = \frac{\pi^2\cos(\pi a)}{\sin^2(\pi a)}.
+\end{align*}
+Thus
+\[
+  \boxed{\sum_{n=-\infty}^{\infty} \frac{(-1)^n}{(n+a)^2} = \frac{\pi^2\cos(\pi a)}{\sin^2(\pi a)}, \qquad a \notin \Z.}
+\]
+\end{example}
+
+\begin{example}[Alternating Sum of Reciprocal Odd Cubes]\label{ca:ex:alt-odd-cubes}
+Prove that
+\[
+  \frac{1}{1^3} - \frac{1}{3^3} + \frac{1}{5^3} - \frac{1}{7^3} + \cdots = \frac{\pi^3}{32}.
+\]
+Take $f(z) = \frac{1}{(2z-1)^3}$, which has a triple pole at $z = \frac{1}{2}$. By Theorem~\ref{ca:thm:csc-summation} and \eqref{ca:eq:res-order-p} with $p = 3$:
+\begin{align*}
+  \sum_{n=-\infty}^{\infty} \frac{(-1)^n}{(2n-1)^3}
+  &= -\frac{1}{2!}\lim_{z \to 1/2} \frac{\dd^2}{\dd z^2}\!\left[\frac{(z - \frac{1}{2})^3}{(2z-1)^3}\cdot \frac{\pi}{\sin(\pi z)}\right] \\
+  &= -\frac{\pi}{2\cdot 8}\lim_{z \to 1/2} \frac{\dd^2}{\dd z^2}\!\left(\frac{1}{\sin(\pi z)}\right) \\
+  &= \frac{\pi}{16}\lim_{z \to 1/2} \frac{\dd}{\dd z}\!\left[\frac{\pi\cos(\pi z)}{\sin^2(\pi z)}\right] \\
+  &= \frac{\pi^2}{16}\lim_{z \to 1/2} \left[\frac{-\pi\sin(\pi z)}{\sin^2(\pi z)} + \frac{\cos(\pi z)(-2)\pi\cos(\pi z)}{\sin^3(\pi z)}\right] \\
+  &= -\frac{\pi^3}{16}\left[\frac{1}{\sin(\pi/2)} + \frac{2\cos^2(\pi/2)}{\sin^3(\pi/2)}\right]
+   = -\frac{\pi^3}{16},
+\end{align*}
+since $\cos(\pi/2) = 0$ and $\sin(\pi/2) = 1$.
+
+Now split the bilateral sum at $n = 0$:
+\[
+  \sum_{n=-\infty}^{\infty} \frac{(-1)^n}{(2n-1)^3}
+  = \sum_{n=-\infty}^{0} \frac{(-1)^n}{(2n-1)^3} + \sum_{n=1}^{\infty} \frac{(-1)^n}{(2n-1)^3}.
+\]
+Setting $n = 1 - m$ ($m \ge 1$) in the first sum shows symmetry around $n = \frac{1}{2}$ (for instance, $n=0$ gives $\frac{1}{(-1)^3} = -1$ and $n=1$ gives $\frac{-1}{1^3} = -1$; $n=-1$ gives $\frac{-1}{(-3)^3} = \frac{1}{27}$ and $n=2$ gives $\frac{1}{3^3} = \frac{1}{27}$):
+\[
+  \frac{(-1)^{1-m}}{(2(1-m)-1)^3} = \frac{-(-1)^m}{-(2m-1)^3} = \frac{(-1)^m}{(2m-1)^3}.
+\]
+Therefore,
+\[
+  -\frac{\pi^3}{16} = \sum_{n=-\infty}^{\infty} \frac{(-1)^n}{(2n-1)^3}
+  = 2\sum_{n=1}^{\infty} \frac{(-1)^n}{(2n-1)^3}
+  = -2\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{(2n-1)^3},
+\]
+and dividing by $-2$ gives
+\[
+  \boxed{\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{(2n-1)^3} = \frac{1}{1^3} - \frac{1}{3^3} + \frac{1}{5^3} - \frac{1}{7^3} + \cdots = \frac{\pi^3}{32}.}
+\]
+\end{example}
+
+\end{document}

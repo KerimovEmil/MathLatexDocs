@@ -1,4 +1,4 @@
-﻿\documentclass[a4paper]{article}
+\documentclass[a4paper]{article}
 
 \input{preamble}
 
@@ -26,11 +26,12 @@ $$\displaystyle f(t)=\begin{cases}
 
 $$\displaystyle \hat{f}(s)=\int_{-\infty}^{\infty}f(t) e^{-i2\pi st}dt= \int_{-\infty}^{\infty}f(t)\cos(2\pi st) dt + i\int_{-\infty}^{\infty}f(t) \sin(2\pi st)dt = 2\int_{0}^{\infty}\frac{t\cos(2\pi st)}{e^{2\alpha t}-1}dt \mbox{ and } s\neq 0$$
 
-$$\displaystyle \hat{f}(0)= 2\int_{0}^{\infty}\frac{t}{e^{2\alpha t}-1}dt = \frac{2}{(2\alpha)^{2}}\zeta(2) = \frac{\pi^2}{12\alpha^2} \mbox{ (Insert Reference) }$$
+By the \extref{iz2:Integral Representation of Zeta(2)}{Integral Representation of $\zeta(2)$}:
+$$\displaystyle \hat{f}(0)= 2\int_{0}^{\infty}\frac{t}{e^{2\alpha t}-1}dt = \frac{2}{(2\alpha)^{2}}\zeta(2) = \frac{\pi^2}{12\alpha^2}$$
 
 Notice both the function and it's Fourier Transform are even.
 
-By Poisson Summation formula (Include Reference):
+By \extref{ps:thm:poisson}{the Poisson Summation Formula}:
 
 $$\displaystyle \hat{f}(0) + 2\sum_{m=1}^{\infty} \hat{f}(m)
 ={f}(0) + 2\sum_{n=1}^{\infty} {f}(n)
@@ -50,17 +51,17 @@ By considering $$\int_{0}^{\infty}\frac{\sin(cx)}{e^{x}-1}dx
 $$
 
 
-By the Dominant Convergence Theorem: (Include Reference)
+By \extref{mt:thm:dct}{the Dominated Convergence Theorem}:
 
 
 $$\int_{0}^{\infty}\sin(cx)\sum\limits_{k=1}^{\infty} e^{-kx}dx
 =\sum\limits_{k=1}^{\infty} \int_{0}^{\infty}\sin(cx)e^{-kx} dx
 $$
 
-By the LaPlace Transform of $\sin{at}$:
+By \extref{lt:thm:sin}{the Laplace Transform of $\sin(at)$}:
 
-$$\int_{0}^{\infty}\sin(ct)e^{-sx} dt
-=\frac{c}{c^2 + s^2} \mbox{  (Insert Reference)}
+$$\int_{0}^{\infty}\sin(ct)e^{-st} dt
+=\frac{c}{c^2 + s^2}
 $$
 
 $$
@@ -68,7 +69,7 @@ $$
 =\sum\limits_{k=1}^{\infty} \frac{c}{c^2+k^2}
 $$
 
-By the Tangent Identity (Insert Reference)
+By \extref{ca:thm:coth-sum}{the Residue Summation Identity}:
 $$\sum\limits_{n=-\infty}^{\infty} \frac{1}{\alpha^2+n^2}
 =\frac{\pi}{\alpha}\coth(\pi \alpha)$$
 
@@ -158,7 +159,7 @@ $$
 =\sum_{m=1}^{\infty}\sum_{n=1}^{\infty} ne^{-2\beta \cdot n \cdot m}
 $$
 
-Insert Reference from Geometric Series Section
+Applying \extref{gs:Geometric Series}{the Geometric Series} (differentiated term by term, $\sum_{n=1}^{\infty} n r^n = \frac{r}{(1-r)^2}$ for $|r|<1$):
 
 $$
 \sum_{m=1}^{\infty}\frac{e^{-2\beta \cdot m}}{(1-e^{-2\beta \cdot m})^2}
@@ -189,15 +190,20 @@ $$\boxed{
 }
 $$
 
-Where $\alpha \cdot \beta = \pi^2$
+where $\alpha \cdot \beta = \pi^2$.
 
-The special case of $\alpha=\beta=\pi$:
+\subsection{Corollary: The Symmetric Case \texorpdfstring{$\alpha = \beta = \pi$}{alpha = beta = pi}}\label{ram:subsec:alpha-beta-pi}
 
-$$
+Setting $\alpha = \beta = \pi$ (which satisfies $\alpha \beta = \pi^2$) in the identity above gives
+\[
+2\pi \sum_{n=1}^{\infty} \frac{n}{e^{2\pi n}-1} = \frac{2\pi}{24} - \frac{1}{4} = \frac{\pi}{12} - \frac{1}{4}.
+\]
+Dividing both sides by $2\pi$, we obtain the symmetric special case:
+\[
 \boxed{
 \sum_{n=1}^{\infty} \frac{n}{e^{2\pi n}-1}
-=\frac{1}{24}- \frac{1}{8\pi}
+=\frac{1}{24}- \frac{1}{8\pi}.
 }
-$$
+\]
 
 \end{document}
