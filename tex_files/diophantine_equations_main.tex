@@ -1,0 +1,131 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+
+\title{\textbf{Diophantine Equations and Elliptic Curves}\\[4pt]\large Solving $\dfrac{a}{b+c} + \dfrac{b}{a+c} + \dfrac{c}{a+b} = 4$ via Weierstrass Form and Group Law}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{The Cubic Diophantine Equation for $n = 4$} \label{dio:sec:problem}
+% ============================================================================
+
+Consider the famous Diophantine equation (popularly known as the ``fruit problem'') in the case $n = 4$:
+\begin{equation} \label{dio:eq:original}
+\frac{a}{b+c} + \frac{b}{a+c} + \frac{c}{a+b} = 4,
+\end{equation}
+where we seek positive whole-number solutions $a, b, c \in \Z_{>0}$.
+
+Assuming $b + c \neq 0$, $a + c \neq 0$, and $a + b \neq 0$, we clear denominators in \eqref{dio:eq:original}:
+\[
+a(a+c)(a+b) + b(b+c)(a+b) + c(b+c)(a+c) = 4(a+b)(a+c)(b+c).
+\]
+Expanding both sides:
+\begin{align*}
+\mathrm{LHS} &= a^3 + b^3 + c^3 + (a^2 b + ab^2 + a^2 c + ac^2 + b^2 c + bc^2) + 3abc, \\
+\mathrm{RHS} &= 4(a^2 b + ab^2 + a^2 c + ac^2 + b^2 c + bc^2) + 8abc.
+\end{align*}
+Collecting all terms on the left-hand side yields the homogeneous cubic equation
+\begin{equation} \label{dio:eq:cubic}
+a^3 + b^3 + c^3 - 3(a^2 b + ab^2 + a^2 c + ac^2 + b^2 c + bc^2) - 5abc = 0.
+\end{equation}
+
+\begin{remark}[A Sample Rational Point] \label{dio:rem:rational-point}
+The homogeneous cubic \eqref{dio:eq:cubic} admits the simple rational solution
+\[
+(a, b, c) = (-1, 1, 0),
+\]
+for which $a + b = 0$ (so it does not satisfy the fractional form \eqref{dio:eq:original}, but defines a rational point on the projective cubic curve). Indeed,
+\[
+(-1)^3 + 1^3 + 0^3 - 3\bigl((-1)^2(1) + (-1)(1)^2 + 0\bigr) - 5(0) = -1 + 1 - 3(1 - 1) - 0 = 0.
+\]
+Since a nonsingular projective plane cubic over $\Q$ with a specified rational point is an elliptic curve, \eqref{dio:eq:cubic} defines an elliptic curve over $\Q$.
+\end{remark}
+
+% ============================================================================
+\section{Conversion to Weierstrass Form} \label{dio:sec:weierstrass}
+% ============================================================================
+
+Every elliptic curve over a field of sufficiently large characteristic (specifically $\operatorname{char}(K) \neq 2, 3$, and in particular over $\Q$) can be transformed birationally into Weierstrass form
+\[
+y^2 = x^3 + \alpha x^2 + \beta x + \gamma.
+\]
+
+\begin{proposition}[Birational Equivalence with a Weierstrass Cubic] \label{dio:prop:birational}
+Under the rational change of variables
+\begin{equation} \label{dio:eq:forward-map}
+x = \frac{-28(a + b + 2c)}{6a + 6b - c}, \qquad y = \frac{364(a - b)}{6a + 6b - c},
+\end{equation}
+the homogeneous cubic \eqref{dio:eq:cubic} is birationally equivalent to the elliptic curve
+\begin{equation} \label{dio:eq:weierstrass}
+A : \quad y^2 = x^3 + 109x^2 + 224x.
+\end{equation}
+Conversely, given any point $(x, y)$ on $A$ (with $x \neq 4$), the corresponding projective triple $(a, b, c)$ is recovered by
+\begin{equation} \label{dio:eq:inverse-map}
+a = \frac{56 - x + y}{56 - 14x}, \qquad
+b = \frac{56 - x - y}{56 - 14x}, \qquad
+c = \frac{-28 - 6x}{28 - 7x}.
+\end{equation}
+\end{proposition}
+
+Note that since \eqref{dio:eq:original} and \eqref{dio:eq:cubic} are homogeneous in $(a, b, c)$, any nonzero rational multiple of $(a, b, c)$ yields the same solution; in particular, clearing denominators in \eqref{dio:eq:inverse-map} produces integer triples $(a, b, c) \in \Z^3$.
+
+% ============================================================================
+\section{Group Law on $A$ and Multiples of a Generator $P$} \label{dio:sec:group-law}
+% ============================================================================
+
+The elliptic curve $A : y^2 = x^3 + 109x^2 + 224x$ has Mordell--Weil rank $1$ over $\Q$. Consequently, once we find a rational point $P \in A(\Q)$ of infinite order, its integer multiples $kP = P + P + \dots + P$ ($k \in \Z$) under the elliptic curve group law generate an infinite family of rational solutions to \eqref{dio:eq:cubic}.
+
+\begin{example}[Generator $P = (-100, 260)$] \label{dio:ex:point-P}
+Check that $P = (-100, 260)$ lies on $A$:
+\begin{align*}
+y^2 &= 260^2 = 67{,}600, \\
+x^3 + 109x^2 + 224x &= -1{,}000{,}000 + 1{,}090{,}000 - 22{,}400 = 67{,}600.
+\end{align*}
+Applying the inverse map \eqref{dio:eq:inverse-map} at $(x, y) = (-100, 260)$ gives
+\begin{align*}
+a &= \frac{56 - (-100) + 260}{56 - 14(-100)} = \frac{416}{1456} = \frac{2}{7}, \\
+b &= \frac{56 - (-100) - 260}{56 - 14(-100)} = \frac{-104}{1456} = -\frac{1}{14}, \\
+c &= \frac{-28 - 6(-100)}{28 - 7(-100)} = \frac{572}{728} = \frac{11}{14}.
+\end{align*}
+Clearing the common denominator $14$ yields the integer solution
+\[
+(a, b, c) = (4, -1, 11),
+\]
+which indeed satisfies $\frac{4}{-1+11} + \frac{-1}{4+11} + \frac{11}{4-1} = \frac{2}{5} - \frac{1}{15} + \frac{11}{3} = \frac{6 - 1 + 55}{15} = 4$, but fails positivity since $b = -1 < 0$.
+\end{example}
+
+\begin{example}[Doubling to $2P = P + P$] \label{dio:ex:point-2P}
+Using the duplication formula on $y^2 = x^3 + 109x^2 + 224x$ at $P = (-100, 260)$, the tangent slope is
+\[
+\lambda = \frac{3x^2 + 218x + 224}{2y} = \frac{30{,}000 - 21{,}800 + 224}{520} = \frac{8424}{520} = \frac{81}{5}.
+\]
+Hence the coordinates of $2P = (x_2, y_2)$ are
+\begin{align*}
+x_2 &= \lambda^2 - 109 - 2x = \frac{6561}{25} - 109 + 200 = \frac{8836}{25}, \\
+y_2 &= -\bigl(\lambda(x_2 - x) + y\bigr) = -\left(\frac{81}{5}\cdot \frac{11336}{25} + 260\right) = -\frac{950{,}716}{125},
+\end{align*}
+so
+\[
+P + P = 2P = \left(\frac{8836}{25},\, -\frac{950{,}716}{125}\right).
+\]
+Applying \eqref{dio:eq:inverse-map} and clearing denominators yields the integer triple
+\[
+(a, b, c) = (9499, -8784, 5165),
+\]
+which again satisfies \eqref{dio:eq:original} but still has $b < 0$.
+\end{example}
+
+\begin{theorem}[Smallest Positive Integer Solution via $9P$] \label{dio:thm:9P}
+Continuing to add $P$ in the group $A(\Q)$, the first multiple $kP$ whose image under \eqref{dio:eq:inverse-map} produces positive values for all three variables $a, b, c$ is
+\[
+9P.
+\]
+Clearing denominators yields the smallest positive integer solution $(a, b, c)$ to \eqref{dio:eq:original}, where $a$, $b$, and $c$ are roughly $80$-digit integers (specifically $80$, $80$, and $81$ digits respectively).
+\end{theorem}
+
+\end{document}
