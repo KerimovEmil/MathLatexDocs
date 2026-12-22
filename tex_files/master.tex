@@ -33,16 +33,20 @@
 \tableofcontents
 \clearpage
 
+% Suppress individual subfile TOCs inside the master compendium so pdfTeX
+% does not open duplicate .toc write streams or repeat the master TOC.
+\renewcommand{\tableofcontents}{}
+
 % ========================================================
-\part{Continued Fractions \& Dynamical Systems}
+\part{Foundations of Real Analysis, Series \& Measure Theory}
 % ========================================================
-\input{continued_fraction_main.tex}
+\input{real_analysis_foundations_main.tex}
 \clearpage
 
-\input{markov_lagrange_irrationality.tex}
+\input{series_convergence_tests_main.tex}
 \clearpage
 
-\input{gauss_kuzmin_wirsing.tex}
+\input{measure_theory_probability_main.tex}
 \clearpage
 
 % ========================================================
@@ -69,26 +73,74 @@
 \input{Gaussian_integral_main.tex}
 \clearpage
 
-\input{Fourier_Series_main.tex}
+\input{elliptic_integrals_agm_main.tex}
+\clearpage
+
+\input{special_integrals_series_main.tex}
 \clearpage
 
 \input{useful_imaginary_identities_main.tex}
 \clearpage
 
-\input{basic_trig_functions.tex}
+% ========================================================
+\part{Integral Transforms, Distributions \& Harmonic Analysis}
+% ========================================================
+\input{Fourier_Series_main.tex}
+\clearpage
+
+\input{fourier_transform_main.tex}
+\clearpage
+
+\input{laplace_transform_main.tex}
+\clearpage
+
+\input{normal_distribution_main.tex}
 \clearpage
 
 % ========================================================
-\part{Number Theory \& Algebraic Structures}
+\part{Complex Analysis \& Residue Calculus}
 % ========================================================
+\input{complex_analysis_main.tex}
+\clearpage
+
+% ========================================================
+\part{Number Theory \& Diophantine Equations}
+% ========================================================
+\input{elementary_number_theory_main.tex}
+\clearpage
+
+\input{analytic_number_theory_primes_main.tex}
+\clearpage
+
+\input{irrationality_proofs_main.tex}
+\clearpage
+
+\input{diophantine_equations_main.tex}
+\clearpage
+
 \input{class_numbers_main.tex}
 \clearpage
 
 \input{j_invariant_main.tex}
 \clearpage
 
+\input{Ramanujan_Identity_main.tex}
+\clearpage
+
 % ========================================================
-\part{Sequences, Series \& Combinatorics}
+\part{Continued Fractions \& Dynamical Systems}
+% ========================================================
+\input{continued_fraction_main.tex}
+\clearpage
+
+\input{markov_lagrange_irrationality.tex}
+\clearpage
+
+\input{gauss_kuzmin_wirsing.tex}
+\clearpage
+
+% ========================================================
+\part{Sequences, Combinatorics \& Recurrences}
 % ========================================================
 \input{fibonacci_numbers_main.tex}
 \clearpage
@@ -102,6 +154,12 @@
 \input{Pascal_s_row_sum_main.tex}
 \clearpage
 
+\input{combinatorics_binomial_identities_main.tex}
+\clearpage
+
+\input{polynomial_interpolation_recurrences_main.tex}
+\clearpage
+
 \input{Geometric_Series_main.tex}
 \clearpage
 
@@ -112,7 +170,7 @@
 \clearpage
 
 % ========================================================
-\part{Algebra \& Polynomials}
+\part{Algebra, Polynomials \& Ramanujan Identities}
 % ========================================================
 \input{quadratic_equation_main.tex}
 \clearpage
@@ -120,11 +178,11 @@
 \input{Exact_Polynomial_solutions_equations_main.tex}
 \clearpage
 
-\input{Ramanujan_Identity_main.tex}
+\input{ramanujan_lost_notebook_341_main.tex}
 \clearpage
 
 % ========================================================
-\part{Linear Algebra \& Optimization}
+\part{Linear Algebra, Vector Calculus \& Optimization}
 % ========================================================
 \input{proof_eigenvalue_are_lagrange_mult.tex}
 \clearpage
@@ -132,9 +190,18 @@
 \input{Symmetric_Positive_Definite_matrix_bounds_main.tex}
 \clearpage
 
+\input{vector_calculus_coordinates_main.tex}
+\clearpage
+
 % ========================================================
-\part{Approximations \& Elementary Methods}
+\part{Geometry, Trigonometry \& Elementary Methods}
 % ========================================================
+\input{basic_trig_functions.tex}
+\clearpage
+
+\input{euclidean_geometry_trig_main.tex}
+\clearpage
+
 \input{slope_of_tangent_without_derivative_main.tex}
 \clearpage
 
