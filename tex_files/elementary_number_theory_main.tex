@@ -805,6 +805,11 @@ Reducing modulo $ab$ produces a unique integer $x \in [0, ab)$ satisfying $x \eq
 Uniqueness modulo $ab$ also follows directly from \cref{ent:prop:coprime-moduli}.
 \end{proof}
 
+\begin{remark}[Polynomial Analogue: Lagrange Interpolation]
+\label{ent:rem:crt-lagrange}
+Applying the same constructive idea in the polynomial ring $F[x]$ with pairwise coprime linear moduli $(x - x_1), \dots, (x - x_{n+1})$ yields \extref{pir:thm:lagrange-interpolation}{Lagrange Interpolation}: the condition $P(x_m) = y_m$ is the congruence $P(x) \equiv y_m \pmod{x - x_m}$, and the Lagrange basis polynomials $l_m(x) = \prod_{k \neq m} \frac{x - x_k}{x_m - x_k}$ are precisely the CRT indicator elements satisfying $l_m(x) \equiv \delta_{mj} \pmod{x - x_j}$.
+\end{remark}
+
 \begin{theorem}[Multiplicativity of $\phi$]
 \label{ent:thm:phi-multiplicative}
 If $a, b > 0$ and $\gcd(a, b) = 1$, then $\phi(ab) = \phi(a)\phi(b)$.

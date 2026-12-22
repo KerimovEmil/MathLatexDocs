@@ -1,0 +1,387 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{Euclidean Geometry and Trigonometric Identities}
+\author{Emil Kerimov}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Vector Proof of the Law of Cosines}\label{geo:sec:law-of-cosines}
+
+\begin{theorem}[Law of Cosines]\label{geo:thm:law-of-cosines}
+Let $\vec{a}$ and $\vec{b}$ be two vectors with magnitudes $a = \|\vec{a}\|$, $b = \|\vec{b}\|$, and let $\theta$ be the angle between them. If $\vec{c} = \vec{a} + \vec{b}$ has magnitude $c = \|\vec{c}\|$, then
+\begin{equation}\label{geo:eq:law-of-cosines-vec}
+  \boxed{c^2 = a^2 + b^2 + 2ab\cos\theta.}
+\end{equation}
+Equivalently, for a triangle with side lengths $a, b, c$ and interior angle $\gamma = \pi - \theta$ opposite side $c$,
+\begin{equation}\label{geo:eq:law-of-cosines-tri}
+  c^2 = a^2 + b^2 - 2ab\cos\gamma.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.15, >=Stealth]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (2.4,0);
+    \coordinate (C) at (3.7,1.45);
+    \coordinate (Ext) at (3.4,0);
+
+    \draw[thick, ->] (O) -- (A) node[midway, below] {$\vec{a}$};
+    \draw[thick, ->] (A) -- (C) node[midway, below right] {$\vec{b}$};
+    \draw[thick, ->] (O) -- (C) node[midway, above left] {$\vec{c} = \vec{a} + \vec{b}$};
+
+    % Dashed extension of vector a to show the angle theta between a and b
+    \draw[dashed, gray] (A) -- (Ext);
+    \draw (2.85,0) arc[start angle=0, end angle=48.1, radius=0.45];
+    \node at (3.08,0.23) {$\theta$};
+
+    % Interior angle gamma
+    \draw (1.95,0) arc[start angle=180, end angle=48.1, radius=0.45];
+    \node at (2.15,0.28) {$\gamma$};
+  \end{tikzpicture}
+  \caption{Vector triangle for $\vec{c} = \vec{a} + \vec{b}$, showing the angle $\theta$ between $\vec{a}$ and $\vec{b}$ and the supplementary interior angle $\gamma = \pi - \theta$.}
+  \label{geo:fig:law-of-cosines}
+\end{figure}
+
+\begin{proof}
+Consider the vector sum $\vec{c} = \vec{a} + \vec{b}$. Taking the dot product of $\vec{c}$ with itself gives
+\begin{align*}
+  c^2 &= \vec{c} \cdot \vec{c} = (\vec{a} + \vec{b}) \cdot (\vec{a} + \vec{b}) \\
+      &= \vec{a} \cdot \vec{a} + \vec{a} \cdot \vec{b} + \vec{b} \cdot \vec{a} + \vec{b} \cdot \vec{b} \\
+      &= a^2 + b^2 + 2ab\cos\theta,
+\end{align*}
+since $\vec{a}\cdot\vec{b} = \vec{b}\cdot\vec{a} = ab\cos\theta$. When $\gamma = \pi - \theta$ denotes the interior angle of the triangle between sides $a$ and $b$, the identity $\cos(\pi - \gamma) = -\cos\gamma$ immediately yields~\eqref{geo:eq:law-of-cosines-tri}.
+\end{proof}
+
+
+\section{Thales' Theorem}\label{geo:sec:thales}
+
+\begin{theorem}[Thales' Theorem]\label{geo:thm:thales}
+If $A, B, C$ are distinct points on a circle such that the segment $AB$ is a diameter of the circle, then the angle $\gamma = \angle ACB$ is a right angle:
+\begin{equation}\label{geo:eq:thales}
+  \boxed{\gamma = 90^\circ.}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.1]
+    % Left figure: triangle inscribed in semicircle
+    \begin{scope}[xshift=0cm]
+      \draw[thick] (-2,0) -- (2,0);
+      \draw[thick] (2,0) arc[start angle=0, end angle=180, radius=2];
+      \coordinate (A1) at (-2,0);
+      \coordinate (B1) at (2,0);
+      \coordinate (C1) at (0.65,1.891);
+      \draw[thick] (A1) -- (C1) -- (B1);
+
+      \node[below left] at (A1) {$A$};
+      \node[below right] at (B1) {$B$};
+      \node[above] at (C1) {$C$};
+
+      % Angles
+      \node at (-1.35,0.22) {$\alpha$};
+      \node at (1.58,0.24) {$\beta$};
+      \node at (0.58,1.52) {$\gamma$};
+    \end{scope}
+
+    % Arrow between diagrams
+    \node at (2.8,0.9) {$\Longrightarrow$};
+
+    % Right figure: drawing radius OC to split into two isosceles triangles
+    \begin{scope}[xshift=5.6cm]
+      \draw[thick] (-2,0) -- (2,0);
+      \draw[thick] (2,0) arc[start angle=0, end angle=180, radius=2];
+      \coordinate (O2) at (0,0);
+      \coordinate (A2) at (-2,0);
+      \coordinate (B2) at (2,0);
+      \coordinate (C2) at (0.65,1.891);
+      \draw[thick] (A2) -- (C2) -- (B2);
+      \draw[thick, blue!70!black] (O2) -- (C2) node[midway, left] {$r$};
+
+      \fill (O2) circle (1.5pt);
+      \node[below left] at (A2) {$A$};
+      \node[below right] at (B2) {$B$};
+      \node[above] at (C2) {$C$};
+      \node[below] at (-1,0) {$r$};
+      \node[below] at (1,0) {$r$};
+
+      % Angles
+      \node at (-1.35,0.22) {$\alpha$};
+      \node at (1.58,0.24) {$\beta$};
+      \node at (0.28,1.48) {$\alpha$};
+      \node at (0.78,1.35) {$\beta$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Proof of Thales' theorem by drawing the radius $OC$ to partition $\triangle ABC$ into two isosceles triangles.}
+  \label{geo:fig:thales}
+\end{figure}
+
+\begin{proof}
+Let $O$ be the center of the semicircle and $r$ its radius, so $OA = OB = OC = r$ (Figure~\ref{geo:fig:thales}). Drawing the radius $OC$ partitions $\triangle ABC$ into two isosceles triangles, $\triangle AOC$ and $\triangle BOC$.
+
+By the base-angle property of isosceles triangles (or equivalently by the Law of Sines),
+\[
+  \angle OAC = \angle OCA = \alpha \qquad \text{and} \qquad \angle OBC = \angle OCB = \beta.
+\]
+Hence the angle at $C$ satisfies $\gamma = \alpha + \beta$. Since the interior angles of $\triangle ABC$ sum to $180^\circ$,
+\[
+  \alpha + (\alpha + \beta) + \beta = 180^\circ \implies 2(\alpha + \beta) = 180^\circ \implies \alpha + \beta = 90^\circ.
+\]
+Therefore $\gamma = \alpha + \beta = 90^\circ$.
+\end{proof}
+
+
+\section{The Inscribed Angle Theorem}\label{geo:sec:inscribed-angle}
+
+\begin{theorem}[Inscribed Angle Theorem]\label{geo:thm:inscribed-angle}
+In a circle, an inscribed angle $\varphi$ subtending a given arc is half the central angle $\theta$ subtending the same arc:
+\begin{equation}\label{geo:eq:inscribed-angle}
+  \boxed{\varphi = \frac{1}{2}\theta \qquad (\text{equivalently, } \theta = 2\varphi).}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.15]
+    % Case 1: Center inside the inscribed angle
+    \begin{scope}[xshift=0cm]
+      \def\R{1.65}
+      \coordinate (O) at (0,0);
+      \coordinate (V) at ({-\R*cos(35)},{-\R*sin(35)});
+      \coordinate (D) at ({\R*cos(35)},{\R*sin(35)});
+      \coordinate (P) at ({\R*cos(85)},{\R*sin(85)});
+      \coordinate (Q) at ({\R*cos(-5)},{\R*sin(-5)});
+
+      \draw[thick] (O) circle (\R);
+      \draw[thick] (V) -- (P);
+      \draw[thick] (V) -- (Q);
+      \draw[thick, blue!70!black] (O) -- (P) node[midway, left] {$r$};
+      \draw[thick, blue!70!black] (O) -- (Q) node[midway, below] {$r$};
+      \draw[dashed, gray] (V) -- (D);
+      \draw[thick, blue!70!black] (V) -- (O) node[midway, above left] {$r$};
+
+      \fill (O) circle (1.5pt);
+      \fill (V) circle (1.3pt);
+      \fill (P) circle (1.3pt);
+      \fill (Q) circle (1.3pt);
+
+      % Angle labels
+      \node[font=\footnotesize] at (-0.82,-0.32) {$\varphi_1$};
+      \node[font=\footnotesize] at (-0.68,-0.78) {$\varphi_2$};
+      \node[font=\footnotesize] at (0.36,0.52) {$\theta_1$};
+      \node[font=\footnotesize] at (0.58,0.12) {$\theta_2$};
+      \node[font=\footnotesize] at (0.04,1.22) {$\varphi_1$};
+      \node[font=\footnotesize] at (1.12,-0.30) {$\varphi_2$};
+
+      \node[below] at (0,-1.85) {Case 1: Center inside $\varphi$};
+    \end{scope}
+
+    % Case 2: Center outside the inscribed angle
+    \begin{scope}[xshift=5.2cm]
+      \def\R{1.65}
+      \coordinate (O) at (0,0);
+      \coordinate (V) at ({-\R*cos(45)},{-\R*sin(45)});
+      \coordinate (D) at ({\R*cos(45)},{\R*sin(45)});
+      \coordinate (P) at ({\R*cos(105)},{\R*sin(105)});
+      \coordinate (Q) at ({\R*cos(65)},{\R*sin(65)});
+
+      \draw[thick] (O) circle (\R);
+      \draw[thick] (V) -- (P);
+      \draw[thick] (V) -- (Q);
+      \draw[thick, blue!70!black] (O) -- (P);
+      \draw[thick, blue!70!black] (O) -- (Q);
+      \draw[dashed, gray] (V) -- (D);
+
+      \fill (O) circle (1.5pt);
+      \fill (V) circle (1.3pt);
+      \fill (P) circle (1.3pt);
+      \fill (Q) circle (1.3pt);
+
+      % Angle labels
+      \node[font=\footnotesize] at (-0.98,-0.45) {$\varphi_1$};
+      \node[font=\footnotesize] at (-0.42,-0.65) {$\varphi_2$};
+      \node[font=\footnotesize] at (0.08,0.72) {$\theta_1$};
+      \node[font=\footnotesize] at (0.50,0.68) {$\theta_2$};
+
+      \node[below] at (0,-1.85) {Case 2: Center outside $\varphi_1$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{The two general configurations for the Inscribed Angle Theorem: drawing the diameter through the vertex reduces both cases to isosceles triangles.}
+  \label{geo:fig:inscribed-angle}
+\end{figure}
+
+\begin{proof}
+Draw the diameter from the vertex of the inscribed angle through the center $O$ of the circle (Figure~\ref{geo:fig:inscribed-angle}).
+
+\textbf{Case 1: The center lies on or inside the inscribed angle.}
+The diameter splits the inscribed angle into $\varphi = \varphi_1 + \varphi_2$ and the central angle into $\theta = \theta_1 + \theta_2$. Because all radii have length $r$, the chord and the two radii form an isosceles triangle with base angles $\varphi_1$ and apex angle $180^\circ - \theta_1$ at $O$ (and similarly a second isosceles triangle with base angles $\varphi_2$ and apex angle $180^\circ - \theta_2$). Summing angles in each triangle gives
+\begin{align*}
+  \varphi_1 + \varphi_1 + (180^\circ - \theta_1) = 180^\circ &\implies \varphi_1 = \frac{1}{2}\theta_1, \\
+  \varphi_2 + \varphi_2 + (180^\circ - \theta_2) = 180^\circ &\implies \varphi_2 = \frac{1}{2}\theta_2.
+\end{align*}
+(If one chord of the inscribed angle is already a diameter, this single-triangle step completes the proof.) Adding the two equations yields
+\[
+  \theta = \theta_1 + \theta_2 = 2\varphi_1 + 2\varphi_2 = 2\varphi.
+\]
+
+\textbf{Case 2: The center lies outside the inscribed angle.}
+Let $\varphi_1$ be the inscribed angle and $\theta_1$ its central angle. Drawing the diameter through the vertex creates an adjacent inscribed angle $\varphi_2$ with central angle $\theta_2$ such that the combined inscribed angle $\varphi_1 + \varphi_2$ has one side along the diameter and subtends the central angle $\theta_1 + \theta_2$. Applying the diameter case to both angles gives
+\[
+  \varphi_1 + \varphi_2 = \frac{1}{2}(\theta_1 + \theta_2) \qquad \text{and} \qquad \theta_2 = 2\varphi_2.
+\]
+Substituting $\varphi_2 = \frac{1}{2}\theta_2$ into the first relation yields $\varphi_1 = \frac{1}{2}\theta_1$.
+\end{proof}
+
+
+\section{Heron's Formula}\label{geo:sec:herons-formula}
+
+\begin{theorem}[Heron's Formula]\label{geo:thm:heron}
+Let a triangle have side lengths $a, b, c$ and semiperimeter $s = \dfrac{a + b + c}{2}$. Then its area is given solely in terms of its side lengths by
+\begin{equation}\label{geo:eq:heron}
+  \boxed{\operatorname{Area} = \sqrt{s(s-a)(s-b)(s-c)}.}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.15]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4.2,0);
+    \coordinate (C) at (2.8,1.9);
+    \coordinate (H) at (2.8,0);
+
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \draw[dashed, thick] (C) -- (H) node[midway, right] {$h$};
+    % Right-angle marker at H
+    \draw (2.8,0.22) -- (3.02,0.22) -- (3.02,0);
+
+    \node[above left] at (1.4,0.95) {$a$};
+    \node[above right] at (3.5,0.95) {$b$};
+    \node[below] at (1.4,-0.08) {$x$};
+    \node[below] at (3.5,-0.08) {$c - x$};
+
+    % Brace-like dimension line for full base c
+    \draw[|<->|, gray] (0,-0.62) -- (4.2,-0.62) node[midway, fill=white, text=black] {$c$};
+  \end{tikzpicture}
+  \caption{Triangle with sides $a, b, c$ and altitude $h$ splitting base $c$ into segments $x$ and $c - x$.}
+  \label{geo:fig:heron}
+\end{figure}
+
+\begin{proof}
+Drop an altitude of length $h$ onto side $c$, splitting $c$ into segments of lengths $x$ and $c - x$ (Figure~\ref{geo:fig:heron}). The area of the triangle is $\operatorname{Area} = \frac{1}{2}ch$.
+
+Applying the Pythagorean theorem to the two right triangles gives
+\begin{equation*}
+  x^2 + h^2 = a^2 \qquad \text{and} \qquad (c - x)^2 + h^2 = b^2.
+\end{equation*}
+Expanding the second equation and substituting $x^2 + h^2 = a^2$:
+\begin{align*}
+  c^2 - 2xc + x^2 + h^2 &= b^2 \\
+  c^2 - 2xc + a^2 &= b^2 \\
+  2xc &= c^2 + a^2 - b^2 \\
+  x &= \frac{1}{2c}\bigl(c^2 + a^2 - b^2\bigr).
+\end{align*}
+Substituting $x$ back into $x^2 + h^2 = a^2$ yields
+\begin{align*}
+  h^2 &= a^2 - \frac{1}{4c^2}\bigl(c^2 + a^2 - b^2\bigr)^2 \\
+      &= a^2 - \frac{1}{4c^2}\bigl(c^4 + 2c^2 a^2 - 2c^2 b^2 - 2a^2 b^2 + a^4 + b^4\bigr).
+\end{align*}
+Keeping the compact squared form and substituting $h$ into $\operatorname{Area} = \frac{1}{2}ch$, we factor repeatedly using the difference of squares:
+\begin{align*}
+  \operatorname{Area}
+  &= \frac{1}{2}c\sqrt{a^2 - \frac{1}{4c^2}\bigl(c^2 + a^2 - b^2\bigr)^2} \\
+  &= \frac{1}{2}\sqrt{(ca)^2 - \frac{1}{4}\bigl(c^2 + a^2 - b^2\bigr)^2} \\
+  &= \frac{1}{4}\sqrt{4a^2 c^2 - \bigl(c^2 + a^2 - b^2\bigr)^2} \\
+  &= \frac{1}{4}\sqrt{\bigl(2ac + c^2 + a^2 - b^2\bigr)\bigl(2ac - c^2 - a^2 + b^2\bigr)} \\
+  &= \frac{1}{4}\sqrt{\bigl[(a + c)^2 - b^2\bigr]\bigl[b^2 - (a - c)^2\bigr]} \\
+  &= \frac{1}{4}\sqrt{(a + c - b)(a + c + b)(b - a + c)(b + a - c)} \\
+  &= \sqrt{\frac{a + b + c}{2} \cdot \frac{a + c - b}{2} \cdot \frac{b + c - a}{2} \cdot \frac{a + b - c}{2}} \\
+  &= \sqrt{\frac{a + b + c}{2} \left(\frac{a + b + c}{2} - b\right) \left(\frac{a + b + c}{2} - a\right) \left(\frac{a + b + c}{2} - c\right)}.
+\end{align*}
+Defining the semiperimeter $s = \dfrac{a + b + c}{2}$, we obtain
+\[
+  \operatorname{Area} = \sqrt{s(s-a)(s-b)(s-c)}. \qedhere
+\]
+\end{proof}
+
+
+\section{Geometric Construction of \texorpdfstring{$\sqrt{a}$}{sqrt(a)}}\label{geo:sec:sqrt-construction}
+
+\begin{theorem}[Semicircle Construction of the Square Root]\label{geo:thm:sqrt-construction}
+Given a positive length $a > 0$, construct a diameter of total length $a + 1$ by joining collinear segments of lengths $a$ and $1$, and draw a semicircle on this diameter. If $x$ is the length of the perpendicular segment erected from the junction point to the semicircle, then
+\begin{equation}\label{geo:eq:sqrt-construction}
+  \boxed{x = \sqrt{a}.}
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.15]
+    % Semicircle with diameter a + 1 = 3.2 + 1.0 = 4.2, radius R = 2.1, center at (2.1, 0)
+    \def\aLen{3.2}
+    \def\oneLen{1.0}
+    \def\R{2.1}
+    % Height x = sqrt(3.2 * 1.0) = 1.78885
+    \def\xLen{1.78885}
+
+    \coordinate (A) at (0,0);
+    \coordinate (J) at (\aLen,0);
+    \coordinate (B) at ({\aLen+\oneLen},0);
+    \coordinate (P) at (\aLen,\xLen);
+
+    % Semicircle and diameter
+    \draw[thick] (A) -- (B);
+    \draw[thick] (B) arc[start angle=0, end angle=180, radius=\R];
+
+    % Perpendicular x and chords l, h
+    \draw[thick, blue!70!black] (J) -- (P) node[midway, left] {$x$};
+    \draw[thick] (A) -- (P) node[midway, above left] {$\ell$};
+    \draw[thick] (B) -- (P) node[midway, above right] {$h$};
+
+    % Right-angle marker at J
+    \draw (\aLen,0.22) -- ({\aLen-0.22},0.22) -- ({\aLen-0.22},0);
+    % Right-angle marker at P (between PA and PB)
+    % Unit vectors from P: toward A is (-3.2,-1.789)/3.666 = (-0.873,-0.488), toward B is (1.0,-1.789)/2.049 = (0.488,-0.873)
+    \draw ({\aLen-0.218},{\xLen-0.122}) -- ({\aLen-0.096},{\xLen-0.340}) -- ({\aLen+0.122},{\xLen-0.218});
+
+    % Segment labels
+    \node[below] at (1.6,-0.05) {$a$};
+    \node[below] at (3.7,-0.05) {$1$};
+
+    % Angle labels
+    \node[font=\footnotesize] at (0.68,0.18) {$\alpha$};
+    \node[font=\footnotesize] at (3.94,0.24) {$\beta$};
+    \node[font=\footnotesize] at (2.94,1.38) {$\beta$};
+    \node[font=\footnotesize] at (3.35,1.25) {$\alpha$};
+
+    \fill (A) circle (1.3pt);
+    \fill (B) circle (1.3pt);
+    \fill (J) circle (1.3pt);
+    \fill (P) circle (1.3pt);
+  \end{tikzpicture}
+  \caption{Geometric construction of $x = \sqrt{a}$ on a semicircle of diameter $a + 1$, using Thales' theorem.}
+  \label{geo:fig:sqrt-construction}
+\end{figure}
+
+\begin{proof}
+Connect the top endpoint of the perpendicular $x$ to both endpoints of the diameter, forming a triangle with legs $\ell$ (above the segment of length $a$) and $h$ (above the segment of length $1$), and hypotenuse $a + 1$ (Figure~\ref{geo:fig:sqrt-construction}).
+
+By Thales' Theorem (Theorem~\ref{geo:thm:thales}), the angle inscribed in the semicircle is a right angle ($\alpha + \beta = 90^\circ$). Applying the Pythagorean theorem to each of the two smaller right triangles and to the large right triangle gives
+\[
+  \ell^2 = a^2 + x^2, \qquad h^2 = 1^2 + x^2, \qquad \ell^2 + h^2 = (a + 1)^2.
+\]
+Equating the two expressions for $\ell^2 + h^2$:
+\begin{align*}
+  \ell^2 + h^2 = a^2 + 2a + 1 &= (a^2 + x^2) + (1^2 + x^2) = a^2 + 1 + 2x^2 \\
+  \implies 2a &= 2x^2 \\
+  \implies x^2 &= a \\
+  \implies x &= \sqrt{a}. \qedhere
+\end{align*}
+\end{proof}
+
+\end{document}

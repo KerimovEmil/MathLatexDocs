@@ -915,6 +915,15 @@
         \end{gather*}
     \end{theorem}
 
+    \subsubsection{Alternative Proof via Laplace Convolution}\label{gf:subsubsec:beta-gamma-laplace}
+    The identity $B(p, q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ (writing $B(p, q) = \beta(p, q)$ as in Definition~\ref{gf:beta def}, for $p, q > 0$) also admits a concise four-line derivation using \extref{lt:thm:beta-gamma-laplace}{the Laplace Convolution Theorem}:
+    \begin{align*}
+        (t^{p-1} * t^{q-1})(t) &= \int_{0}^{t} (t - \tau)^{p-1} \tau^{q-1} \dd\tau \stackrel{u = \frac{t-\tau}{t}}{=} t^{p+q-1} \int_{0}^{1} u^{p-1}(1-u)^{q-1} \dd u = t^{p+q-1} B(p, q), \\
+        \Lop\{t^{p-1} * t^{q-1}\} &= \Lop\{t^{p-1}\}\,\Lop\{t^{q-1}\} = \frac{\Gamma(p)}{s^{p}} \cdot \frac{\Gamma(q)}{s^{q}} = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)} \cdot \frac{\Gamma(p+q)}{s^{p+q}}, \\
+        \implies t^{p-1} * t^{q-1} &= \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)} t^{p+q-1} = t^{p+q-1} B(p, q), \\
+        \implies B(p, q) &= \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+    \end{align*}
+
     \subsection{Relation to integral of powers of sin(x) and cos(x)}\label{gf:subsec:relation-to-integral-of-powers-of-sin(x)-and-cos(x)}
 
     \begin{theorem}
