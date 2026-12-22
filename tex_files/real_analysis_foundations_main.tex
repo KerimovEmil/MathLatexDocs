@@ -1,0 +1,732 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+
+\title{\textbf{Real Analysis Foundations}\\[4pt]\large Axioms of the Real Numbers, Completeness, Countability, and the Riemann Integral}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{Based on the lecture notes of William Chen.}
+
+% ============================================================================
+\section{The Real Numbers and Axioms}
+\label{ra:sec:axioms}
+
+We begin by properly examining the real numbers, denoted $\R$, through their field and order axioms, together with the axiomatic characterization of the natural numbers $\N$.
+
+\subsection{Field and Order Axioms}
+\label{ra:subsec:field-order}
+
+\paragraph{Field Axioms.} For all $a, b, c \in \R$:
+\begin{enumerate}[label=(A\arabic*), leftmargin=3em]
+  \item $a + b \in \R$,
+  \item $a + (b + c) = (a + b) + c$,
+  \item $a + 0 = a$,
+  \item $\exists\, {-a} \in \R$ such that $a + (-a) = 0$,
+  \item $a + b = b + a$.
+\end{enumerate}
+\begin{enumerate}[label=(M\arabic*), leftmargin=3em]
+  \item $ab \in \R$,
+  \item $a(bc) = (ab)c$,
+  \item $a \cdot 1 = a$,
+  \item if $a \neq 0$, then $\exists\, a^{-1} \in \R$ such that $aa^{-1} = 1$,
+  \item $ab = ba$.
+\end{enumerate}
+\begin{enumerate}[label=(D), leftmargin=3em]
+  \item $a(b + c) = ab + ac$.
+\end{enumerate}
+Thus $\R$ forms an abelian group under addition, $\R \setminus \{0\}$ forms an abelian group under multiplication, and $\R$ forms a field under addition and multiplication.
+
+\paragraph{Order Axioms.} For all $a, b, c \in \R$:
+\begin{enumerate}[label=(O\arabic*), leftmargin=3em]
+  \item Exactly one of $a < b$, $a = b$, or $a > b$ holds.
+  \item $a > b$ and $b > c$ implies $a > c$.
+  \item $a > b$ implies $a + c > b + c$.
+  \item $a > b$ and $c > 0$ implies $ac > bc$.
+\end{enumerate}
+
+\subsection{The Natural Numbers and Induction}
+\label{ra:subsec:naturals}
+
+An important subset of $\R$ is the set of natural numbers $\N = \{1, 2, 3, \dots\}$, also denoted $\Z^+$.
+
+\begin{definition}[Natural Numbers]
+\label{ra:def:naturals}
+The set $\N \subseteq \R$ is characterized by the following properties:
+\begin{enumerate}[label=(N\arabic*), leftmargin=3.5em]
+  \item $1 \in \N$.
+  \item If $n \in \N$, then $n + 1$, called the \emph{successor} of $n$, belongs to $\N$.
+  \item Every $n \in \N$ except for $1$ is the successor of some number in $\N$.
+\end{enumerate}
+\begin{enumerate}[label=(WO), leftmargin=3.5em]
+  \item Every non-empty subset of $\N$ has a least element.
+\end{enumerate}
+\end{definition}
+
+Property (WO) is called the \emph{well-ordering principle}. Without the (WO) axiom, the set $\N$ could include non-integer (decimal) values. It can be shown that (WO) implies the principle of mathematical induction in both its weak and strong forms:
+
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Principle of Induction (Weak Form):} Suppose the statement $p(n)$ satisfies:
+  \begin{enumerate}[label=(PIW\arabic*), leftmargin=4em]
+    \item $p(1)$ is true;
+    \item $p(n + 1)$ is true whenever $p(n)$ is true.
+  \end{enumerate}
+  Then $p(n)$ is true for all $n \in \N$.
+
+  \item \textbf{Principle of Induction (Strong Form):} Suppose the statement $p(n)$ satisfies:
+  \begin{enumerate}[label=(PIS\arabic*), leftmargin=4em]
+    \item $p(1)$ is true;
+    \item $p(n + 1)$ is true whenever $p(m)$ is true for all $m \le n$.
+  \end{enumerate}
+  Then $p(n)$ is true for all $n \in \N$.
+\end{itemize}
+
+% ============================================================================
+\section{Completeness of the Real Numbers}
+\label{ra:sec:completeness}
+
+The set $\Z$ of integers is an extension of $\N$ which includes $0$ and $-n$ for all $n \in \N$. The set $\Q$ of all rational numbers is the set of all real numbers of the form $pq^{-1}$, where $p \in \Z$ and $q \in \N$.
+
+The set $\Q$ is incomplete, as seen by the following theorem.
+
+\begin{theorem}[Theorem 1A]
+\label{ra:thm:sqrt2-irrational}
+No rational number $x \in \Q$ satisfies $x^2 = 2$.
+\end{theorem}
+
+\begin{proof}
+Suppose on the contrary that $x = p/q \in \Q$ satisfies $x^2 = 2$. Without loss of generality, assume that $p$ and $q$ have no common divisors. Then
+\begin{align*}
+  p^2 = 2q^2
+  &\implies p^2 \text{ is even} \implies p \text{ is even} \implies p = 2r \quad (r \in \Z) \\
+  &\implies 4r^2 = 2q^2 \implies 2r^2 = q^2 \implies q^2 \text{ is even} \implies q \text{ is even}.
+\end{align*}
+Thus $p$ and $q$ share a common divisor of $2$, contradicting our assumption. Hence no rational number satisfies $x^2 = 2$.
+\end{proof}
+
+\begin{definition}[Bounded Sets]
+\label{ra:def:bounded}
+A non-empty set $S$ of real numbers is said to be \emph{bounded above} if there exists a number $k \in \R$ such that $x \le k$ for every $x \in S$; the number $k$ is called an \emph{upper bound} of $S$. A similar definition applies for \emph{bounded below} and \emph{lower bound}. A set (or function) is said to be \emph{bounded} if it is both bounded above and bounded below.
+\end{definition}
+
+The axiom that distinguishes the set $\R$ from the set $\Q$ is the completeness axiom, equivalently stated as the Axiom of Bound.
+
+\paragraph{Axiom of Bound (Upper Bound).} Suppose $S$ is a non-empty set of real numbers and $S$ is bounded above. Then there exists a number $M \in \R$ such that:
+\begin{enumerate}[label=(B\arabic*), leftmargin=3em]
+  \item $M$ is an upper bound of $S$;
+  \item given any $\varepsilon > 0$, there exists $s \in S$ such that $s > M - \varepsilon$.
+\end{enumerate}
+
+The \textbf{Axiom of Bound (Lower Bound)} is defined analogously, with $m$ a lower bound of $S$ and $s < m + \varepsilon$ in place of $s > M - \varepsilon$.
+
+\begin{definition}[Supremum and Infimum]
+\label{ra:def:sup-inf}
+The least upper bound $M$ of $S$ is denoted by $M = \sup S$. The greatest lower bound $m$ of $S$ is denoted by $m = \inf S$.
+\end{definition}
+
+\begin{definition}[Irrational Numbers]
+\label{ra:def:irrational}
+A number in $\R \setminus \Q$ is called an \emph{irrational number}.
+\end{definition}
+
+\begin{theorem}[Theorem 1B]
+\label{ra:thm:sqrt2-exists}
+There is a positive real number $M$ satisfying $M^2 = 2$.
+\end{theorem}
+
+\begin{proof}
+Let $S = \{x \in \R : x^2 < 2\}$. Since $0 \in S$, $S$ is non-empty, and $2$ is an upper bound of $S$ (since $x > 2 \implies x^2 > 4$), hence $S$ is bounded above. By the Axiom of Bound, there exists $M = \sup S$ with $M \in \R$. Clearly $M > 0$, since $1 \in S$.
+
+To show that $M = \sqrt{2}$, assume on the contrary that $M^2 \neq 2$. By axiom (O1), we must have either $M^2 < 2$ or $M^2 > 2$.
+\begin{itemize}
+  \item Suppose first that $M^2 < 2$. For $0 < \varepsilon < 1$,
+  \[
+    (M + \varepsilon)^2 = M^2 + 2M\varepsilon + \varepsilon^2 = M^2 + (2M + \varepsilon)\varepsilon < M^2 + (2M + 1)\varepsilon.
+  \]
+  Choosing
+  \[
+    0 < \varepsilon < \min\left\{1, \frac{2 - M^2}{2M + 1}\right\},
+  \]
+  we obtain $(M + \varepsilon)^2 < 2$, so $M + \varepsilon \in S$. This implies $M$ is not $\sup S$, a contradiction.
+
+  \item Next suppose that $M^2 > 2$. For any $\varepsilon > 0$,
+  \[
+    (M - \varepsilon)^2 = M^2 - 2M\varepsilon + \varepsilon^2 > M^2 - 2M\varepsilon.
+  \]
+  Choosing
+  \[
+    0 < \varepsilon < \frac{M^2 - 2}{2M},
+  \]
+  we obtain $(M - \varepsilon)^2 > 2$. Consequently, no element $s \in S$ can satisfy $s > M - \varepsilon$, contradicting (B2).
+\end{itemize}
+Therefore, the only possibility left by (O1) is that $M^2 = 2$, i.e., $M = \sqrt{2}$.
+\end{proof}
+
+\begin{remark}
+\label{ra:rem:nth-roots}
+The argument in \cref{ra:thm:sqrt2-exists} did not depend on the specific value $2$; using the binomial expansion, it can be extended to show that $x^n = c$ has a unique solution $x \in \R$ with $x > 0$ for any $c > 0$ and $n \in \N$.
+\end{remark}
+
+\subsection{Consequences of the Completeness Axiom}
+\label{ra:subsec:completeness-consequences}
+
+\begin{theorem}[Theorem 1C --- Archimedean Property]
+\label{ra:thm:archimedean}
+For every $x \in \R$, there exists $n \in \N$ such that $n > x$.
+\end{theorem}
+
+\begin{proof}
+Suppose $x \in \R$, and assume on the contrary that $n \le x$ for every $n \in \N$. Then $x$ is an upper bound of $\N$, so $\N$ is bounded above. By the Axiom of Bound, $\N$ has a supremum $M = \sup \N$. Then
+\[
+  M \ge n \quad \text{for all } n = 1, 2, 3, \dots.
+\]
+Dropping the $n = 1$ case, we have $M \ge n$ for all $n = 2, 3, 4, \dots$. Every such $n$ can be written as $n = k + 1$ with $k \in \N$, so
+\[
+  M \ge k + 1 \implies M - 1 \ge k \quad \text{for every } k = 1, 2, 3, \dots.
+\]
+Thus $M - 1$ is an upper bound of $\N$, contradicting the assumption that $M = \sup \N$. Hence $\N$ cannot have an upper bound, and therefore for every $x \in \R$ there exists $n \in \N$ such that $n > x$.
+\end{proof}
+
+\begin{theorem}[Theorem 1D --- Density of $\Q$ and $\R \setminus \Q$ in $\R$]
+\label{ra:thm:density}
+The rational and irrational numbers are dense in $\R$. More precisely, between any two distinct real numbers, there exists a rational number and an irrational number.
+\end{theorem}
+
+\begin{proof}
+Suppose that $x, y \in \R$ with $x < y$.
+
+\medskip
+\noindent\textbf{(a)} We first show that there exists $r \in \Q$ such that $x < r < y$.
+
+Suppose first that $x > 0$. Since $y - x \neq 0$ and $y - x \in \R$, we have $\frac{1}{y - x} \in \R$. By the Archimedean Property (\cref{ra:thm:archimedean}), there exists $q \in \N$ such that
+\[
+  q > \frac{1}{y - x} \implies q(y - x) > 1.
+\]
+By the Archimedean Property again, there exists $n \in \N$ such that $n > qx$, so the set
+\[
+  S = \{n \in \N : n > qx\}
+\]
+is a non-empty subset of $\N$. By the well-ordering principle (WO), $S$ has a least element $p$. We claim that $p - 1 \le qx$:
+\begin{itemize}
+  \item if $p = 1$, then $p - 1 = 0 < qx$ holds since $q, x > 0$;
+  \item if $p \neq 1$, then $p - 1 \in \N$, so by the minimality of $p$ in $S$, $p - 1 \le qx$.
+\end{itemize}
+Hence
+\[
+  qx < p = (p - 1) + 1 < qx + q(y - x) = qy \implies x < \frac{p}{q} < y,
+\]
+so $r = p/q \in \Q$ satisfies $x < r < y$.
+
+If $x \le 0$, then by the Archimedean Property there exists $k \in \N$ such that $k > -x$, so $x + k > 0$. Applying the previous case to $x + k < y + k$, there exists $s \in \Q$ such that
+\[
+  x + k < s < y + k \implies x < s - k < y,
+\]
+and $r = s - k \in \Q$.
+
+\medskip
+\noindent\textbf{(b)} We now show that there exists $z \in \R \setminus \Q$ such that $x < z < y$. By part (a), there exist $r_1, r_2 \in \Q$ such that $x < r_1 < r_2 < y$. Consider the number
+\[
+  z = r_1 + (r_2 - r_1)\frac{\sqrt{2}}{2}.
+\]
+Since $\sqrt{2}$ is irrational (\cref{ra:thm:sqrt2-irrational}) and $r_1, r_2 \in \Q$ with $r_2 - r_1 > 0$, $z$ is irrational. Moreover, since $0 < \frac{\sqrt{2}}{2} < 1$, we have $r_1 < z < r_2$, and hence $x < z < y$. Thus there exists an irrational number between any two distinct real numbers.
+\end{proof}
+
+% ============================================================================
+\section{Countability}
+\label{ra:sec:countability}
+
+\begin{definition}[Countable Sets]
+\label{ra:def:countable}
+A set $X$ is said to be \emph{countably infinite} if there exists a bijective mapping from $X$ to $\N$. A set $X$ is said to be \emph{countable} if it is finite or countably infinite.
+\end{definition}
+
+\begin{remark}
+\label{ra:rem:enumeration}
+If $X$ is countably infinite, we may write $X = \{x_1, x_2, \dots\}$, understanding that there is a bijective mapping $\phi : X \to \N$ with $\phi(x_n) = n$ for all $n \in \N$.
+\end{remark}
+
+\begin{theorem}[Theorem 1E]
+\label{ra:thm:countable-union}
+A countable union of countable sets is countable.
+\end{theorem}
+
+\begin{proof}
+Let $I$ be a countable index set such that for each $i \in I$, the set $X_i$ is countable. We prove the case where $I$ is countably infinite; the same argument, simplified, holds when $I$ is finite.
+
+Since $I$ is countably infinite, there exists a bijection from $I$ to $\N$, so without loss of generality we assume $I = \N$. For each $n \in \N$, since $X_n$ is countable (assuming without loss of generality that each $X_n$ is non-empty), we may write
+\[
+  X_n = \{a_{n1}, a_{n2}, a_{n3}, \dots\},
+\]
+with the convention that if $X_n$ is finite, the sequence becomes constant from some point onward. The elements of $X = \bigcup_{n \in \N} X_n$ are then arranged in the infinite array
+\[
+\begin{array}{cccc}
+  a_{11} & a_{12} & a_{13} & \cdots \\
+  a_{21} & a_{22} & a_{23} & \cdots \\
+  a_{31} & a_{32} & a_{33} & \cdots \\
+  \vdots & \vdots & \vdots & \ddots
+\end{array}
+\]
+Traversing this array along successive diagonals as illustrated below, and discarding any duplicate elements, produces a bijection between $X$ and $\N$ (or a finite subset of $\N$ if $X$ is finite):
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=1.1cm]
+  \node (11) at (0,2) {$a_{11}$};
+  \node (12) at (1.3,2) {$a_{12}$};
+  \node (13) at (2.6,2) {$a_{13}$};
+  \node (14) at (3.8,2) {$\cdots$};
+  \node (21) at (0,1) {$a_{21}$};
+  \node (22) at (1.3,1) {$a_{22}$};
+  \node (23) at (2.6,1) {$a_{23}$};
+  \node (24) at (3.8,1) {$\cdots$};
+  \node (31) at (0,0) {$a_{31}$};
+  \node (32) at (1.3,0) {$a_{32}$};
+  \node (33) at (2.6,0) {$a_{33}$};
+  \node (34) at (3.8,0) {$\cdots$};
+
+  \draw[->] (11) -- (12);
+  \draw[->] (12) -- (21);
+  \draw[->] (21) -- (31);
+  \draw[->] (31) -- (22);
+  \draw[->] (22) -- (13);
+  \draw[->] (13) -- (14);
+  \draw[->] (23) -- (32);
+\end{tikzpicture}
+\end{center}
+Therefore, a countable union of countable sets is countable.
+\end{proof}
+
+\begin{example}
+\label{ra:ex:Z-countable}
+The set $\Z$ is countable since $\Z = \N \cup \{0\} \cup \{-1, -2, -3, \dots\}$.
+\end{example}
+
+\begin{theorem}[Theorem 1F]
+\label{ra:thm:Q-countable}
+The set $\Q$ is countable.
+\end{theorem}
+
+\begin{proof}
+Any $x \in \Q$ can be written as $p/q$ with $p \in \Z$ and $q \in \N$. For every $n \in \N$, the set
+\[
+  Q_n = \{p/n : p \in \Z\}
+\]
+is in bijection with $\Z$, and therefore $Q_n$ is countable. Hence
+\[
+  \Q = \bigcup_{n \in \N} Q_n
+\]
+is countable by \cref{ra:thm:countable-union}.
+\end{proof}
+
+\begin{theorem}[Theorem 1G]
+\label{ra:thm:subset-countable}
+Any subset of a countable set is countable.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a countable set. If $X$ is finite, then the result is trivial. Assume $X$ is countably infinite, so $X = \{x_1, x_2, x_3, \dots\}$. Let $Y \subseteq X$; again, if $Y$ is finite, the result is trivial. Otherwise, define inductively
+\[
+  n_1 = \min\{n \in \N : x_n \in Y\}, \qquad n_p = \min\{n > n_{p-1} : x_n \in Y\} \quad \forall\, p \ge 2.
+\]
+Then $Y = \{x_{n_1}, x_{n_2}, x_{n_3}, \dots\}$, which establishes a bijection between $X$ (or $\N$) and $Y$. Therefore $Y$ is countably infinite.
+\end{proof}
+
+\begin{theorem}[Theorem 1H]
+\label{ra:thm:R-uncountable}
+The set $\R$ is not countable.
+\end{theorem}
+
+\begin{proof}
+By \cref{ra:thm:subset-countable}, if we prove that $[0, 1)$ is not countable, we are done. Assume on the contrary that $[0, 1)$ is countable, and write $[0, 1) = \{x_1, x_2, x_3, \dots\}$.
+
+For each $n \in \N$, express $x_n$ in decimal notation in the form
+\[
+  x_n = 0.x_{n1} x_{n2} x_{n3} \dots,
+\]
+where for each $k \in \N$ the digit $x_{nk} \in \{0, 1, 2, \dots, 8, 9\}$ (note that for different bases the expansion would change, but would still exist). Thus we have
+\begin{align*}
+  x_1 &= 0.x_{11} x_{12} x_{13} \dots \\
+  x_2 &= 0.x_{21} x_{22} x_{23} \dots \\
+  x_3 &= 0.x_{31} x_{32} x_{33} \dots \\
+      &\;\;\vdots
+\end{align*}
+Now let $y = 0.y_1 y_2 y_3 \dots$, where for each $n \in \N$, $y_n \in \{0, 1, 2, \dots, 8, 9\}$ satisfies
+\[
+  y_n \equiv x_{nn} + c \pmod{10}
+\]
+for a chosen $c \in \{1, 2, 3, 4, 5\}$ (ensuring $y$ has no terminating $9$s ambiguity). Clearly $y \neq x_n$ for every $n \in \N$, yet $y \in [0, 1)$, contradicting the assumption that $[0, 1) = \{x_1, x_2, \dots\}$. Therefore $\R$ is not countable.
+\end{proof}
+
+\begin{remark}
+\label{ra:rem:irrationals-uncountable}
+It also follows from \cref{ra:thm:countable-union} (together with \cref{ra:thm:Q-countable,ra:thm:R-uncountable}) that $\R \setminus \Q$ is not countable.
+\end{remark}
+
+% ============================================================================
+\section{The Riemann Integral}
+\label{ra:sec:riemann-integral}
+
+\subsection{Dissections and Riemann Sums}
+\label{ra:subsec:dissections}
+
+Suppose that a function $f(x)$ is bounded on the interval $[A, B]$, where $A, B \in \R$ and $A < B$, and let
+\[
+  \Delta : A = x_0 < x_1 < x_2 < \dots < x_n = B
+\]
+be a \emph{dissection} of the interval $[A, B]$.
+
+\begin{definition}[Lower and Upper Riemann Sums]
+\label{ra:def:riemann-sums}
+The sum
+\[
+  s(f, \Delta) \equiv \sum_{i=1}^{n} (x_i - x_{i-1}) \inf_{x \in [x_{i-1}, x_i]} f(x)
+\]
+is called the \emph{lower Riemann sum} of $f(x)$ corresponding to the dissection $\Delta$. The sum
+\[
+  S(f, \Delta) \equiv \sum_{i=1}^{n} (x_i - x_{i-1}) \sup_{x \in [x_{i-1}, x_i]} f(x)
+\]
+is called the \emph{upper Riemann sum} of $f(x)$ corresponding to the dissection $\Delta$.
+\end{definition}
+
+\begin{example}[Example 2.1.1]
+\label{ra:ex:x-squared}
+Consider $f(x) = x^2$ on the interval $[0, 1]$. Suppose that $n \in \N$ is given and fixed, and consider the dissection
+\[
+  \Delta_n : 0 = x_0 < x_1 < x_2 < \dots < x_n = 1, \quad \text{where } x_i = \frac{i}{n}.
+\]
+Then
+\[
+  \inf_{x \in [x_{i-1}, x_i]} f(x) = \inf_{\frac{i-1}{n} \le x \le \frac{i}{n}} x^2 = \frac{(i - 1)^2}{n^2},
+  \qquad
+  \sup_{x \in [x_{i-1}, x_i]} f(x) = \frac{i^2}{n^2}.
+\]
+Hence
+\[
+  s(f, \Delta_n) = \sum_{i=1}^{n} (x_i - x_{i-1}) \inf_{x \in [x_{i-1}, x_i]} f(x) = \sum_{i=1}^{n} \frac{(i - 1)^2}{n^3} = \frac{(n - 1)n(2n - 1)}{6n^3},
+\]
+and
+\[
+  S(f, \Delta_n) = \sum_{i=1}^{n} \frac{i^2}{n^3} = \frac{n(n + 1)(2n + 1)}{6n^3}.
+\]
+Note that $s(f, \Delta_n) \le S(f, \Delta_n)$, and as $n \to \infty$ both converge to $\frac{1}{3}$.
+\end{example}
+
+\begin{theorem}[Theorem 2A]
+\label{ra:thm:refinement}
+Suppose that a function $f(x)$ is bounded on the interval $[A, B]$ where $A, B \in \R$ and $A < B$. Suppose further that $\Delta'$ and $\Delta$ are dissections of $[A, B]$ and that $\Delta' \subseteq \Delta$. Then
+\[
+  s(f, \Delta') \le s(f, \Delta) \quad \text{and} \quad S(f, \Delta) \le S(f, \Delta').
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose that $a < b$ are consecutive dissection points of $\Delta'$, and that
+\[
+  a = y_0 < y_1 < \dots < y_m = b
+\]
+are all the dissection points of $\Delta$ in the interval $[a, b]$. Then
+\[
+  \sum_{i=1}^{m} (y_i - y_{i-1}) \inf_{x \in [y_{i-1}, y_i]} f(x)
+  \ge \sum_{i=1}^{m} (y_i - y_{i-1}) \inf_{x \in [a, b]} f(x)
+  = (b - a) \inf_{x \in [a, b]} f(x),
+\]
+and
+\[
+  \sum_{i=1}^{m} (y_i - y_{i-1}) \sup_{x \in [y_{i-1}, y_i]} f(x)
+  \le \sum_{i=1}^{m} (y_i - y_{i-1}) \sup_{x \in [a, b]} f(x)
+  = (b - a) \sup_{x \in [a, b]} f(x).
+\]
+Summing over all consecutive points of $\Delta'$ proves the result.
+\end{proof}
+
+\begin{theorem}[Theorem 2B]
+\label{ra:thm:lower-le-upper-sum}
+Suppose that a function $f$ is bounded on the interval $[A, B]$ where $A, B \in \R$ and $A < B$. Suppose further that $\Delta'$ and $\Delta''$ are dissections of $[A, B]$. Then
+\[
+  s(f, \Delta') \le S(f, \Delta'').
+\]
+\end{theorem}
+
+\begin{proof}
+Consider the common refinement $\Delta = \Delta' \cup \Delta''$, which is a dissection of $[A, B]$. By \cref{ra:thm:refinement},
+\[
+  s(f, \Delta') \le s(f, \Delta) \quad \text{and} \quad S(f, \Delta) \le S(f, \Delta'').
+\]
+Since it is immediate that $s(f, \Delta) \le S(f, \Delta)$, we conclude that $s(f, \Delta') \le S(f, \Delta'')$.
+\end{proof}
+
+\subsection{Lower and Upper Integrals}
+\label{ra:subsec:lower-upper-integrals}
+
+Suppose that $f(x)$ is bounded on the interval $[A, B]$ where $A, B \in \R$ and $A < B$.
+
+\begin{definition}[Lower and Upper Integrals]
+\label{ra:def:lower-upper-integrals}
+The real number
+\[
+  I^-(f, A, B) \equiv \sup_{\Delta} s(f, \Delta),
+\]
+where the supremum is taken over all dissections $\Delta$ of $[A, B]$, is called the \emph{lower integral} of $f(x)$ over $[A, B]$. Similarly,
+\[
+  I^+(f, A, B) \equiv \inf_{\Delta} S(f, \Delta),
+\]
+where the infimum is taken over all dissections $\Delta$ of $[A, B]$, is called the \emph{upper integral} of $f(x)$ over $[A, B]$.
+\end{definition}
+
+\begin{remark}
+\label{ra:rem:sums-bounded}
+Since $f(x)$ is bounded on $[A, B]$, it follows that the sets of values $s(f, \Delta)$ and $S(f, \Delta)$ are bounded above and below, so $I^-(f, A, B)$ and $I^+(f, A, B)$ exist by the Axiom of Bound.
+\end{remark}
+
+\begin{theorem}[Theorem 2C]
+\label{ra:thm:lower-le-upper-integral}
+Suppose $f(x)$ is bounded on $[A, B]$ with $A, B \in \R$ and $A < B$. Then
+\[
+  I^-(f, A, B) \le I^+(f, A, B).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose that $\Delta'$ is any dissection of $[A, B]$. From \cref{ra:thm:lower-le-upper-sum}, $s(f, \Delta') \le S(f, \Delta)$ for all dissections $\Delta$ of $[A, B]$. Taking the infimum over all dissections $\Delta$ of $[A, B]$, we obtain
+\[
+  s(f, \Delta') \le \inf_{\Delta} S(f, \Delta) = I^+(f, A, B).
+\]
+Now taking the supremum over all dissections $\Delta'$ of $[A, B]$, we conclude that
+\[
+  I^-(f, A, B) = \sup_{\Delta'} s(f, \Delta') \le I^+(f, A, B). \qedhere
+\]
+\end{proof}
+
+\subsection{Riemann Integrability}
+\label{ra:subsec:integrability}
+
+Suppose that $f(x)$ is bounded on the interval $[A, B]$ where $A, B \in \R$ and $A < B$.
+
+\begin{definition}[Riemann Integrability]
+\label{ra:def:riemann-integrable}
+Suppose that $I^-(f, A, B) = I^+(f, A, B)$. Then we say that the function $f(x)$ is \emph{Riemann integrable} over $[A, B]$, denoted $f \in \mathcal{R}([A, B])$, and we write
+\[
+  \int_A^B f(x)\dd x = I^+(f, A, B) = I^-(f, A, B).
+\]
+\end{definition}
+
+From \cref{ra:ex:x-squared} for $f(x) = x^2$ on $[0, 1]$, we conclude that $\int_0^1 x^2\dd x = \frac{1}{3}$.
+
+\begin{theorem}[Theorem 2D --- Riemann's Criterion]
+\label{ra:thm:riemann-criterion}
+Given a function $f(x)$ bounded on the interval $[A, B]$ where $A, B \in \R$ and $A < B$, the following two statements are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item $f \in \mathcal{R}([A, B])$;
+  \item given any $\varepsilon > 0$, there exists a dissection $\Delta$ of $[A, B]$ such that $S(f, \Delta) - s(f, \Delta) < \varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a) $\implies$ (b):} If $f \in \mathcal{R}([A, B])$, then $\sup_{\Delta'} s(f, \Delta') = \inf_{\Delta'} S(f, \Delta')$. For every $\varepsilon > 0$, by definition of the supremum and infimum, there exist dissections $\Delta_1, \Delta_2$ of $[A, B]$ such that
+\[
+  s(f, \Delta_1) > \sup_{\Delta'} s(f, \Delta') - \frac{\varepsilon}{2}
+  \quad \text{and} \quad
+  S(f, \Delta_2) < \inf_{\Delta'} S(f, \Delta') + \frac{\varepsilon}{2}.
+\]
+Let $\Delta = \Delta_1 \cup \Delta_2$. By \cref{ra:thm:refinement}, $s(f, \Delta) \ge s(f, \Delta_1)$ and $S(f, \Delta) \le S(f, \Delta_2)$. Therefore
+\[
+  S(f, \Delta) - \frac{\varepsilon}{2} < \inf_{\Delta'} S(f, \Delta') = \sup_{\Delta'} s(f, \Delta') < s(f, \Delta) + \frac{\varepsilon}{2},
+\]
+which implies $S(f, \Delta) - s(f, \Delta) < \varepsilon$.
+
+\medskip
+\noindent\textbf{(b) $\implies$ (a):} Suppose that $\varepsilon > 0$ is given. Choose a dissection $\Delta$ of $[A, B]$ such that $S(f, \Delta) - s(f, \Delta) < \varepsilon$. Clearly,
+\[
+  s(f, \Delta) \le I^-(f, A, B) \le I^+(f, A, B) \le S(f, \Delta),
+\]
+so
+\[
+  0 \le I^+(f, A, B) - I^-(f, A, B) \le S(f, \Delta) - s(f, \Delta) < \varepsilon.
+\]
+Since $I^+(f, A, B)$ and $I^-(f, A, B)$ are independent of the choice of $\Delta$ and hence of $\varepsilon$, it follows that $I^+(f, A, B) - I^-(f, A, B) = 0$, i.e., $I^+(f, A, B) = I^-(f, A, B)$, so $f \in \mathcal{R}([A, B])$.
+\end{proof}
+
+\subsection{Further Properties of the Riemann Integral}
+\label{ra:subsec:further-properties}
+
+\begin{theorem}[Theorem 2E]
+\label{ra:thm:linearity-monotonicity}
+Suppose that $f, g \in \mathcal{R}([A, B])$, where $A, B \in \R$ and $A < B$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item $f + g \in \mathcal{R}([A, B])$ and $\int_A^B (f(x) + g(x))\dd x = \int_A^B f(x)\dd x + \int_A^B g(x)\dd x$;
+  \item $\forall\, c \in \R$, $cf \in \mathcal{R}([A, B])$ and $\int_A^B cf(x)\dd x = c \int_A^B f(x)\dd x$;
+  \item if $f(x) \ge 0$ for all $x \in [A, B]$, then $\int_A^B f(x)\dd x \ge 0$;
+  \item if $f(x) \le g(x)$ for all $x \in [A, B]$, then $\int_A^B f(x)\dd x \le \int_A^B g(x)\dd x$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Proof of (a):} Since $f, g \in \mathcal{R}([A, B])$, it follows from \cref{ra:thm:riemann-criterion} that for any $\varepsilon > 0$, there exist dissections $\Delta_1$ and $\Delta_2$ of $[A, B]$ such that
+\[
+  S(f, \Delta_1) - s(f, \Delta_1) < \frac{\varepsilon}{2}
+  \quad \text{and} \quad
+  S(g, \Delta_2) - s(g, \Delta_2) < \frac{\varepsilon}{2}.
+\]
+Let $\Delta = \Delta_1 \cup \Delta_2$. By \cref{ra:thm:refinement},
+\begin{align*}
+  S(f, \Delta) &\le S(f, \Delta_1) \quad \text{and} \quad -s(f, \Delta) \le -s(f, \Delta_1), \\
+  S(g, \Delta) &\le S(g, \Delta_2) \quad \text{and} \quad -s(g, \Delta) \le -s(g, \Delta_2).
+\end{align*}
+Hence
+\begin{align*}
+  S(f, \Delta) - s(f, \Delta) &\le S(f, \Delta_1) - s(f, \Delta_1) < \frac{\varepsilon}{2}, \\
+  S(g, \Delta) - s(g, \Delta) &\le S(g, \Delta_2) - s(g, \Delta_2) < \frac{\varepsilon}{2},
+\end{align*}
+so
+\[
+  S(f, \Delta) + S(g, \Delta) - s(f, \Delta) - s(g, \Delta) < \varepsilon.
+\]
+Suppose the dissection $\Delta$ is given by $\Delta : A = x_0 < x_1 < \dots < x_n = B$. For every $i = 1, 2, \dots, n$,
+\begin{align*}
+  \sup_{x \in [x_{i-1}, x_i]} (f(x) + g(x)) &\le \sup_{x \in [x_{i-1}, x_i]} f(x) + \sup_{x \in [x_{i-1}, x_i]} g(x), \\
+  \inf_{x \in [x_{i-1}, x_i]} (f(x) + g(x)) &\ge \inf_{x \in [x_{i-1}, x_i]} f(x) + \inf_{x \in [x_{i-1}, x_i]} g(x)
+\end{align*}
+(intuitively, $f$ may attain its maximum where $g$ attains its minimum). It follows from the definition of Riemann sums that
+\[
+  S(f + g, \Delta) \le S(f, \Delta) + S(g, \Delta)
+  \quad \text{and} \quad
+  s(f + g, \Delta) \ge s(f, \Delta) + s(g, \Delta).
+\]
+Consequently,
+\[
+  S(f + g, \Delta) - s(f + g, \Delta) \le S(f, \Delta) + S(g, \Delta) - s(f, \Delta) - s(g, \Delta) < \varepsilon,
+\]
+so $f + g \in \mathcal{R}([A, B])$ by \cref{ra:thm:riemann-criterion}.
+
+Moreover, for any dissections $\Delta_1, \Delta_2$ of $[A, B]$ with $\Delta = \Delta_1 \cup \Delta_2$,
+\[
+  S(f, \Delta_1) + S(g, \Delta_2) \ge S(f, \Delta) + S(g, \Delta) \ge S(f + g, \Delta) \ge I^+(f + g, A, B),
+\]
+so $S(g, \Delta_2) \ge I^+(f + g, A, B) - S(f, \Delta_1)$. Taking the infimum over all $\Delta_2$ and then over all $\Delta_1$, we get
+\[
+  I^+(f + g, A, B) \le I^+(f, A, B) + I^+(g, A, B).
+\]
+Similarly, for the lower sums,
+\[
+  s(f, \Delta_1) + s(g, \Delta_2) \le s(f, \Delta) + s(g, \Delta) \le s(f + g, \Delta) \le I^-(f + g, A, B).
+\]
+Taking the supremum over all $\Delta_2$ and then over all $\Delta_1$, we get
+\[
+  I^-(f, A, B) + I^-(g, A, B) \le I^-(f + g, A, B).
+\]
+Combining these inequalities yields
+\begin{align*}
+  I^-(f, A, B) + I^-(g, A, B) &\le I^-(f + g, A, B) \\
+  &= I^+(f + g, A, B) \le I^+(f, A, B) + I^+(g, A, B).
+\end{align*}
+Since $I^-(f, A, B) = I^+(f, A, B)$ and $I^-(g, A, B) = I^+(g, A, B)$, we conclude that
+\[
+  I^+(f + g, A, B) = I^+(f, A, B) + I^+(g, A, B),
+\]
+i.e., $\int_A^B (f(x) + g(x))\dd x = \int_A^B f(x)\dd x + \int_A^B g(x)\dd x$.
+
+\medskip
+\noindent\textbf{Proof of (b):} The case $c = 0$ is trivial.
+\begin{itemize}
+  \item Assume $c > 0$. Since $f \in \mathcal{R}([A, B])$, by \cref{ra:thm:riemann-criterion} for any $\varepsilon > 0$ there exists a dissection $\Delta$ of $[A, B]$ such that $S(f, \Delta) - s(f, \Delta) < \varepsilon / c$. Directly from the definitions of the sums, $S(cf, \Delta) = c S(f, \Delta)$ and $s(cf, \Delta) = c s(f, \Delta)$, and therefore $I^+(cf, A, B) = c I^+(f, A, B)$ and $I^-(cf, A, B) = c I^-(f, A, B)$. Hence
+  \[
+    S(cf, \Delta) - s(cf, \Delta) = c\bigl(S(f, \Delta) - s(f, \Delta)\bigr) < \varepsilon,
+  \]
+  so $cf \in \mathcal{R}([A, B])$ by \cref{ra:thm:riemann-criterion}, and $\int_A^B cf(x)\dd x = c \int_A^B f(x)\dd x$.
+
+  \item Assume $c < 0$. By \cref{ra:thm:riemann-criterion}, for any $\varepsilon > 0$ there exists a dissection $\Delta$ of $[A, B]$ such that $S(f, \Delta) - s(f, \Delta) < -\varepsilon / c$. Since multiplying by $c < 0$ reverses inequalities, we have $S(cf, \Delta) = c s(f, \Delta)$ and $s(cf, \Delta) = c S(f, \Delta)$. Hence
+  \[
+    S(cf, \Delta) - s(cf, \Delta) = (-c)\bigl(S(f, \Delta) - s(f, \Delta)\bigr) < \varepsilon,
+  \]
+  so $cf \in \mathcal{R}([A, B])$, and $I^+(cf, A, B) = c I^-(f, A, B) = c \int_A^B f(x)\dd x$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Proof of (c):} If $f(x) \ge 0$ for all $x \in [A, B]$, then since $B - A > 0$,
+\[
+  \int_A^B f(x)\dd x = I^-(f, A, B) \ge (B - A) \inf_{x \in [A, B]} f(x) \ge 0.
+\]
+
+\medskip
+\noindent\textbf{Proof of (d):} Using (a) and (b) with $c = -1$, we obtain $g - f \in \mathcal{R}([A, B])$. Since $g(x) - f(x) \ge 0$ on $[A, B]$, applying (c) and then (a) and (b) in reverse yields
+\begin{align*}
+  \int_A^B g(x)\dd x - \int_A^B f(x)\dd x &= \int_A^B (g(x) - f(x))\dd x \ge 0 \\
+  &\implies \int_A^B f(x)\dd x \le \int_A^B g(x)\dd x. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{theorem}[Theorem 2F --- Interval Additivity]
+\label{ra:thm:interval-additivity}
+Suppose that $f \in \mathcal{R}([A, B])$, where $A, B \in \R$ and $A < B$. Then for every real number $C \in (A, B)$, we have $f \in \mathcal{R}([A, C])$ and $f \in \mathcal{R}([C, B])$. Furthermore,
+\[
+  \int_A^B f(x)\dd x = \int_A^C f(x)\dd x + \int_C^B f(x)\dd x.
+\]
+\end{theorem}
+
+\begin{proof}
+We first show that for every $C', C'' \in \R$ satisfying $A \le C' < C'' \le B$, we have $f \in \mathcal{R}([C', C''])$.
+
+Since $f \in \mathcal{R}([A, B])$, it follows from \cref{ra:thm:riemann-criterion} that given any $\varepsilon > 0$, there exists a dissection $\Delta^*$ of $[A, B]$ such that
+\[
+  S(f, \Delta^*) - s(f, \Delta^*) < \varepsilon.
+\]
+By \cref{ra:thm:refinement}, the refinement $\Delta = \Delta^* \cup \{C', C''\}$ of $[A, B]$ satisfies
+\[
+  S(f, \Delta) - s(f, \Delta) < \varepsilon.
+\]
+Write $\Delta : A = x_0 < x_1 < x_2 < \dots < x_n = B$. Then there exist indices $k', k'' \in \{0, 1, 2, \dots, n\}$ with $k' < k''$ such that $C' = x_{k'}$ and $C'' = x_{k''}$. Define the dissection
+\[
+  \Delta_0 : C' = x_{k'} < x_{k'+1} < \dots < x_{k''} = C''
+\]
+of $[C', C'']$. Then
+\begin{align*}
+  S(f, \Delta_0) - s(f, \Delta_0)
+  &= \sum_{i = k' + 1}^{k''} (x_i - x_{i-1}) \left( \sup_{x \in [x_{i-1}, x_i]} f(x) - \inf_{x \in [x_{i-1}, x_i]} f(x) \right) \\
+  &\le \sum_{i = 1}^{n} (x_i - x_{i-1}) \left( \sup_{x \in [x_{i-1}, x_i]} f(x) - \inf_{x \in [x_{i-1}, x_i]} f(x) \right) \\
+  &= S(f, \Delta) - s(f, \Delta) < \varepsilon.
+\end{align*}
+Hence by \cref{ra:thm:riemann-criterion}, $f \in \mathcal{R}([C', C''])$. In particular, $f \in \mathcal{R}([A, C])$ and $f \in \mathcal{R}([C, B])$. This completes the first part of the proof.
+
+To prove the additivity formula, recall that
+\begin{align*}
+  \int_A^B f(x)\dd x &= \inf_{\Delta} S(f, \Delta), \\
+  \int_A^C f(x)\dd x &= \inf_{\Delta_1} S(f, \Delta_1), \qquad
+  \int_C^B f(x)\dd x = \inf_{\Delta_2} S(f, \Delta_2),
+\end{align*}
+where $\Delta, \Delta_1, \Delta_2$ range over all dissections of $[A, B]$, $[A, C]$, and $[C, B]$ respectively. The result follows if we prove that
+\[
+  \inf_{\Delta} S(f, \Delta) = \inf_{\Delta_1} S(f, \Delta_1) + \inf_{\Delta_2} S(f, \Delta_2).
+\]
+Suppose $\Delta$ is any dissection of $[A, B]$. Then we can write $\Delta \cup \{C\} = \Delta' \cup \Delta''$, where $\Delta'$ and $\Delta''$ are dissections of $[A, C]$ and $[C, B]$ respectively. By \cref{ra:thm:refinement},
+\[
+  S(f, \Delta) \ge S(f, \Delta \cup \{C\}) = S(f, \Delta') + S(f, \Delta'') \ge \inf_{\Delta_1} S(f, \Delta_1) + \inf_{\Delta_2} S(f, \Delta_2).
+\]
+Taking the infimum over all dissections $\Delta$ of $[A, B]$, we obtain
+\[
+  \inf_{\Delta} S(f, \Delta) \ge \inf_{\Delta_1} S(f, \Delta_1) + \inf_{\Delta_2} S(f, \Delta_2).
+\]
+Conversely, suppose $\Delta_1$ and $\Delta_2$ are dissections of $[A, C]$ and $[C, B]$ respectively. Then $\Delta_1 \cup \Delta_2$ is a dissection of $[A, B]$ and
+\[
+  S(f, \Delta_1) + S(f, \Delta_2) = S(f, \Delta_1 \cup \Delta_2) \ge \inf_{\Delta} S(f, \Delta),
+\]
+which rearranges to
+\[
+  S(f, \Delta_1) \ge \inf_{\Delta} S(f, \Delta) - S(f, \Delta_2).
+\]
+Keeping $\Delta_2$ fixed and taking the infimum over all $\Delta_1$, we obtain
+\[
+  \inf_{\Delta_1} S(f, \Delta_1) \ge \inf_{\Delta} S(f, \Delta) - S(f, \Delta_2)
+  \implies S(f, \Delta_2) \ge \inf_{\Delta} S(f, \Delta) - \inf_{\Delta_1} S(f, \Delta_1).
+\]
+Taking the infimum over all $\Delta_2$ now gives
+\[
+  \inf_{\Delta_1} S(f, \Delta_1) + \inf_{\Delta_2} S(f, \Delta_2) \ge \inf_{\Delta} S(f, \Delta).
+\]
+Combining the two inequalities yields
+\[
+  \inf_{\Delta} S(f, \Delta) = \inf_{\Delta_1} S(f, \Delta_1) + \inf_{\Delta_2} S(f, \Delta_2),
+\]
+completing the proof.
+\end{proof}
+
+\end{document}

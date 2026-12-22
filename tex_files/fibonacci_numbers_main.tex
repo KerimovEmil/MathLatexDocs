@@ -28,9 +28,7 @@ The first few Fibonacci numbers then would be:
 
 \section{Ratios of Consecutive Fibonacci Numbers}\label{fib:sec:basic_ratio}
 
-Taking the ratios of consecutive Fibonacci numbers we find this pattern:
-
-(Insert continued fractions Reference)
+Taking the ratios of consecutive Fibonacci numbers we find this pattern (see \extref{cf:sec:definition}{Continued Fractions}):
 
 \begin{gather*}
 \frac{f_{1}}{f_{0}} =1 \\
@@ -40,7 +38,7 @@ Taking the ratios of consecutive Fibonacci numbers we find this pattern:
 \frac{f_{5}}{f_{4}} = \frac{8}{5} = 1 + \frac{3}{5}= 1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1 + 1}}}\\
 \end{gather*}
 
-Introducing a new notation for continued fractions: (See Continued Fraction Latex document)
+Introducing a new notation for continued fractions (see \extref{cf:sec:definition}{Continued Fractions}):
 
 \begin{equation}
 [a_0;a_1,a_2,a_3,a_4, ...] =  a_0 + \frac{1}{a_1 + \frac{1}{a_2 + \frac{1}{a_3 +  \frac{1}{a_4 + \frac{1}{...}}}}}\label{fib:eq:equation}
@@ -68,7 +66,7 @@ Proof by induction
 \shortintertext{For k+1}
 \frac{f_{k+2}}{f_{k+1}} = \frac{f_{k+1} + f_{k}}{f_{k+1}} = 1 + \frac{1}{\frac{f_{k+1}}{f_{k}}}
 \\
-\shortintertext{Using equation~\ref{eq:property-of-continued-fractions}}
+\shortintertext{Using equation~\ref{fib:eq:property-of-continued-fractions}}
 \frac{f_{k+2}}{f_{k+1}} = 1 + \frac{1}{\frac{f_{k+1}}{f_{k}}} = \underbrace{[1;1,1,1,..,1]}_\text{k+2}\\
 \end{gather*}
 \end{theorem}
@@ -612,7 +610,7 @@ S_{\infty}(x) = \frac{x}{1 - x -x^2 }  \\
 \label{fib:eq:equation17}
 \end{equation}
 
-By the ratio convergence test [Insert reference here]
+By the ratio convergence test (\extref{sct:thm:ratio-test}{Ratio Test})
 we get that
 \begin{equation}
 \lim_{k \to

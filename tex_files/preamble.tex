@@ -63,12 +63,28 @@
 
 % --- Custom Commands ---
 \providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
 \providecommand{\R}{\mathbb{R}}
 \providecommand{\C}{\mathbb{C}}
 \providecommand{\N}{\mathbb{N}}
+\providecommand{\F}{\mathbb{F}}
 \providecommand{\G}{\mathcal{G}}
 \providecommand{\Lop}{\mathcal{L}}
 \providecommand{\PP}{\mathcal{P}}
 \providecommand{\dd}{\,\mathrm{d}}
 \providecommand{\bitand}{\mathbin{\&}}
 \providecommand{\CFDots}{\genfrac{}{}{0pt}{0}{}{\ddots}}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\sgn}{sgn}
+\providecommand{\divides}{\mid}
+\providecommand{\ndivides}{\nmid}
+
+% Safe cross-file reference: resolves to a live clickable \cref inside master.tex,
+% and gracefully renders the fallback title when a document is compiled standalone.
+\makeatletter
+\providecommand{\extref}[2]{%
+  \@ifundefined{r@#1}{#2}{\cref{#1}}%
+}
+\makeatother
+

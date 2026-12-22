@@ -10,7 +10,7 @@
 \maketitle
 
 \section{Properties of Fourier Series}\label{fs:fourier}
-A function $f(x)$ can be written as the series shown in~\cref{fourier_series}, known as a Fourier Series. The following provides derivation of the properties of Fourier Series.
+A function $f(x)$ can be written as the series shown in~\cref{fs:fourier_series}, known as a Fourier Series. The following provides derivation of the properties of Fourier Series.
 
 \begin{equation}\label{fs:fourier_series}
 f(x) = a_0 + \sum\limits_{n=1}^{\infty} a_n cos(n x) + b_n sin(n x)
@@ -18,7 +18,7 @@ f(x) = a_0 + \sum\limits_{n=1}^{\infty} a_n cos(n x) + b_n sin(n x)
 
 
 \subsection{Trigonometric Addition Identities}\label{fs:trig_identities_addittion}
-Recall equations~\cref{cos_a_plus_b,cos_a_minus_b,sin_a_plus_b,sin_a_minus_b}
+Recall equations~\cref{fs:cos_a_plus_b,fs:cos_a_minus_b,fs:sin_a_plus_b,fs:sin_a_minus_b}
 
 \begin{equation}\label{fs:cos_a_plus_b}
 cos(a+b) = cos(a) cos(b) - sin(a) sin(b)
@@ -33,7 +33,7 @@ sin(a+b) = sin(a) cos(b) + sin(b) cos(a)
 sin(a-b) = sin(a) cos(b) - sin(b) cos(b)
 \end{equation}
 
-From equations~\cref{cos_a_plus_b,cos_a_minus_b,sin_a_plus_b,sin_a_minus_b} we obtain ~\cref{cos_a_times_cos_b,sin_a_times_cos_b,sin_a_times_sin_b}
+From equations~\cref{fs:cos_a_plus_b,fs:cos_a_minus_b,fs:sin_a_plus_b,fs:sin_a_minus_b} we obtain ~\cref{fs:cos_a_times_cos_b,fs:sin_a_times_cos_b,fs:sin_a_times_sin_b}
 
 \begin{equation}\label{fs:cos_a_times_cos_b}
 cos(a) cos(b) = \frac{1}{2} (cos(a+b) + cos(a-b))
@@ -61,7 +61,7 @@ Since $sin(m x) cos(n x)$ is an odd function, its integral  over a symmetric reg
 \int \limits_{-\pi}^{\pi} sin(m x) cos(n x) dx = 0
 \end{equation}
 
-Use~\cref{cos_a_times_cos_b} to write the following.
+Use~\cref{fs:cos_a_times_cos_b} to write the following.
 \begin{multline}\label{fs:int_cos_mx_cos_nx}
 \int \limits_{-\pi}^{\pi} cos(m x) cos(n x) dx = 
 \frac{1}{2} \int \limits_{-\pi}^{\pi} cos((n+m) x) dx + \frac{1}{2} \int \limits_{-\pi}^{\pi}
@@ -69,7 +69,7 @@ cos((n-m) x) dx \\
 =\begin{cases} 0, & m \neq n \\ \pi, &m=n \end{cases}
 \end{multline}
 
-Using~\cref{sin_a_times_sin_b} we obtain the following.
+Using~\cref{fs:sin_a_times_sin_b} we obtain the following.
 \begin{multline}\label{fs:int_sin_mx_sin_nx}
 \int \limits_{-\pi}^{\pi} sin(m x) sin(n x) dx
 =\frac{1}{2} \int \limits_{-\pi}^{\pi} cos((n-m) x) dx - \frac{1}{2} \int \limits_{-\pi}^{\pi}
@@ -79,9 +79,9 @@ cos((n+m) x) dx \\
 
 
 \subsection{$a_0$ Coefficient}\label{fs:a0_coefficient}
-Integrate both sides of~\cref{fourier_series} to obtain:
+Integrate both sides of~\cref{fs:fourier_series} to obtain:
 $$\int \limits_{-\pi}^{\pi} f(x) dx = \int \limits_{-\pi}^{\pi} a_0 dx + \sum \limits_{n=1}^{\infty} (a_n \int \limits_{-\pi}^{\pi} cos(n x) dx + b_n \int \limits_{-\pi}^{\pi} sin(n x) dx)$$
-Using \cref{int_sin_nx,int_cos_nx} the sum terms become zero.
+Using \cref{fs:int_sin_nx,fs:int_cos_nx} the sum terms become zero.
 $$=\int \limits_{-\pi}^{\pi} a_0 +0+0=a_0 x|_{-\pi}^{\pi}=a_0 \pi + a_0 \pi = 2\pi a_0$$
 And thus we obtain
 \begin{equation}\label{fs:a0}
@@ -89,7 +89,7 @@ a_0 = \frac{\int \limits_{-\pi}^{\pi} f(x) dx}{2\pi}
 \end{equation}
 
 \subsection{$a_n$ Coefficients}\label{fs:an_coefficient}
-Multiply both sides of~\cref{fourier_series} by $cos(m x)$ to obtain:
+Multiply both sides of~\cref{fs:fourier_series} by $cos(m x)$ to obtain:
 $$f(x) cos(m x)= a_0 cos(m x) + \sum\limits_{n=1}^{\infty} a_n cos(n x) cos(m x) + b_n sin(n x) cos(m x)$$
 Integrate both sides.
 $$\int \limits_{-\pi}^{\pi}f(x) cos(m x) dx= a_0 \int \limits_{-\pi}^{\pi} cos(m x) dx 
@@ -97,10 +97,10 @@ $$\int \limits_{-\pi}^{\pi}f(x) cos(m x) dx= a_0 \int \limits_{-\pi}^{\pi} cos(m
 a_n \int \limits_{-\pi}^{\pi}cos(n x) cos(m x) dx
 + b_n \int \limits_{-\pi}^{\pi} sin(n x) cos(m x) dx
 )$$
-$\rightarrow \int \limits_{-\pi}^{\pi} cos(m x) dx=0$ (from~\cref{int_cos_nx})\\
+$\rightarrow \int \limits_{-\pi}^{\pi} cos(m x) dx=0$ (from~\cref{fs:int_cos_nx})\\
 $\rightarrow \sum\limits_{n=1}^{\infty} (
-a_n \int \limits_{-\pi}^{\pi}cos(n x) cos(m x) dx = \int \limits_{-\pi}^{\pi} a_m cos(m x) cos (m x) + \sum \limits_{n=1, n\neq m}^{\infty} \int \limits_{-\pi}^{\pi} cos(n x) cos(m x)$, which (from~\cref{int_cos_mx_cos_nx}) is equal to $a_m \pi + \sum \limits_{n=1, n\neq m}^{\infty} 0 = a_m \pi$.\\
-$\rightarrow \int \limits_{-\pi}^{\pi} sin(n x) cos(m x) dx = 0$ (from~\cref{int_sin_mx_sin_nx}).
+a_n \int \limits_{-\pi}^{\pi}cos(n x) cos(m x) dx = \int \limits_{-\pi}^{\pi} a_m cos(m x) cos (m x) + \sum \limits_{n=1, n\neq m}^{\infty} \int \limits_{-\pi}^{\pi} cos(n x) cos(m x)$, which (from~\cref{fs:int_cos_mx_cos_nx}) is equal to $a_m \pi + \sum \limits_{n=1, n\neq m}^{\infty} 0 = a_m \pi$.\\
+$\rightarrow \int \limits_{-\pi}^{\pi} sin(n x) cos(m x) dx = 0$ (from~\cref{fs:int_sin_mx_sin_nx}).
 Thus we obtain:
 $$\int \limits_{-\pi}^{\pi}f(x) cos(m x) dx = 0+a_m \pi + 0$$
 And thus:
@@ -111,7 +111,7 @@ a_n = \frac{\int \limits_{-\pi}^{\pi} f(x) cos(n x) dx}{\pi}
 \end{equation}
 
 \subsection{$b_n$ Coefficients}\label{fs:bn_coefficient}
-Using similar arguments to~\cref{an_coefficient} we obtain:
+Using similar arguments to~\cref{fs:an_coefficient} we obtain:
 \begin{equation}\label{fs:bn}
 b_n = \frac{\int \limits_{-\pi}^{\pi} f(x) sin(n x) dx}{\pi}
 \end{equation}

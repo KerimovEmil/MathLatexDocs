@@ -1,0 +1,128 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{The Normal Distribution, Dirac Delta, and Poisson Summation}\\[4pt]\large Herschel--Maxwell Derivation of the Gaussian Density}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Herschel--Maxwell Derivation of the Normal Distribution}\label{nd:sec:normal-distribution}
+% ==============================================================================
+
+We derive the Gaussian (Normal) probability density function from two natural physical symmetry assumptions using the classic example of throwing darts at a target.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  % Axes
+  \draw[->, gray] (-2.2, 0) -- (2.4, 0) node[right, black] {$x$};
+  \draw[->, gray] (0, -2.2) -- (0, 2.4) node[above, black] {$y$};
+  % Dartboard circles
+  \draw[thick] (0,0) circle (1.8);
+  \draw[dashed, gray] (0,0) circle (1.25);
+  % Origin dot
+  \fill (0,0) circle (1.5pt);
+  % Radius vector and angle
+  \draw[->, thick, blue!70!black] (0,0) -- (38:1.25) node[midway, above left, black] {$r$};
+  \draw[->, blue!70!black] (0.45,0) arc (0:38:0.45);
+  \node at (19:0.65) {$\theta$};
+  % Infinitesimal patch dx x dy
+  \draw[fill=blue!15, draw=blue!70!black] (0.86, 0.65) rectangle (1.11, 0.90);
+  \draw[<->, >=stealth] (0.86, 0.52) -- (1.11, 0.52) node[midway, below] {\footnotesize $\Delta x$};
+  \draw[<->, >=stealth] (1.22, 0.65) -- (1.22, 0.90) node[midway, right] {\footnotesize $\Delta y$};
+\end{tikzpicture}
+\caption{Dartboard setup: a dart landing inside an infinitesimal patch $\Delta x \times \Delta y$ at polar coordinates $(r, \theta)$.}
+\label{nd:fig:dartboard}
+\end{figure}
+
+\begin{theorem}[Normal Probability Distribution (Herschel--Maxwell Derivation)]\label{nd:thm:normal-distribution}
+Suppose a dart thrown at the origin of the plane has independent horizontal and vertical errors with identical smooth probability density $p$, and suppose the joint probability density $G(x, y) = p(x)p(y)$ is rotationally invariant (depending only on the radial distance $r = \sqrt{x^2 + y^2}$, regardless of the angle $\theta$). Then $p$ must be a centered Gaussian density of the form
+\[
+  p(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x}{\sigma}\right)^2},
+\]
+where $\sigma^2 = \operatorname{Var}(X)$. More generally, if the distribution is centered at mean $\mu$ rather than $0$,
+\[
+  p(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+By independence of the $x$ and $y$ coordinates, the probability of a dart landing inside an infinitesimal rectangle of dimensions $\Delta x \times \Delta y$ at $(x, y)$ satisfies
+\[
+  p(x)\Delta x \, p(y)\Delta y = G(x, y)\Delta x \Delta y \implies G(x, y) = p(x)p(y),
+\]
+where $G(x, y)$ is the joint probability density.
+
+Switch to polar coordinates $x = r\cos\theta$ and $y = r\sin\theta$, so that
+\[
+  \frac{\partial y}{\partial \theta} = r\cos\theta = x,
+  \qquad
+  \frac{\partial x}{\partial \theta} = -r\sin\theta = -y.
+\]
+By rotational invariance, $G$ does not depend on $\theta$, so $\frac{\partial G}{\partial \theta} = 0$. Applying the product and chain rules yields
+\begin{align*}
+  0 = \frac{\partial G}{\partial \theta}
+  &= p(x)\frac{\partial p(y)}{\partial \theta} + p(y)\frac{\partial p(x)}{\partial \theta} \\
+  &= p(x)\frac{\partial p(y)}{\partial y}\frac{\partial y}{\partial \theta} + p(y)\frac{\partial p(x)}{\partial x}\frac{\partial x}{\partial \theta} \\
+  &= p(x) p'(y) x - p(y) p'(x) y.
+\end{align*}
+Separating variables (for $x, y \neq 0$ and $p > 0$), we obtain
+\[
+  \frac{p'(y)}{y\, p(y)} = \frac{p'(x)}{x\, p(x)} = c,
+\]
+where $c$ is a constant because the left-hand side depends only on $y$ while the right-hand side depends only on $x$. Hence,
+\[
+  \frac{p'(x)}{p(x)} = c x
+  \implies \frac{\mathrm{d}}{\mathrm{d}x}\bigl(\ln p(x)\bigr) = c x
+  \implies \ln p(x) = \frac{c x^2}{2} + d,
+\]
+for an integration constant $d \in \R$. Exponentiating gives
+\[
+  p(x) = e^{\frac{c x^2}{2} + d} = A e^{\frac{c x^2}{2}}, \qquad A = e^d > 0.
+\]
+Since $p$ is a probability density, $\lim_{x \to \pm\infty} p(x) = 0$, which forces $c < 0$. Writing $c = -k$ with $k > 0$, we have $p(x) = A e^{-\frac{k x^2}{2}}$.
+
+\paragraph{Determining $A$ (Normalization).}
+By the normalization condition $\int_{-\infty}^{\infty} p(x)\dd x = 1$ and \extref{gi:sec:parameterized-integrals}{the Gaussian Integral} (specifically, $\int_{-\infty}^{\infty} e^{-a x^2}\dd x = \sqrt{\pi/a}$ with $a = k/2$), we obtain
+\[
+  1 = A \int_{-\infty}^{\infty} e^{-\frac{k x^2}{2}}\dd x = A \sqrt{\frac{2\pi}{k}}
+  \implies A = \sqrt{\frac{k}{2\pi}}.
+\]
+
+\paragraph{Determining $k$ (Mean and Variance).}
+Recall that the mean $\mu$ and variance $\sigma^2$ are given by
+\[
+  \mu = \int_{-\infty}^{\infty} x \, p(x)\dd x,
+  \qquad
+  \sigma^2 = \int_{-\infty}^{\infty} (x - \mu)^2 p(x)\dd x.
+\]
+For our density $p(x) = \sqrt{\frac{k}{2\pi}}\, e^{-\frac{k x^2}{2}}$,
+\[
+  \mu = \int_{-\infty}^{\infty} \sqrt{\frac{k}{2\pi}}\, x \, e^{-\frac{k x^2}{2}}\dd x = 0,
+\]
+since the integrand is an odd function. Next, using the parameterized Gaussian integral identity $\int_{-\infty}^{\infty} x^2 e^{-a x^2}\dd x = \frac{1}{2a}\sqrt{\frac{\pi}{a}}$ (from \extref{gi:sec:parameterized-integrals}{the Gaussian Integral}) with $a = k/2$,
+\[
+  \sigma^2
+  = \int_{-\infty}^{\infty} x^2 \sqrt{\frac{k}{2\pi}}\, e^{-\frac{k x^2}{2}}\dd x
+  = \sqrt{\frac{k}{2\pi}} \cdot \sqrt{\frac{2\pi}{k}} \cdot \frac{1}{k}
+  = \frac{1}{k}
+  \implies k = \frac{1}{\sigma^2}.
+\]
+Substituting $k = 1/\sigma^2$ into $p(x)$ yields the centered Normal density ($\mu = 0$):
+\[
+  p(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x}{\sigma}\right)^2}.
+\]
+Finally, translating the distribution so that it is centered at an arbitrary mean $\mu \in \R$ gives the general Normal probability density function:
+\[
+  \boxed{p(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}.} \qedhere
+\]
+\end{proof}
+
+\end{document}
