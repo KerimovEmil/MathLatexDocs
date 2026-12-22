@@ -50,6 +50,12 @@ All documents are aggregated into a single book/compendium:
   * Derivation of Gauss measure $h(x) = \frac{1}{\ln 2 (1+x)}$ via telescoping transfer operator
   * Gauss–Kuzmin distribution & Khinchin's constant
   * Transfer operator spectrum and Gauss–Kuzmin–Wirsing constant $\theta \approx 0.303663$
+* **How Irrational Is a Number? Golden Ratio, Markov & Lagrange Numbers** ([`markov_lagrange_irrationality.tex`](tex_files/markov_lagrange_irrationality.tex))
+  * Lagrange number $L(\alpha)$ and Perron's continued-fraction formula
+  * Proof of Hurwitz's theorem ($L(\alpha) \ge \sqrt{5}$, with equality for $\varphi$) and the silver ratio ($2\sqrt{2}$)
+  * Markov's equation $x^2 + y^2 + z^2 = 3xyz$, Vieta jumping $(x, y, z) \mapsto (x, y, 3xy - z)$, and the Markov spanning tree
+  * Markov's theorem ($\mathscr{L} \cap (-\infty, 3) = \{\sqrt{9 - 4/m^2}\}$) via the $\mathrm{SL}_2(\mathbb{Z})$ trace identity
+  * Canonical quadratic irrational and continued-fraction representatives for each tier of irrationality below $3$
 
 ### Sequences & Combinatorics
 * **Fibonacci Numbers** ([`fibonacci_numbers_main.tex`](tex_files/fibonacci_numbers_main.tex))
