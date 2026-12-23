@@ -1,0 +1,103 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{Elementary Methods: Tangents Without Calculus and Logarithms}\\[4pt]\large Algebraic Tangency via Discriminants and Logarithms from Exponent Laws}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Tangent to a Quadratic Function Without Derivatives}\label{std:sec:a-quadratic-function}
+
+Given a quadratic function $y = ax^2 + bx + c$ ($a \neq 0$), to find the slope $m$ of the tangent line at a point $(x, y)$ without using derivatives, consider a line $y_t = mx + k$ intersecting the parabola:
+\begin{equation}\label{std:eq:equation}
+ax^2 + bx + c = mx + k.
+\end{equation}
+A non-vertical line is tangent to the parabola if and only if it intersects the curve at a single point with multiplicity $2$ (a repeated root). Rearranging~\eqref{std:eq:equation} yields
+\[
+ax^2 + (b - m)x + (c - k) = 0.
+\]
+By the quadratic formula,
+\[
+x = \frac{(m - b) \pm \sqrt{(b - m)^2 - 4a(c - k)}}{2a}.
+\]
+For a repeated root, the discriminant must vanish, so $(b - m)^2 - 4a(c - k) = 0$ and the unique point of tangency satisfies
+\[
+x = \frac{m - b}{2a} \implies m = 2ax + b,
+\]
+which agrees with the derivative $\frac{\dd}{\dd x}(ax^2 + bx + c) = 2ax + b$.
+
+\section{Tangent to a Reciprocal Function Without Derivatives}\label{std:sec:a-reciprocal-function}
+
+Given a reciprocal function $y = \frac{a}{x}$ ($a \neq 0$, $x \neq 0$), consider a line $y_t = mx + k$ intersecting the hyperbola:
+\begin{equation}\label{std:eq:equation2}
+\frac{a}{x} = mx + k.
+\end{equation}
+On each branch ($x > 0$ or $x < 0$), a line with $m \neq 0$ is tangent to the hyperbola if and only if the resulting quadratic equation has a double root. Multiplying~\eqref{std:eq:equation2} by $x$ gives
+\[
+mx^2 + kx - a = 0.
+\]
+By the quadratic formula,
+\[
+x = \frac{-k \pm \sqrt{k^2 + 4ma}}{2m}.
+\]
+Setting the discriminant $k^2 + 4ma = 0$ gives the unique tangency abscissa
+\[
+x = -\frac{k}{2m}.
+\]
+Since the tangent line passes through $(x, a/x)$, we have $k = \frac{a}{x} - mx$. Substituting this into $x = -\frac{k}{2m}$ yields
+\[
+x = -\frac{\frac{a}{x} - mx}{2m}
+\implies 2mx = mx - \frac{a}{x}
+\implies m = -\frac{a}{x^2},
+\]
+which agrees with the derivative $\frac{\dd}{\dd x}\!\left(\frac{a}{x}\right) = -\frac{a}{x^2}$.
+
+\section{Defining Logarithms via Elementary Methods}\label{log:logs simple}
+
+\subsection{Exponent Rules}\label{log:Exponating rules}
+
+For any base $a > 0$ ($a \neq 1$) and real exponents $x, y \in \R$, the exponential function $x \mapsto a^x$ satisfies the fundamental additive-to-multiplicative law
+\begin{equation}\label{log:a_x_times_a_b}
+a^{x} \cdot a^{y} = a^{x+y},
+\end{equation}
+together with $(a^x)^y = a^{xy}$. Setting $y = -x$ in~\eqref{log:a_x_times_a_b} gives
+\begin{equation}\label{log:a_0}
+a^{x} \cdot a^{-x} = a^{x} \cdot \frac{1}{a^{x}} = 1 = a^{x-x} = a^{0}.
+\end{equation}
+
+\subsection{Logarithms as the Inverse of Exponentiation}\label{log:subsec:definition}
+
+\begin{definition}[Logarithm]\label{log:def:logarithm}
+For any base $a > 0$ with $a \neq 1$ and any positive real number $u > 0$, the \emph{logarithm of $u$ to base $a$}, denoted $\log_a(u)$, is the unique real number $x$ such that
+\[
+a^x = u \iff x = \log_a(u).
+\]
+In particular, $a^{\log_a(u)} = u$ for all $u > 0$, and $\log_a(a^x) = x$ for all $x \in \R$.
+\end{definition}
+
+\begin{proposition}[Fundamental Logarithm Laws]\label{log:prop:laws}
+For $a > 0$ ($a \neq 1$), $b > 0$ ($b \neq 1$), $u, v > 0$, and $r \in \R$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textbf{Identity values:} $\log_a(1) = 0$ and $\log_a(a) = 1$.
+  \item \textbf{Product rule:} $\log_a(uv) = \log_a(u) + \log_a(v)$.
+  \item \textbf{Quotient rule:} $\log_a(u/v) = \log_a(u) - \log_a(v)$.
+  \item \textbf{Power rule:} $\log_a(u^r) = r \log_a(u)$.
+  \item \textbf{Change of base:} $\log_a(u) = \dfrac{\log_b(u)}{\log_b(a)}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $x = \log_a(u)$ and $y = \log_a(v)$, so $u = a^x$ and $v = a^y$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item From~\eqref{log:a_0}, $a^0 = 1$ gives $\log_a(1) = 0$, and $a^1 = a$ gives $\log_a(a) = 1$.
+  \item By~\eqref{log:a_x_times_a_b}, $uv = a^x a^y = a^{x+y}$, so $\log_a(uv) = x + y = \log_a(u) + \log_a(v)$.
+  \item Similarly, $u/v = a^x a^{-y} = a^{x-y}$, so $\log_a(u/v) = x - y = \log_a(u) - \log_a(v)$.
+  \item Since $u^r = (a^x)^r = a^{rx}$, we obtain $\log_a(u^r) = rx = r\log_a(u)$.
+  \item Taking $\log_b$ of both sides of $a^x = u$ and applying~(iv) gives $x \log_b(a) = \log_b(u)$, hence $x = \log_a(u) = \frac{\log_b(u)}{\log_b(a)}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\end{document}

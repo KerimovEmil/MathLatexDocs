@@ -1,0 +1,844 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{Fibonacci Numbers}
+\author{Emil Kerimov}
+\date{\today}
+\begin{document}
+\maketitle
+
+
+
+\section{Definition of Fibonacci Numbers}\label{fib:sec:definition}
+
+The Fibonacci sequence is defined as:
+\begin{equation}
+\begin{aligned}
+f_0 &= 0 \\
+f_1 &= 1 \\
+f_{n+2} &= f_{n+1} + f_{n} \quad \forall \quad n \in \mathbb{Z}^+
+\end{aligned}\label{fib:eq:equation2}
+\end{equation}
+
+The first few Fibonacci numbers then would be:
+\[
+0,1,1,2,3,5,8,13,21, 34, \dots
+\]
+
+\section{Ratios of Consecutive Fibonacci Numbers}\label{fib:sec:basic_ratio}
+
+Taking the ratios of consecutive Fibonacci numbers we find this pattern (see \extref{cf:sec:definition}{Continued Fractions}):
+
+\begin{gather*}
+\frac{f_{1}}{f_{0}} =1 \\
+\frac{f_{2}}{f_{1}} =2 = 1 + 1\\
+\frac{f_{3}}{f_{2}} = \frac{3}{2} = 1 + \frac{1}{1+1}\\
+\frac{f_{4}}{f_{3}} = \frac{5}{3} = 1 + \frac{2}{3}= 1 + \frac{1}{1 + \frac{1}{1 + 1}}\\
+\frac{f_{5}}{f_{4}} = \frac{8}{5} = 1 + \frac{3}{5}= 1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1 + 1}}}\\
+\end{gather*}
+
+Introducing a new notation for continued fractions (see \extref{cf:sec:definition}{Continued Fractions}):
+
+\begin{equation}
+[a_0;a_1,a_2,a_3,a_4, ...] =  a_0 + \frac{1}{a_1 + \frac{1}{a_2 + \frac{1}{a_3 +  \frac{1}{a_4 + \frac{1}{...}}}}}\label{fib:eq:equation}
+\end{equation}
+
+Note that this notation has the following property:
+\begin{equation}\label{fib:eq:property-of-continued-fractions}
+A + \frac{1}{[a_0;a_1,a_2,a_3,a_4, ...]} = A + \frac{1}{a_0 + \frac{1}{a_1 + \frac{1}{a_2 + \frac{1}{a_3 +  \frac{1}{a_4 + \frac{1}{...}}}}}}
+= [A; a_0,a_1,a_2,a_3,a_4, \dots]
+\end{equation}
+
+This notation can be used for all fractions, for example:
+\begin{equation*}
+\frac{8}{5} = [1;1,1,1,1, 1] =  1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1} }}}
+\end{equation*}
+
+\begin{theorem}
+\[
+\frac{f_{n+1}}{f_{n}} = \underbrace{[1;1,1,1,..,1]}_\text{n+1}
+\]
+Proof by induction
+\begin{gather*}
+\shortintertext{Assume true for k}
+\frac{f_{k+1}}{f_{k}} = \underbrace{[1;1,1,1,..,1]}_\text{k+1} \\
+\shortintertext{For k+1}
+\frac{f_{k+2}}{f_{k+1}} = \frac{f_{k+1} + f_{k}}{f_{k+1}} = 1 + \frac{1}{\frac{f_{k+1}}{f_{k}}}
+\\
+\shortintertext{Using equation~\ref{fib:eq:property-of-continued-fractions}}
+\frac{f_{k+2}}{f_{k+1}} = 1 + \frac{1}{\frac{f_{k+1}}{f_{k}}} = \underbrace{[1;1,1,1,..,1]}_\text{k+2}\\
+\end{gather*}
+\end{theorem}
+
+\begin{theorem}
+If $\lim_{n \to \infty} \underbrace{[1;1,1,1,..,1]}_\text{n} $ converges then  $\lim_{n \to \infty} \frac{f_{n+1}}{f_{n}} = \frac{1+ \sqrt{5}}{2} $
+
+Proof
+
+\begin{gather*}
+\shortintertext{Assume convergence}
+\lim_{n \to \infty} \underbrace{[1;1,1,1,..,1]}_\text{n} = x\\
+\shortintertext{Then}
+x = \lim_{n \to \infty} \frac{f_{n+1}}{f_{n}} = \lim_{n \to \infty} 1 + \frac{1}{\frac{f_{n}}{f_{n-1}}} =  1 + \frac{1}{ \lim_{n \to \infty} \frac{f_{n}}{f_{n-1}}} = 1 + \frac{1}{x} \\
+\shortintertext{Therefore}
+x = 1 + \frac{1}{x}\\
+x^2 - x  -1 = 0\\
+x= \frac{1 \pm \sqrt{5}}{2}\\
+\shortintertext{Since we know the value is positive we get}
+x = \lim_{n \to \infty} \frac{f_{n+1}}{f_{n}}= \frac{1 + \sqrt{5}}{2}\\
+\end{gather*}
+\end{theorem}
+
+This is only a preview to the relation of the Fibonacci numbers to the golden ratio, and it's characteristic equation.
+
+\section{Negative Fibonacci Indices}\label{fib:sec:negative}
+If we ignore the condition of $n>0$ we can can use the functional form definition of Fibonacci numbers to define negative indices:
+
+\begin{equation}
+f_{n-2} = f_n - f_{n-1}\label{fib:eq:equation3}
+\end{equation}
+
+%Therefore the first few will be:
+%
+%\begin{align*}
+%f_{-1} &=& f_{1} &- f_{0} &= 1 &- 0 &=& 1\\
+%f_{-2} &=& f_{0} &- f_{-1} &= 0 &- 1 &=& -1\\
+%f_{-3} &=& f_{-1} &- f_{-2} &= 1 &- (-1) &=& 2\\
+%f_{-4} &=& f_{-2} &- f_{-3} &= -1 &- 2 &=& -3\\
+%f_{-5} &=& f_{-3} &- f_{-4} &= 2 &- (-3)&=& 5\\
+%\end{align*}
+
+Therefore the first few will be:
+
+\begin{align*}
+f_{-1} &= f_{1} - f_{0} = 1 - 0 = 1\\
+f_{-2} &= f_{0} - f_{-1} = 0 - 1 = -1\\
+f_{-3} &= f_{-1} - f_{-2} = 1 - (-1) = 2\\
+f_{-4} &= f_{-2} - f_{-3} = -1 - 2 = -3\\
+f_{-5} &= f_{-3} - f_{-4} = 2 - (-3)= 5\\
+\end{align*}
+
+\begin{theorem}
+\[
+f_{-n} = (-1)^{n+1} f_{n}
+\]
+Proof by induction
+\begin{gather*}
+\shortintertext{Assume true for k, and k+1}
+f_{-k} = (-1)^{k+1} f_{k}\\
+f_{-k-1} = (-1)^{k+2} f_{k+1}\\
+\shortintertext{Proving for k+2}
+\begin{split}
+f_{-k-2} &= f_{-k} - f_{-k-1} \\
+		&= (-1)^{k+1} f_{k} - (-1)^{k+2} f_{k+1}\\
+		 &= (-1)^{k+3} f_{k} + (-1)^{k+3} f_{k+1} \\
+		 &= (-1)^{k+3} f_{k+2}
+\\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+
+\section{Closed Form (Binet's Formula)}\label{fib:sec:closed-form-(binet's-formula)}
+Normally this is proved by taking the characteristic equation of this sequence definition.
+However since we haven't proved the characteristic equation yet, see Characteristic Equation of recurrence relations,
+we will investigate a particular function behaviours, without any motivation.
+
+Recall the equation from the ratio limits $x^2 -x -1 = 0$, with solutions $x = \frac{1 \pm \sqrt{5}}{2}$.
+
+\begin{theorem} \label{fib:Charac}
+If
+$ x^2 - x - 1 = 0$ then
+$
+x^n = f_n \cdot x + f_{n-1} \quad
+ \forall  n \in \mathbb{Z}^+ $
+
+Proof by induction
+\begin{gather*}
+\shortintertext{For n=1 and n=2}
+x = 1 \cdot x  + 0 = f_1 \cdot x  + f_0\\
+x = 1 \cdot x  + 1 = f_2 \cdot x  + f_1\\
+\shortintertext{Assume true for k}
+x^k = f_k \cdot x + f_{k-1}\\
+\shortintertext{Proving for k+1}
+\begin{split}
+x^{k+1} &= x \cdot x^k \\
+		&= f_k \cdot x^2 + f_{k-1} \cdot x\\
+		&= f_k \cdot (x + 1) + f_{k-1} \cdot x\\
+		&= (f_k + f_{k-1}) \cdot x + f_{k} \\
+		&= f_{k+1} \cdot x + f_{k} \\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+
+\begin{theorem}
+Let
+$x_1 = \frac{1 + \sqrt{5}}{2}$ and
+$x_2 = \frac{1 - \sqrt{5}}{2}$ then
+\[
+f_n = \frac{x_1^n - x_2^n}{\sqrt{5}}  \quad  \forall  n \in \mathbb{Z}^+
+\]
+
+Proof
+\begin{gather*}
+\shortintertext{Since both $x_1$ and $x_2$ satisfy Theorem~\ref{fib:Charac} we get}
+x_1^n = x_1 \cdot f_n + f_{n-1} \\
+x_2^n = x_2 \cdot f_n + f_{n-1} \\
+\shortintertext{Subtracting both equations we get:}
+\begin{split}
+x_1^n - x_2^n &= (x_1 - x_2) \cdot f_n \\
+			  &= (\frac{1 + \sqrt{5}}{2} - \frac{1 - \sqrt{5}}{2}) \cdot f_n \\
+			  &= \frac{2\sqrt{5}}{2} \cdot f_n \\
+			  &= \sqrt{5} \cdot f_n\\
+\end{split}
+\shortintertext{Therefore:}
+f_n = \frac{x_1^n - x_2^n}{\sqrt{5}} \\
+\end{gather*}
+\end{theorem}
+
+\section{Generalized Fibonacci Sequences and Lucas Numbers}\label{fib:sec:general-fibonacci}
+We can slightly generalize the Fibonacci sequence by keeping the same recurrence relation, but not fixing the initial values.
+
+\begin{align}
+p_1 &= a \\
+p_2 &= b
+\end{align}
+
+\begin{equation}
+p_{n+2} = p_{n+1} + p_{n} \quad \forall \quad n \in \mathbb{Z}^+\label{fib:eq:equation4}
+\end{equation}
+
+The first few General Fibonacci numbers then would be:
+\[
+a,b,a+b,a+2b,2a+3b,3a+5b,5a+8b, \ldots
+\]
+
+\begin{theorem}
+Let
+$x_1 = \frac{1 + \sqrt{5}}{2}$ and
+$x_2 = \frac{1 - \sqrt{5}}{2}$ then
+\[
+p_n = p_1 \cdot f_{n-2} + p_2 \cdot f_{n-1}  \ \ \forall \  n \geq 2
+\]
+or in another form
+\[
+p_n = p_1 \cdot \frac{x_1^{n-2} - x_2^{n-2}}{\sqrt{5}} + p_2 \cdot \frac{x_1^{n-1} - x_2^{n-1}}{\sqrt{5}}  \ \ \forall \  n \geq 2
+\]
+
+Proof by Induction
+\begin{gather*}
+\shortintertext{For n=2 and n=3}
+p_2 = a \cdot f_0 + b \cdot f_1 = b \\
+p_3 = a \cdot f_1 + b \cdot f_2 = a + b \\
+\shortintertext{Assume true for k-1 and k}
+p_{k-1} = a \cdot f_{k-3} + b \cdot f_{k-2}\\
+p_k = a \cdot f_{k-2} + b \cdot f_{k-1}\\
+\shortintertext{Proving for k+1}
+\begin{split}
+p_{k+1} &= p_k + p_{k-1}\\
+		&= a \cdot f_{k-2} + b \cdot f_{k-1} + a \cdot f_{k-3} + b \cdot f_{k-2}\\
+		&= a \cdot (f_{k-2}+f_{k-3}) + b \cdot (f_{k-1}+f_{k-2})\\
+		&= a \cdot f_{k-1} + b \cdot f_{k}\\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+\subsection{Relation to Fibonacci}\label{fib:subsec:relation-to-fibonacci}
+Note that if
+
+\begin{equation*}
+\begin{aligned}
+p_1 &= a= f_1 = 1  \\
+p_2 &= b= f_2 = 1  \\
+\end{aligned}
+\end{equation*}
+
+Then we get back the same Fibonacci closed form as before.
+
+\begin{equation}
+\begin{split}
+p_n &= 1 \cdot f_{n-2} + 1 \cdot f_{n-1} \\
+&= f_n  \\
+\end{split}\label{fib:eq:equation5}
+\end{equation}
+
+Alternatively, if someone hates themselves or wants to practise their algebra skills this can be proves through just the closed form as shown below:
+
+\begin{equation*}
+\begin{split}
+p_n &= 1 \cdot \frac{x_1^{n-2} - x_2^{n-2}}{\sqrt{5}} + 1 \cdot \frac{x_1^{n-1} - x_2^{n-1}}{\sqrt{5}} \\
+&= \frac{x_1^{n-2} - x_2^{n-2} + x_1^{n-1} - x_2^{n-1} }{\sqrt{5}} \\
+&= \frac{x_1^{n-2}(x_1 + 1) - x_2^{n-2}(x_2 + 1) }{\sqrt{5}} \\
+&= \frac{x_1^{n-2}(x_1^2) - x_2^{n-2}(x_2^2) }{\sqrt{5}} \\
+&= \frac{x_1^{n}- x_2^{n}}{\sqrt{5}} \\
+&= f_n \\
+\end{split}
+\end{equation*}
+
+\subsection{Relation to Lucas Numbers}\label{fib:subsec:relation-to-lucas-numbers}
+Note that there exist other variations of Fibonacci numbers such as Lucas Numbers which are defined as
+
+\begin{equation}
+\begin{aligned}
+p_0 &= 2  \\
+p_1 &= 1  \\
+\end{aligned}\label{fib:eq:equation6}
+\end{equation}
+
+Which implies that $p_2 = 3$.
+\\
+\\
+The following lemma will become useful in simplifying the closed form of Lucas numbers.
+\begin{theorem}\label{fib:lucas lemma}
+Let $x_1,$ and $x_2$ be solutions to $x^2 = x+1$.
+$x_1 = \frac{1 + \sqrt{5}}{2}$ and
+$x_2 = \frac{1 - \sqrt{5}}{2}$ then we get
+\begin{equation*}
+\begin{aligned}
+3x_1 + 1 = \sqrt{5} x_1^2  \\
+3x_2 + 1 = -\sqrt{5} x_2^2  \\
+\end{aligned}
+\end{equation*}
+
+Proof
+\begin{equation*}
+\begin{split}
+3x + 1 &= 3 \frac{1 \pm \sqrt{5}}{2} + 1 \\
+&= \frac{5 \pm 3\sqrt{5}}{2} \\
+\end{split}
+\end{equation*}
+\begin{equation*}
+\begin{split}
+\sqrt{5} x^2 &= \sqrt{5} (x + 1) \\
+&= \sqrt{5} (\frac{1 \pm \sqrt{5}}{2} + 1) \\
+&= \sqrt{5} \frac{3 \pm \sqrt{5}}{2}  \\
+&= \frac{3\sqrt{5} \pm 5}{2}  \\
+\end{split}
+\end{equation*}
+\end{theorem}
+
+
+
+\begin{theorem}\label{fib:lucas closed}
+Let
+$x_1 = \frac{1 + \sqrt{5}}{2}$ and
+$x_2 = \frac{1 - \sqrt{5}}{2}$ then
+the closed form solution for the Lucas Numbers are
+\begin{equation}
+\begin{split}
+p_n &= 1 \cdot f_{n-2} + 3 \cdot f_{n-1} \\
+&= x_1^n + x_2^n  \\
+\end{split}\label{fib:eq:equation7}
+\end{equation}
+
+Proof
+\begin{equation*}
+\begin{split}
+p_n &= 1 \cdot \frac{x_1^{n-2} - x_2^{n-2}}{\sqrt{5}} + 3 \cdot \frac{x_1^{n-1} - x_2^{n-1}}{\sqrt{5}} \\
+&= \frac{x_1^{n-2} - x_2^{n-2} + 3x_1^{n-1} - 3x_2^{n-1} }{\sqrt{5}} \\
+&= \frac{x_1^{n-2}(3x_1 + 1) - x_2^{n-2}(3x_2 + 1) }{\sqrt{5}} \\
+\shortintertext{Using Theorem~\ref{fib:lucas lemma}}
+&= \frac{\sqrt{5} x_1^{n-2}(x_1^2) + \sqrt{5} x_2^{n-2}(x_2^2) }{\sqrt{5}} \\
+&= x_1^{n} + x_2^{n}  \\
+\end{split}
+\end{equation*}
+\end{theorem}
+
+\section{Summation Identities for Fibonacci Sequences}\label{fib:sec:series}
+We can examine the sequential sum of this generalized Fibonacci sequence.
+
+\begin{theorem}
+Let $P_n = p_1 + p_2 + \dots + p_n$ and $F_n = f_1 + f_2 + \dots + f_n$, then:
+\[
+P_n = f_n \cdot p_1 + F_{n-1} \cdot p_2  \qquad \forall n \geq 2
+\]
+\end{theorem}
+
+\begin{proof}[Proof by Induction]
+For base cases $n=2$ and $n=3$:
+\begin{align*}
+P_2 &= f_2 \cdot p_1 + F_{1} \cdot p_2 = 1 \cdot p_1 + 1 \cdot p_2 = p_1 + p_2 \\
+P_3 &= f_3 \cdot p_1 + F_{2} \cdot p_2 = 2 \cdot p_1 + (1+1) \cdot p_2 = p_1 + p_2 + p_3
+\end{align*}
+Assume the statement holds for $k$:
+\[
+P_k = f_k \cdot p_1 + F_{k-1} \cdot p_2
+\]
+Proving for $k+1$:
+\begin{align*}
+P_{k+1} &= P_k + p_{k+1} \\
+        &= (f_k \cdot p_1 + F_{k-1} \cdot p_2) + (p_k + p_{k-1}) \\
+        &= (f_k \cdot p_1 + F_{k-1} \cdot p_2) + \bigl( (p_1 \cdot f_{k-2} + p_2 \cdot f_{k-1}) + (p_1 \cdot f_{k-3} + p_2 \cdot f_{k-2}) \bigr) \\
+        &= (f_k + f_{k-2} + f_{k-3})\cdot p_1 + (F_{k-1} + f_{k-1} + f_{k-2}) \cdot p_2 \\
+        &= (f_k + f_{k-1})\cdot p_1 + (F_{k-1} + f_{k}) \cdot p_2 \\
+        &= f_{k+1}\cdot p_1 + F_{k} \cdot p_2
+\end{align*}
+\end{proof}
+
+\subsection{Fibonacci Sum}\label{fib:subsec:fibonacci-sum}
+We have expressed the sum of the general Fibonacci sequence in terms of the sum to the Fibonacci sequence, so now we can investigate the sum of the Fibonacci sequence.
+
+\begin{theorem}
+\[
+F_n = f_{n+2} - 1 \qquad \forall n \geq 1
+\]
+\end{theorem}
+
+\begin{proof}[Proof by Induction]
+For $n=1$:
+\[
+F_1 = f_{3} - 1 = 2 - 1 = 1 = f_1
+\]
+Assume the statement holds for $k$:
+\[
+F_k = f_{k+2} - 1
+\]
+Proving for $k+1$:
+\begin{align*}
+F_{k+1} &= F_k + f_{k+1} \\
+        &= (f_{k+2} - 1) + f_{k+1} \\
+        &= (f_{k+2} + f_{k+1}) - 1 \\
+        &= f_{k+3} - 1
+\end{align*}
+\end{proof}
+
+\subsection{Generalized Fibonacci Sum}\label{fib:subsec:generalized-fibonacci-sum}
+Combining these two theorems we obtain:
+
+\begin{theorem}
+\[
+P_n = f_n \cdot p_1 + (f_{n+1} - 1) \cdot p_2 \qquad \forall n \geq 2
+\]
+\end{theorem}
+
+\begin{proof}
+Directly substituting $F_{n-1} = f_{n+1} - 1$:
+\[
+P_n = f_n \cdot p_1 + F_{n-1} \cdot p_2 = f_n \cdot p_1 + (f_{n+1} - 1) \cdot p_2
+\]
+\end{proof}
+
+Note if we chose $p_1$ and $p_2$ such that $p_1 = p_2 = c$ we obtain:
+\begin{equation}
+P_n = c \cdot f_{n+2} - c \label{fib:eq:equation8}
+\end{equation}
+
+\section{General Fibonacci Negative Indices}\label{fib:sec:general-fibonacci-negative-indices}
+If we again ignore the restriction of only positive indices, using the functional form we can obtain the following relation.
+
+\begin{theorem}
+\[
+p_{-n} = (-1)^{n+1} f_{n+2} \cdot p_1 + (-1)^{n}f_{n+1} \cdot p_2
+\]
+
+Proof
+\begin{gather*}
+\begin{split}
+p_{-n} &= f_{-n-2} \cdot p_1 + f_{-n-1} \cdot p_2 \\
+    &= (-1)^{n+3} f_{n+2} \cdot p_1 + (-1)^{n+4} f_{n+1} \cdot p_2 \\
+    &= (-1)^{n+1} f_{n+2} \cdot p_1 + (-1)^{n} f_{n+1} \cdot p_2 \\
+\end{split}\\
+\end{gather*}
+\end{theorem}
+
+\section{Convergence of Consecutive Ratios to the Golden Ratio}\label{fib:sec:ratio-limit}
+Expanding on section~\ref{fib:sec:basic_ratio}, let us consider $\lim_{n \to \infty} \frac{p_{n+\alpha}}{p_n}$
+
+\begin{theorem}
+\[
+\lim_{n \to \infty} \frac{p_{n+\alpha}}{p_n} = \Big(\frac{1+\sqrt{5}}{2}\Big)^{\alpha}
+\]
+
+Proof
+\begin{gather*}
+\begin{split}
+K &= \lim_{n \to \infty} \frac{p_{n+\alpha}}{p_n} \\
+    &= \lim_{n \to \infty} \frac{
+p_1 \cdot \frac{x_1^{n+ \alpha -2} - x_2^{n+\alpha -2}}{\sqrt{5}} + p_2 \cdot \frac{x_1^{n+\alpha-1} - x_2^{n+\alpha-1}}{\sqrt{5}}
+    }{
+p_1 \cdot \frac{x_1^{n-2} - x_2^{n -2}}{\sqrt{5}} + p_2 \cdot \frac{x_1^{n-1} - x_2^{n-1}}{\sqrt{5}}
+    } \\
+    &= \lim_{n \to \infty} \frac{
+p_1 \cdot (x_1^{n+ \alpha -2} - x_2^{n+\alpha -2} ) + p_2 \cdot (x_1^{n+\alpha-1} - x_2^{n+\alpha-1})
+    }{
+p_1 \cdot (x_1^{n-2} - x_2^{n -2}) + p_2 \cdot (x_1^{n-1} - x_2^{n-1})
+    }\\
+\shortintertext{Note that since $|x_2| <1$ then $\lim_{r \to \infty} x_2^r = 0$ }
+    &= \lim_{n \to \infty} \frac{
+p_1 \cdot x_1^{n+ \alpha -2} + p_2 \cdot x_1^{n+\alpha-1}
+    }{
+p_1 \cdot x_1^{n-2} + p_2 \cdot x_1^{n-1}
+    } \\
+    &= \lim_{n \to \infty} \frac{
+p_1 \cdot x_1^{\alpha} + p_2 \cdot x_1^{\alpha+1}
+    }{
+p_1 \cdot 1 + p_2 \cdot x_1
+    } \\
+    &= x_1^{\alpha} \cdot \lim_{n \to \infty} \frac{
+p_1 \cdot 1 + p_2 \cdot x_1
+    }{
+p_1 \cdot 1 + p_2 \cdot x_1
+    } \\
+    &=  x_1^{\alpha} \\
+    &= \Big(\frac{1+\sqrt{5}}{2}\Big)^{\alpha} \\
+\end{split}\\
+\end{gather*}
+\end{theorem}
+
+
+\section{Sums over Even and Odd Fibonacci Indices}\label{fib:sec:sum-of-every-other-fibonacci-number}
+Some other sums.
+\subsection{Even indices}\label{fib:subsec:even-indices}
+If we sum all of the even indices we obtain:
+
+\begin{theorem}
+\[
+\Sigma_{i=1}^{n} p_{2i} = p_{2n+1} - p_1 \ \forall \  n \geq 1
+\]
+
+Proof by Induction
+\begin{gather*}
+\shortintertext{For n=1}
+\begin{split}
+\sum_{i=1}^{1} p_{2i} &= p_{3} - p_1  \\
+    &= p_{2} + p_1 - p_1 \\
+    &= p_2 \\
+\end{split}\\
+\shortintertext{Assume true for k}
+\sum_{i=1}^{k} p_{2i} = p_{2k+1} - p_1
+\shortintertext{Proving for k+1}
+\begin{split}
+\sum_{i=1}^{k+1} p_{2i} &= \sum_{i=1}^{k} p_{2i} + p_{2k+2}\\
+		&= (p_{2k+1} - p_1) + p_{2k+2} \\
+		&= (p_{2k+1} + p_{2k+2}) -p_1  \\
+		&= p_{2k+3} -p_1  \\ \\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+\subsection{Odd indices}\label{fib:subsec:odd-indices}
+If we sum all of the odd indices we obtain:
+
+\begin{theorem}
+\[
+\sum_{i=1}^{n} p_{2i-1} = p_{2n} - p_2 + p_1 \ \forall \  n \geq 1
+\]
+
+Proof by Induction
+\begin{gather*}
+\shortintertext{For n=1}
+\begin{split}
+\sum_{i=1}^{1} p_{2i-1} &= p_{2} - p_{2} + p_{1}  \\
+    &= p_1 \\
+\end{split}\\
+\shortintertext{Assume true for k}
+\sum_{i=1}^{k} p_{2i-1} = p_{2k} - p_2 + p_1
+\shortintertext{Proving for k+1}
+\begin{split}
+\sum_{i=1}^{k+1} p_{2i-1} &= \sum_{i=1}^{k} p_{2i-1} + p_{2k+1}\\
+		&= (p_{2k} - p_2 + p_1) + p_{2k+1} \\
+		&= (p_{2k} + p_{2k+1}) - p_2 + p_1  \\
+		&= p_{2k+2} - p_2 + p_1  \\ \\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+\section{Cassini's and Catalan's Identities}\label{fib:sec:relation-of-squares}
+
+\begin{theorem}
+\[
+f_{2n+1}^2 - f_{2n+1} f_{2n} - f_{2n}^2  = 1
+\]
+
+Proof by Induction
+\begin{gather*}
+\shortintertext{For n=0}
+\begin{split}
+f_{1}^2 - f_{1} f_{0} - f_{0}^2  &= f_{1}-0 - 0  \\
+    &= 1 \\
+\end{split}\\
+% \shortintertext{For n=1}
+% \begin{split}
+% p_{3}^2 - p_{3} p_{2} - p_{2}^2  &= (p_1 + %p_2)^2 - (p_1 + p_2) p_2 - p_{2}^2  \\
+%    &= p_1^2 + 2p_1 p_2 + p_2^2 - p_1 p_2 - 2 %p_2^2 \\
+%    &= p_1^2 - p_2^2 + p_1 p_2   \\
+%\end{split}\\
+\shortintertext{Assume true for k}
+f_{2k+1}^2 - f_{2k+1} f_{2k} - f_{2k}^2  = 1
+\shortintertext{Proving for k+1}
+\begin{split}
+1 &= f_{2k+1}^2 - f_{2k+1} f_{2k} - f_{2k}^2 \\
+  &=  f_{2k+1}^2 - f_{2k+1} (f_{2k+2} - f_{2k+1}) - (f_{2k+2} - f_{2k+1})^2 \\
+  &= f_{2k+1}^2 - f_{2k+1} f_{2k+2} + f_{2k+1}^2  - f_{2k+2}^2  -f_{2k+1}^2 + 2 f_{2k+2} f_{2k+1}  \\
+  &= f_{2k+1}^2 + f_{2k+1} f_{2k+2} - f_{2k+2}^2  \\
+  &= (f_{2k+3} - f_{2k+2})^2 + (f_{2k+3} - f_{2k+2}) f_{2k+2} - f_{2k+2}^2  \\
+  &= f_{2k+3}^2 -  2f_{2k+3}f_{2k+2} + f_{2k+2}^2 + f_{2k+3}f_{2k+2} - f_{2k+2}^2 - f_{2k+2}^2  \\
+  &= f_{2k+3}^2 -  f_{2k+3}f_{2k+2} - f_{2k+2}^2  \\
+  &= f_{2(k+1)+1}^2 -  f_{2(k+1)+1}f_{2(k+1)} - f_{2(k+1)}^2  \\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+\section{Sum of squared Fibonacci numbers}\label{fib:sec:sum-of-squared-fibonacci-numbers}
+
+\begin{theorem}
+\[
+\sum_{i=1}^{n} p_{i}^2 = p_{n} p_{n+1} - p_1 p_2 + p_1^2 \ \forall \  n \geq 1
+\]
+
+Proof by Induction
+\begin{gather*}
+\shortintertext{For n=1}
+\begin{split}
+\sum_{i=1}^{1} p_{i}^2 &= p_{1} p_{2} - p_1 p_2 + p_1^2  \\
+    &= p_{1}^2 \\
+\end{split}\\
+\shortintertext{Assume true for k}
+\sum_{i=1}^{k} p_{i}^2 = p_{k} p_{k+1} - p_1 p_2 + p_1^2
+\shortintertext{Proving for k+1}
+\begin{split}
+\sum_{i=1}^{k+1} p_{i}^2 &= \sum_{i=1}^{k} p_{i}^2 + p_{k+1}^2\\
+		&= (p_{k}p_{k+1} - p_1 p_2 + p_1^2) + p_{k+1}^2 \\
+		&= (p_{k}p_{k+1} + p_{k+1}^2) - p_1 p_2 + p_1^2  \\
+		&= (p_{k+1}(p_{k} + p_{k+1})) - p_1 p_2 + p_1^2  \\
+		&= (p_{k+1}p_{k+2} - p_1 p_2 + p_1^2  \\
+\end{split}
+\end{gather*}
+\end{theorem}
+
+\section{Generating Functions}\label{fib:sec:generating-functions}
+Let us define a function with power series coefficients defined as the Fibonacci numbers
+
+\begin{equation}
+S_n(x) = \sum_{k=0}^{n} f_k x^k = x + x^2 + 2x^3 + 3x^4 + 5x^5 + 8x^7 + \dots + f_n x^n
+\label{fib:eq:equation9}
+\end{equation}
+
+Note that using the sums we have showed before we get:
+\begin{equation}
+S_n(1) = f_{n+2} -1
+\label{fib:eq:equation10}
+\end{equation}
+
+\subsection{Finite Series}\label{fib:subsec:finite-series}
+\begin{equation}
+\begin{split}
+S_{n}(x) & = \sum_{k=0}^{n} f_k x^k \\
+ & = f_1 x + \sum_{k=2}^{n} f_k x^k \\
+ & = f_1 x + \sum_{k=2}^{n} (f_{k-1} + f_{k-2}) x^k \\
+ & = f_1 x + \sum_{k=2}^{n} f_{k-1} x^k + \sum_{k=2}^{n} f_{k-2} x^k \\
+  & = f_1 x + x \sum_{k=2}^{n} f_{k-1} x^{k-1} + x^2 \sum_{k=2}^{n} f_{k-2} x^{k-2} \\
+  & = f_1 x + x \Big( \sum_{k=0}^{n} f_{k} x^{k} - f_n x^n  - x f_0 \Big) + x^2 \Big( \sum_{k=0}^{n} f_{k} x^{k} - f_n x^n - f_{n-1} x^{n-1} \Big) \\
+  & = f_1 x + x S_{n}(x) + x^2 S_{n}(x) - f_{n}x^{n+1} - x^2 f_0 - f_n x^{n+2} - f_{n-1} x^{n+1}\\
+\end{split}\label{fib:eq:equation11}
+\end{equation}
+
+Therefore we can write
+
+\begin{equation}
+S_{n}(x) (1 - x -x^2 ) = f_1 x - x^2 f_0 - f_{n+1}x^{n+1} - f_n x^{n+2}\\
+\label{fib:eq:equation12}
+\end{equation}
+
+For the Fibonacci sequence since $f_0 = 0$, and  $f_1 = 1$ we obtain:
+
+\begin{equation}
+S_{n}(x) = \frac{x - f_{n+1}x^{n+1} - f_n x^{n+2}}{1 - x -x^2 }  \\
+\label{fib:eq:equation13}
+\end{equation}
+
+
+\subsection{Infinite Series}\label{fib:subsec:infinite-series}
+Therefore
+\begin{equation}
+\lim_{n \to \infty} S_n(1) = \infty
+\label{fib:eq:equation14}
+\end{equation}
+
+Let's try to investigate for what values of x does the series $\lim_{n \to \infty} S_n(x)$ converge.
+
+\begin{equation}
+\begin{split}
+S_{\infty}(x) & = \lim_{n \to \infty} S_n(x) \\
+ & = \sum_{k=0}^{\infty} f_k x^k \\
+ & = f_1 x + \sum_{k=2}^{\infty} f_k x^k \\
+ & = f_1 x + \sum_{k=2}^{\infty} (f_{k-1} + f_{k-2}) x^k \\
+ & = f_1 x + \sum_{k=2}^{\infty} f_{k-1} x^k + \sum_{k=2}^{\infty} f_{k-2} x^k \\
+  & = f_1 x + x \sum_{k=2}^{\infty} f_{k-1} x^{k-1} + x^2 \sum_{k=2}^{\infty} f_{k-2} x^{k-2} \\
+  & = f_1 x + x \sum_{k=0}^{\infty} f_{k} x^{k} - x f_0 + x^2 \sum_{k=0}^{\infty} f_{k} x^{k} \\
+  & = f_1 x + x S_{\infty}(x) + x^2 S_{\infty}(x) \\
+\end{split}\label{fib:eq:equation15}
+\end{equation}
+
+Therefore we can write
+
+\begin{equation}
+S_{\infty}(x) (1 - x -x^2 ) = f_1 x \\
+\label{fib:eq:equation16}
+\end{equation}
+
+For the Fibonacci sequence since $f_1 = 1$ we obtain:
+
+\begin{equation}
+S_{\infty}(x) = \frac{x}{1 - x -x^2 }  \\
+\label{fib:eq:equation17}
+\end{equation}
+
+By the ratio convergence test (\extref{sct:thm:ratio-test}{Ratio Test})
+we get that
+\begin{equation}
+\lim_{k \to
+\infty} \frac{f_{k+1} |x|^{k+1}}{f_{k} |x|^{k}} = \phi |x| < 1 \\
+\label{fib:eq:equation18}
+\end{equation}
+
+This implies that this series converges for
+\begin{equation}
+|x| < \frac{1}{\phi} \\
+\label{fib:eq:equation19}
+\end{equation}
+
+Diverges for
+\begin{equation}
+|x| > \frac{1}{\phi} \\
+\label{fib:eq:equation20}
+\end{equation}
+And since we have the generating function we can test for equality and see that the series diverges at equality as well, due to the denominator being 0.
+
+\subsection{Reciprocal power series}\label{fib:subsec:reciprocal-power-series}
+We can obtain a very similar relation if we define a function with inverse power series coefficients defined as the Fibonacci numbers
+
+\begin{equation}
+r_n(x) = \sum_{k=0}^{n} \frac{f_k}{x^k} = \frac{1}{x} + \frac{1}{x^2} + \frac{2}{x^3} + \dots + \frac{f_n}{x^n}
+\label{fib:eq:equation21}
+\end{equation}
+
+Following the same argument we obtain the following infinite series representation.
+
+\begin{equation}
+r_{\infty}(x) = \frac{x}{x^2 - x - 1} for \ x>0 \\
+\label{fib:eq:equation22}
+\end{equation}
+
+
+\section{Zeckendorf's Theorem (Fibonacci Base Representation)}\label{fib:sec:base-fibonacci}
+
+Analogous to the binary representation of integers using powers of $2$, every positive integer can be expressed as a sum of Fibonacci numbers. However, because Fibonacci numbers satisfy the recurrence $f_k = f_{k-1} + f_{k-2}$, arbitrary sums of Fibonacci numbers are not unique (for example, $4 = 3 + 1 = 2 + 1 + 1$). 
+
+Edouard Zeckendorf proved that by imposing the condition that no two consecutive Fibonacci numbers may be used, every positive integer has a \textbf{strictly unique} representation. To avoid ambiguity between $f_1 = 1$ and $f_2 = 1$, the representation begins with $f_2 = 1$.
+
+\begin{theorem}[Zeckendorf's Theorem]\label{fib:thm:zeckendorf}
+Every positive integer $n \in \mathbb{Z}^+$ can be uniquely represented as the sum of one or more distinct, non-consecutive Fibonacci numbers:
+\begin{equation}
+n = \sum_{k=2}^{m} c_k f_k = c_m f_m + c_{m-1} f_{m-1} + \dots + c_2 f_2,
+\end{equation}
+where $c_k \in \{0, 1\}$, $c_m = 1$, and $c_k c_{k+1} = 0$ for all $k \geq 2$.
+\end{theorem}
+
+\begin{lemma}[Maximum Sum of Non-Consecutive Fibonacci Numbers]\label{fib:lem:zeckendorf-bound}
+The sum of any set of distinct, non-consecutive Fibonacci numbers whose largest index is at most $m$ is strictly less than $f_{m+1}$:
+\begin{equation}
+\sum_{k=2}^{m} c_k f_k \leq f_{m+1} - 1 < f_{m+1} \quad \text{whenever } c_k c_{k+1} = 0 \text{ for all } k.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $m$.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Base cases:} For $m=2$, the only non-zero choice is $c_2 = 1$, giving $c_2 f_2 = 1 = f_3 - 1 < f_3$. For $m=3$, the non-consecutive condition allows either $c_3=1, c_2=0$ ($f_3 = 2 = f_4 - 1$) or $c_3=0, c_2=1$ ($f_2 = 1 < f_4 - 1$).
+\item \textbf{Inductive step:} Assume the statement holds for all integers up to $m-1$. Consider a non-consecutive sequence with maximum index at most $m$:
+\begin{itemize}
+\item If $c_m = 0$, then $\sum_{k=2}^{m} c_k f_k = \sum_{k=2}^{m-1} c_k f_k \leq f_m - 1 < f_{m+1} - 1$ by the induction hypothesis.
+\item If $c_m = 1$, then $c_{m-1} = 0$ because no two consecutive terms are allowed. Therefore:
+\begin{equation*}
+\sum_{k=2}^{m} c_k f_k = f_m + \sum_{k=2}^{m-2} c_k f_k
+\end{equation*}
+Applying the induction hypothesis to the remaining sum with maximum index $m-2$:
+\begin{equation*}
+\sum_{k=2}^{m-2} c_k f_k \leq f_{m-1} - 1
+\end{equation*}
+Summing both contributions:
+\begin{equation*}
+\sum_{k=2}^{m} c_k f_k \leq f_m + (f_{m-1} - 1) = (f_m + f_{m-1}) - 1 = f_{m+1} - 1 < f_{m+1}.
+\end{equation*}
+\end{itemize}
+\end{itemize}
+Thus the bound holds for all $m \geq 2$.
+\end{proof}
+
+\begin{proof}[Proof of Existence (Greedy Algorithm)]
+We prove that every $n \in \mathbb{Z}^+$ has a Zeckendorf representation by strong induction on $n$.
+
+\paragraph{Base case:} For $n = 1$, $1 = f_2$ is already in the required form with $c_2 = 1$.
+
+\paragraph{Inductive step:} Assume that every positive integer $j < n$ has a valid Zeckendorf representation. For $n$, choose the largest Fibonacci number $f_m \leq n$. 
+\begin{itemize}[leftmargin=*]
+\item If $n = f_m$, the representation is simply $f_m$.
+\item If $n > f_m$, consider the remainder $n' = n - f_m > 0$. Because $f_m$ was chosen to be maximal, we have $n < f_{m+1} = f_m + f_{m-1}$. Subtracting $f_m$ from all sides:
+\begin{equation*}
+n' = n - f_m < f_{m-1}.
+\end{equation*}
+Since $n' < n$, the induction hypothesis guarantees that $n'$ has a valid Zeckendorf representation $\sum_{k=2}^{p} c_k f_k$ with $c_p = 1$. Furthermore, since $n' < f_{m-1}$, the largest term in the representation of $n'$ must satisfy $f_p \leq n' < f_{m-1}$, which implies $p \leq m - 2$.
+\end{itemize}
+Since $p \leq m - 2$, the term $f_m$ and the terms of $n'$ are strictly non-consecutive ($m \geq p + 2$). Setting $c_m = 1$ and adding $f_m$ to the representation of $n'$ gives a valid Zeckendorf representation for $n$.
+\end{proof}
+
+\begin{proof}[Proof of Uniqueness]
+Suppose for contradiction that an integer $n \geq 1$ has two distinct Zeckendorf representations:
+\begin{equation*}
+\sum_{k \in S} f_k = \sum_{k \in T} f_k = n,
+\end{equation*}
+where $S, T \subset \{2, 3, 4, \dots\}$ are distinct finite sets of indices containing no two consecutive integers.
+
+Cancel all common terms by removing the intersection $S \cap T$:
+\begin{equation*}
+S' = S \setminus (S \cap T), \qquad T' = T \setminus (S \cap T).
+\end{equation*}
+Since the representations were distinct, $S'$ and $T'$ are non-empty and disjoint, and they satisfy:
+\begin{equation*}
+\sum_{k \in S'} f_k = \sum_{k \in T'} f_k.
+\end{equation*}
+Let $M = \max(S' \cup T')$ be the largest index among both remaining sets. Without loss of generality, assume $M \in S'$. Since $S'$ and $T'$ are disjoint, $M \notin T'$.
+
+Because $M \in S'$:
+\begin{equation*}
+\sum_{k \in S'} f_k = f_M + \sum_{k \in S' \setminus \{M\}} f_k \geq f_M.
+\end{equation*}
+On the other hand, all indices in $T'$ are strictly less than $M$, so the maximum index in $T'$ is at most $M - 1$. By Lemma~\ref{fib:lem:zeckendorf-bound}:
+\begin{equation*}
+\sum_{k \in T'} f_k \leq f_{(M-1)+1} - 1 = f_M - 1 < f_M.
+\end{equation*}
+Combining these two inequalities:
+\begin{equation*}
+\sum_{k \in S'} f_k \geq f_M > \sum_{k \in T'} f_k,
+\end{equation*}
+which contradicts $\sum_{k \in S'} f_k = \sum_{k \in T'} f_k$. Therefore, no two distinct representations can exist, proving uniqueness.
+\end{proof}
+
+\subsection{Examples and the Fibonacci Number System}
+Writing the coefficients as a bit-string $(c_m c_{m-1} \dots c_2)_F$, the non-consecutive condition means that the string never contains two consecutive ones (\texttt{11}). The first few positive integers represented in this system are:
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$n$ & Fibonacci Decomposition & Zeckendorf Form $(c_m \dots c_2)_F$ \\
+\midrule
+$1$ & $f_2 = 1$ & $1_F$ \\
+$2$ & $f_3 = 2$ & $10_F$ \\
+$3$ & $f_4 = 3$ & $100_F$ \\
+$4$ & $f_4 + f_2 = 3 + 1$ & $101_F$ \\
+$5$ & $f_5 = 5$ & $1000_F$ \\
+$6$ & $f_5 + f_2 = 5 + 1$ & $1001_F$ \\
+$7$ & $f_5 + f_3 = 5 + 2$ & $1010_F$ \\
+$8$ & $f_6 = 8$ & $10000_F$ \\
+$9$ & $f_6 + f_2 = 8 + 1$ & $10001_F$ \\
+$10$ & $f_6 + f_3 = 8 + 2$ & $10010_F$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Zeckendorf's theorem plays a central role in combinatorial game theory, notably in the winning strategy for \textbf{Fibonacci Nim} (where the winning move consists of removing the smallest Fibonacci component in the Zeckendorf decomposition of the current heap size), as well as in the enumeration of binary strings avoiding consecutive ones.
+
+\end{document}

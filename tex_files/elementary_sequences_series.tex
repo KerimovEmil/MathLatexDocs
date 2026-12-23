@@ -1,0 +1,97 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{Elementary Sequences and Series}\\[4pt]\large Arithmetic Progressions, Geometric Series, and Differentiated Power Series}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Arithmetic Sequences}\label{sas:sec:arithmetic-sequence}
+
+\begin{definition}[Arithmetic Sequence]\label{sas:Arithmetic def}
+Given a starting value $a_0$ and a constant common difference $d$, the \emph{arithmetic sequence} is defined by
+\[
+\boxed{a_n = a_0 + n d.}
+\]
+\end{definition}
+
+\subsection{Sum of an Arithmetic Sequence}\label{sas:subsec:sum-of-arithmetic-sequence}
+
+\begin{theorem}[Sum of an Arithmetic Sequence]
+For any non-negative integer $n$,
+\begin{equation}\label{sas:eq:sum-of-arithmetic-sequence}
+\sum_{k=0}^{n} a_k = \frac{n+1}{2} (2 a_0 + n d).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Define $S_n = \sum_{k=0}^{n} a_k$. Reversing the order of summation and adding $S_n$ to itself gives
+\[
+2 S_n = \sum_{k=0}^{n} a_k + \sum_{k=0}^{n} a_{n-k} = \sum_{k=0}^{n} (a_k + a_{n-k}).
+\]
+Using Definition~\ref{sas:Arithmetic def},
+\[
+a_k + a_{n-k} = (a_0 + k d) + (a_0 + (n - k) d) = 2 a_0 + n d,
+\]
+which is independent of $k$. Since there are $n + 1$ terms in the sum,
+\[
+2 S_n = (n + 1)(2 a_0 + n d) \implies S_n = \frac{n+1}{2}(2 a_0 + n d). \qedhere
+\]
+\end{proof}
+
+\subsection{Example: Sum of Natural Numbers}\label{sas:Sum of Natural Numbers}
+
+Setting $a_0 = 0$ and $d = 1$ in~\eqref{sas:eq:sum-of-arithmetic-sequence} yields
+\[
+\sum_{i=0}^{n} i = 0 + 1 + 2 + \dots + n = \frac{n(n+1)}{2}.
+\]
+
+\section{Geometric Series}\label{gs:Geometric Series}
+
+\begin{theorem}[Finite Geometric Series]
+For any $a \in \R$, $r \neq 1$, and non-negative integer $n$,
+\begin{equation}\label{gs:eq:finite-geometric}
+\sum_{i=0}^{n} a r^{i} = \frac{a (1 - r^{n+1})}{1 - r},
+\qquad\text{or equivalently,}\qquad
+\sum_{i=1}^{n} a r^{i-1} = \frac{a (1 - r^{n})}{1 - r}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+S_n = \sum_{i=0}^{n} a r^{i} = a + ar + ar^2 + \dots + ar^{n-1} + ar^{n}.
+\]
+Multiplying by $r$ gives
+\[
+r S_n = ar + ar^2 + \dots + ar^{n-1} + ar^{n} + ar^{n+1}.
+\]
+Subtracting the second equation from the first telescopes the intermediate terms:
+\[
+S_n - r S_n = a - a r^{n+1} \implies S_n = \frac{a(1 - r^{n+1})}{1 - r}.
+\]
+Replacing $n$ by $n - 1$ and reindexing $j = i + 1$ gives $\sum_{j=1}^{n} a r^{j-1} = \frac{a(1 - r^n)}{1 - r}$.
+\end{proof}
+
+\begin{corollary}[Infinite Geometric Series]
+If $|r| < 1$, then $r^{n+1} \to 0$ as $n \to \infty$, and therefore
+\begin{equation}\label{gs:eq:infinite-geometric}
+\sum_{i=0}^{\infty} a r^{i} = \sum_{i=1}^{\infty} a r^{i-1} = \lim_{n \to \infty} \frac{a(1 - r^{n+1})}{1 - r} = \frac{a}{1 - r}.
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[Differentiated Geometric Series]
+For $|r| < 1$, differentiating~\eqref{gs:eq:infinite-geometric} term-by-term with respect to $r$ gives
+\[
+\sum_{i=0}^{\infty} \frac{\dd}{\dd r}(a r^{i}) = \sum_{i=1}^{\infty} i a r^{i-1} = \frac{a}{(1 - r)^2},
+\]
+and multiplying by $r$ (with $a = 1$) yields
+\begin{equation}\label{gs:eq:arithmetico-geometric}
+\sum_{i=1}^{\infty} i r^{i} = \frac{r}{(1 - r)^2}, \qquad |r| < 1.
+\end{equation}
+\end{corollary}
+
+\end{document}

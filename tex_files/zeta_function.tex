@@ -1,0 +1,847 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{Zeta Function}
+\author{Emil Kerimov}
+\date{\today}
+\begin{document}
+\maketitle
+
+
+
+\section{Definition of the Zeta Function}\label{zf:sec:definition}
+
+\begin{definition}\label{zf:zeta def}
+The Riemann Zeta function is defined as 
+\[
+\zeta(z) = \sum_{k=1}^{\infty} \frac{1}{k^z}
+\]
+\end{definition}
+
+We have already shown that \footnote{See Gamma function document}
+\begin{equation}
+\zeta(2) = \sum_{k=1}^{\infty} \frac{1}{k^2} =\frac{\pi^2}{6}
+\end{equation}
+
+\section{Bernoulli Numbers and the Laurent Expansion of \texorpdfstring{$\zeta(s)$}{zeta(s)}}\label{zf:sec:bernoulli-expansion}
+Examining the Taylor expansion of $\frac{x}{e^x -1}$, this will be required for the evaluation of the even integer values of $\zeta.$
+
+\begin{definition}\label{zf:bernoulli def}
+The Bernoulli numbers $B_n$ are defined as the coefficients of the Taylor expansion of the following function
+\[\boxed{
+\frac{x}{e^x -1} = \sum_{n=0}^{\infty} \frac{B_n}{n!} x^n
+}
+\]
+\end{definition}
+
+\begin{theorem}
+\begin{equation} \label{zf:bernoulli generating}
+\sum_{k}^{n} \binom{n+1}{k} B_k = 0  \quad \forall n > 0, \text{ with } B_0 = 1
+\end{equation}
+
+Proof
+\begin{gather*}
+\intertext{Starting from definition \ref{zf:bernoulli def}}
+\frac{x}{e^x -1} = \sum_{n=0}^{\infty} \frac{B_n}{n!} x^n
+\\
+\intertext{Using the Taylor expansion of $e^x$}
+\frac{x}{\sum_{k=1}^{\infty} \frac{x^k}{k!}} = \sum_{n=0}^{\infty} \frac{B_n}{n!} x^n
+\\
+\intertext{Rearranging}
+x = \sum_{k=1}^{\infty} \frac{x^k}{k!} \sum_{n=0}^{\infty} \frac{B_n}{n!} x^n
+\\
+1 = \sum_{k=1}^{\infty} \frac{x^{k-1}}{k!} \sum_{n=0}^{\infty} \frac{B_n}{n!} x
+\\
+\intertext{Adjusting the indicies}
+1 = \sum_{k=0}^{\infty} \frac{x^{k}}{(k+1)!} \sum_{n=0}^{\infty} \frac{B_n}{n!} x^n
+\\
+\intertext{Using Cauchy's product formula for infinite sums \footnotemark}
+1 = \sum_{n=0}^{\infty} 
+\underbrace{\sum_{k=0}^{n} 
+\underbrace{\Big(\frac{B_k}{k!} x^k \Big)}_{a_k} 
+\underbrace{\Big(\frac{x^{n-k}}{(n-k+1)!} \Big)}_{b_{n-k}}}_{c_n}
+\\
+\intertext{Simplifying}
+1 = \sum_{n=0}^{\infty}
+\frac{1}{(n+1)!} 
+\sum_{k=0}^{n} 
+\binom{n+1}{k}
+B_k x^k  x^{n-k}
+\\
+1 = \sum_{n=0}^{\infty}
+\frac{x^n}{(n+1)!} 
+\sum_{k=0}^{n}  \binom{n+1}{k} B_k 
+\intertext{Comparing coefficients of powers of $x$ of both sides we get}
+n=0, \quad  1 =  B_0 
+\\
+n \not =0, \quad 0= \sum_{k=0}^{n}  \binom{n+1}{k} B_k 
+\end{gather*}
+\end{theorem}
+\footnotetext{$\Big( \sum_{n=0}^{\infty} a_n \Big) \Big( \sum_{n=0}^{\infty} b_n \Big) = \sum_{n=0}^{\infty} c_n $ where $c_n = \sum_{k=0}^{n} a_k b_{n-k}$. See Mertens' Theorem (proof in Bernoulli Numbers document).}
+
+\subsection{First few Bernoulli numbers}
+Using equation \ref{zf:bernoulli generating} with $n=1$ implies $ \binom{2}{0} B_0 + \binom{2}{1} B_1 = 0 = 1 + 2 B_1 $ which implies 
+\begin{equation}
+B_1 = -\frac{1}{2}
+\end{equation}
+ 
+Using equation \ref{zf:bernoulli generating} with $n=2$ implies $ \binom{3}{0} B_0 + \binom{3}{1} B_1 + \binom{3}{2} B_2 = 0 = 1 - \frac{3}{2} + 3 B_2 $ which implies 
+\begin{equation}
+B_2 = \frac{1}{6}
+\end{equation}
+
+Similarly when we apply this equation for increasing values of n
+\begin{equation}
+B_3 = 0, B_4 = -\frac{1}{30}, B_5 = 0, B_6 = \frac{1}{42}, \dots
+\end{equation}
+
+
+\begin{theorem}
+In fact we can show that all odd Bernoulli numbers after n=1 are 0
+\begin{equation} \label{zf:odd bernoulli} B_n = 0  \quad \forall \text{ odd }n > 1
+\end{equation}
+
+Proof
+\begin{gather*}
+\intertext{Starting from definition \ref{zf:bernoulli def}}
+\frac{x}{e^x -1} = \sum_{n=0}^{\infty} \frac{B_n}{n!} x^n
+\\
+\intertext{Removing the first two terms of the sum}
+\frac{x}{e^x -1} = B_0 + B_1 x + \sum_{n=2}^{\infty} \frac{B_n}{n!} x^n\\
+\intertext{Rearranging}
+\frac{x}{e^x -1}  - 1 + \frac{x}{2}= \sum_{n=2}^{\infty} \frac{B_n}{n!} x^n
+\\
+\frac{x + xe^x}{2e^x -2}  - 1 = \sum_{n=2}^{\infty} \frac{B_n}{n!} x^n
+\\
+\intertext{If we can show that the RHS is an even function then we have established the proof}
+y(x) = \frac{x + xe^x}{2e^x -2}  - 1
+\\
+y(-x) = \frac{-x + -xe^{-x}}{2e^{-x} -2}  - 1
+\\
+\intertext{Simplfying}
+y(-x) = \frac{-x -xe^{-x}}{2e^{-x} -2} \cdot \frac{e^x}{e^x}  - 1
+\\
+y(-x) = \frac{-xe^x -x}{2 -2e^x}  - 1
+\\
+y(-x) = \frac{x+xe^x}{2e^x - 2}  - 1
+\\
+y(-x) = y(x)
+\\
+B_n = 0  \quad \forall \text{ odd }n > 1
+\end{gather*}
+\end{theorem}
+
+\pagebreak
+
+\section{Even integer values $\zeta(2n)$}
+
+While the odd integer values of $\zeta(n)$ do not have a closed form expression, the even values do.
+
+\begin{theorem}
+We can express all even integer values of $\zeta$ using Bernoulli numbers
+\begin{equation} \label{zf:even zeta} 
+\zeta(2n) = (-1)^{n+1} \frac{(2\pi)^{2n} B_{2n}}{2 \cdot (2n)!}
+\end{equation}
+
+Proof
+\begin{gather*}
+\intertext{Starting from the series representation \footnotemark of cotangent}
+\pi x cot(\pi x) = 1 - 2 \sum_{k=1}^{\infty} \zeta(2k) x^{2k}
+\\
+\intertext{Using the complex exponential representation \footnotemark of cotangent}
+i \pi x +  \frac{2i \pi x}{e^{2 i\pi x} -1} = 1 - 2 \sum_{k=1}^{\infty} \zeta(2k) x^{2k}
+\\
+\intertext{Using the Bernoulli numbers definition \ref{zf:bernoulli def}} 
+i \pi x + \sum_{n=0}^{\infty} \frac{B_n}{n!} (2 i\pi x)^n
+ = 1 - 2 \sum_{k=1}^{\infty} \zeta(2k) x^{2k}
+\\
+\intertext{Rearranging and using the first two values of the Bernoulli numbers} 
+\\
+i \pi x + B_0 + B_1 (2 i \pi x) +  \sum_{n=2}^{\infty} \frac{B_n}{n!} (2 i\pi x)^n
+ = 1 - 2 \sum_{k=1}^{\infty} \zeta(2k) x^{2k}
+\\
+i \pi x + 1 + - i \pi x +  \sum_{n=2}^{\infty} \frac{B_n}{n!} (2 i\pi x)^n
+ = 1 - 2 \sum_{k=1}^{\infty} \zeta(2k) x^{2k}
+\\
+\sum_{n=2}^{\infty} \frac{B_n}{n!} (2 i\pi)^n x^n
+ = - 2 \sum_{k=1}^{\infty} \zeta(2k) x^{2k}
+\\
+\intertext{Using the fact the the odd Bernoulli numbers after $B_1$ are 0} 
+\sum_{k=1}^{\infty} \frac{B_{2k}}{(2k)!} (-1)^{k}(2 \pi)^{2k} x^{2k}
+ = \sum_{k=1}^{\infty} - 2 \zeta(2k) x^{2k}\
+\\
+\intertext{Comparing coefficients}
+\zeta(2k) =  \frac{B_{2k}}{2 \cdot (2k)!} (-1)^{k+1}(2 \pi)^{2k} \quad \forall  k \in \mathbb N_{> 0}
+\end{gather*}
+\end{theorem}
+
+\addtocounter{footnote}{-1}
+\footnotetext{See Euler's Sine Product Formula document}
+\stepcounter{footnote}
+\footnotetext{$\cot(x) = i +  \frac{2i}{e^{2ix} -1}$. See Basic trig functions document}
+
+\subsection{The first few even integer values of $\zeta$}
+
+\begin{gather*}
+\zeta(2) = \frac{\pi^2}{6}, 
+\zeta(4) = \frac{\pi^4}{90},
+\zeta(6) = \frac{\pi^6}{945},
+\zeta(8) = \frac{\pi^8}{9450},
+\zeta(10) = \frac{\pi^{10}}{93555},
+\\
+\zeta(12) = \frac{691}{638512875} \pi^{12},
+\zeta(14) = \frac{2}{18243225} \pi^{14},
+\zeta(16) = \frac{3617}{325641566250} \pi^{16},
+\\
+\zeta(18) = \frac{43867}{38979295480125} \pi^{18},
+\zeta(20) = \frac{174611}{1531329465290625} \pi^{20},
+\zeta(22) = \frac{155366}{13447856940643125} \pi^{22},
+\\
+\zeta(24) = \frac{236364091}{201919571963756521875} \pi^{24},
+\dots
+\end{gather*}
+
+\pagebreak
+
+\section{Related Dirichlet \texorpdfstring{$L$}{L}-Functions: \texorpdfstring{$\eta(s)$ and $\lambda(s)$}{eta(s) and lambda(s)}}\label{zf:sec:related-functions}
+
+\subsection{Dirichlet Eta Function}
+
+\begin{definition}\label{zf:Dirichlet Eta Function def}
+The Dirichlet Eta function is defined as 
+\[
+\eta(z) = \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k^z} = 1 - \frac{1}{2^z} +  \frac{1}{3^z} -  \frac{1}{4^z} + ...
+\]
+\end{definition}
+
+\begin{theorem}
+\begin{equation}
+\boxed{
+\eta(z) = (1 - 2^{1-z}) \zeta(z)
+}
+\end{equation}
+
+Proof
+\\
+\begin{gather*}
+\text{Starting from the definition of $\eta(z)$}
+\\
+\eta(z) 
+=
+\sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k^z}
+=
+\sum_{k=1}^{\infty} \frac{1}{k^z} - 2 \sum_{k=1}^{\infty} \frac{1}{(2k)^z}
+\\
+\text{Using the definition of $\zeta(z)$}
+\\
+\eta(z) 
+=
+\zeta(z) - \frac{2}{2^{z}} \zeta(z)
+\\
+\eta(z) = (1 - 2^{1-z}) \zeta(z)
+\end{gather*}
+\end{theorem}
+
+
+\subsubsection{Values}
+\begin{equation}
+\eta(1) = \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k} = ln(2) \quad \quad \footnotemark 
+\end{equation}
+
+\begin{equation} 
+\eta(2) = (1 - 2^{1-2}) \cdot \zeta(2) =
+\frac{1}{2} \cdot \frac{\pi^2}{6} = \frac{\pi^2}{12} 
+\end{equation}
+
+\footnotetext{This can be seen by taking the Taylor-Expansion of $\ln(x+1)$ and evaluating at $x=1$}
+
+\pagebreak
+
+\subsection{Dirichlet Lambda Function}
+
+\begin{definition}\label{zf:Dirichlet Lambda Function def}
+The Dirichlet Lambda function is defined as 
+\[
+\lambda(z) = \sum_{k=0}^{\infty} \frac{1}{(2k +1))^z} = 1 + \frac{1}{3^z} +  \frac{1}{5^z} +  \frac{1}{7^z} + ...
+\]
+\end{definition}
+
+\begin{theorem}
+\begin{equation}
+\boxed{
+\lambda(z) = (1 - 2^{-s}) \zeta(z)
+}
+\end{equation}
+
+Proof
+\\
+\begin{gather*}
+\text{Starting from the definition of $\lambda(z)$}
+\\
+\lambda(z) 
+=
+\sum_{k=0}^{\infty} \frac{1}{(2k +1))^z}
+=
+\sum_{k=1}^{\infty} \frac{1}{k^z} - \sum_{k=1}^{\infty} \frac{1}{(2k)^z}
+\\
+\text{Using the definition of $\zeta(z)$}
+\\
+\lambda(z) 
+=
+\zeta(z) - \frac{1}{2^{z}} \zeta(z)
+\\
+\lambda(z) = (1 - 2^{-z}) \zeta(z)
+\end{gather*}
+\end{theorem}
+
+\subsubsection{Values}
+
+\begin{equation} 
+\lambda(2) = (1 - 2^{-2}) \cdot \zeta(2) =
+\frac{3}{4} \cdot \frac{\pi^2}{6} = \frac{\pi^2}{8} 
+\end{equation}
+
+\pagebreak
+
+\section{Integral Representations of the Riemann Zeta Function}\label{zf:sec:integral-forms}
+\subsection{Gamma with Zeta functions}
+\begin{theorem}
+See the Gamma function document for the definition and properties of the Gamma function.
+\begin{equation}
+\boxed{
+\Gamma(z) \zeta(z) = \int_{0}^{\infty} \frac{u^{z-1}}{e^{u} - 1} du}
+\end{equation}
+
+Proof
+\\
+\begin{gather*}
+\text{Using $\Gamma(z) = n^z  \int_{0}^{\infty} e^{-n u} u^{z-1} du$ from the Gamma Function document and rearranging}
+\\
+\Gamma(z) \frac{1}{n^z} =  \int_{0}^{\infty} e^{-n u} u^{z-1} du
+\\
+\text{Let n be all integers and take the sum of all equalities}
+\\
+\sum_{n=1}^{\infty} \Gamma(z) \frac{1}{n^z} 
+=
+\Gamma(z) \zeta(z)
+= 
+\sum_{n=1}^{\infty} \int_{0}^{\infty} e^{-n u} u^{z-1} du
+\\
+\text{Bringing the summation into the integral since this integral converges uniformly}
+\\
+\Gamma(z) \zeta(z) =  \int_{0}^{\infty} \Big( \sum_{n=1}^{\infty} e^{-n u} \Big) u^{z-1} du
+\\
+\text{Notice that $\sum_{n=1}^{\infty} e^{-n u}$ is a geometric series if $u>0$}
+\\
+\Gamma(z) \zeta(z) =  \int_{0}^{\infty} \Big(\frac{e^{-u}}{1-e^{-u}} \Big) u^{z-1} du
+\\
+\text{Simplfiying by multiplying top and bottom by $e^u$}
+\\
+\Gamma(z) \zeta(z) =  \int_{0}^{\infty} \frac{u^{z-1}}{e^u -1} du
+\end{gather*}
+\end{theorem}
+
+\subsection{Integral Representation of \texorpdfstring{$\zeta(2)$}{Zeta(2)}}\label{iz2:Integral Representation of Zeta(2)}
+
+For any $\alpha > 0$, expanding the geometric series in the denominator gives
+\[
+\int_{0}^{\infty}\frac{t}{e^{\alpha t}-1}\dd t
+= \int_{0}^{\infty}\frac{t e^{-\alpha t}}{1-e^{-\alpha t}}\dd t
+= \int_{0}^{\infty} t \sum_{n=1}^{\infty} e^{-n\alpha t}\dd t.
+\]
+By the \extref{mt:thm:dct}{Dominated Convergence Theorem} (or Tonelli's theorem for non-negative terms), we may interchange summation and integration:
+\[
+\int_{0}^{\infty} t \sum_{n=1}^{\infty} e^{-n\alpha t}\dd t
+= \sum_{n=1}^{\infty} \int_{0}^{\infty} t e^{-n\alpha t}\dd t.
+\]
+Substituting $x = n\alpha t$ ($\dd x = n\alpha \dd t$) yields
+\[
+\sum_{n=1}^{\infty} \int_{0}^{\infty} \frac{x}{n\alpha} e^{-x} \frac{\dd x}{n\alpha}
+= \sum_{n=1}^{\infty} \frac{1}{n^2 \alpha^2} \int_{0}^{\infty} x e^{-x}\dd x
+= \frac{1}{\alpha^2}\sum_{n=1}^{\infty} \frac{1}{n^2}\Gamma(2).
+\]
+Since $\Gamma(2) = 1! = 1$ (see \extref{gf:sec:relation-to-the-factorial-function}{Gamma Function relation to factorial}) and $\zeta(2) = \frac{\pi^2}{6}$ (see Section~\ref{zf:even zeta}), we conclude that
+\begin{equation}\label{iz2:eq:zeta2-integral}
+\boxed{\int_{0}^{\infty}\frac{t}{e^{\alpha t}-1}\dd t = \frac{1}{\alpha^2}\zeta(2) = \frac{\pi^2}{6\alpha^2}, \qquad \alpha > 0.}
+\end{equation}
+
+\pagebreak
+
+\section{Jacobi Theta Function}
+
+\subsection{Definition}
+\begin{definition}\label{zf:Jacobi Theta def}
+The Jacobi Theta function is defined as 
+\[
+\Theta(x) = \sum_{n=-\infty}^{\infty} e^{- \pi n^2 x}
+\]
+\end{definition}
+
+\begin{theorem}
+The Jacobi Theta function has the following functional form
+\begin{equation} \label{zf:Jacobi functional form}
+\Theta(x) = \frac{1}{\sqrt{x}} \Theta(\frac{1}{x})
+\end{equation}
+
+Proof
+\begin{gather*}
+\intertext{Using the Poisson Summation Formula \footnotemark}
+\Theta(x) = \sum_{n=-\infty}^{\infty} e^{- \pi n^2 x} = \sum_{k=-\infty}^{\infty} 
+\int_{-\infty}^{\infty}
+e^{- \pi y^2 x} e^{-2 \pi i k y} dy 
+=
+\sum_{k=-\infty}^{\infty} 
+\int_{-\infty}^{\infty}
+e^{- \pi y^2 x -2 \pi i k y} dy 
+\\
+\intertext{Re-writting the exponent}
+\\ 
+- \pi y^2 x -2 \pi i k y 
+= - \pi x (y^2 -2 \pi i \frac{k}{x} y)
+= - \pi x (y + i \frac{k}{x})^2 - \pi \frac{k^2}{x}
+\\
+\intertext{Plugging in the factored exponent, we get}
+\\
+\Theta(x) 
+=
+\sum_{k=-\infty}^{\infty} 
+\int_{-\infty}^{\infty}
+e^{- \pi x (y + i \frac{k}{x})^2 - \pi \frac{k^2}{x}} dy 
+=
+\sum_{k=-\infty}^{\infty}
+e^{- \pi \frac{k^2}{x}} 
+\int_{-\infty}^{\infty}
+e^{- \pi x (y + i \frac{k}{x})^2} dy
+\\
+\intertext{After a change of variables $z = y + i \frac{k}{x}$ we can use the Guassian integral identity as proved before, refer to the Guassian integral document, $\int_{-\infty}^{\infty}
+e^{- a z^2 } dz = \sqrt{\frac{\pi}{a}} $, we get:}
+\\ 
+\Theta(x) 
+=
+\sum_{k=-\infty}^{\infty}
+e^{- \pi \frac{k^2}{x}} 
+\sqrt{\frac{\pi}{x \pi}}
+= \frac{1}{\sqrt{x}} \Theta(\frac{1}{x}) 
+\end{gather*}
+\end{theorem}
+
+\footnotetext{$\sum_{n=-\infty}^{\infty} f(n)  = \sum_{n=-\infty}^{\infty} \hat{f}(n)$ is the Poisson summation formula with Fourier transform $\hat{f}(k) = \int_{-\infty}^{\infty} f(x) e^{-2\pi i k x} dx$. See Fourier Series and Integrals notes.}
+
+
+\section{Functional Equations}\label{zf:sec:functional-equations}
+
+\subsection{First Symmetric Form}\label{zf:subsec:first-symmetric-form}
+
+\begin{theorem}[Riemann's Symmetric Functional Equation]\label{zf:thm:symmetric-functional-equation}
+The completed zeta function $\xi(s)$ satisfies the symmetric functional equation:
+\begin{equation} 
+\boxed{
+\pi^{-\frac{s}{2}} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \pi^{- \frac{1-s}{2}} \Gamma\left(\frac{1-s}{2}\right) \zeta(1-s)
+}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Recall the integral definition of the Gamma function:
+\[
+    \Gamma\left(\frac{s}{2}\right) = \int_0^{\infty} t^{\frac{s}{2}-1} e^{-t} \, dt
+\]
+Making the substitution $t = \pi n^2 x$ (so $dt = \pi n^2 dx$) for $n \ge 1$:
+\[
+    \Gamma\left(\frac{s}{2}\right) = \int_0^{\infty} (\pi n^2 x)^{\frac{s}{2}-1} e^{-\pi n^2 x} \pi n^2 \, dx = \pi^{\frac{s}{2}} n^s \int_0^{\infty} x^{\frac{s}{2}-1} e^{-\pi n^2 x} \, dx
+\]
+Rearranging yields:
+\[
+    \pi^{-\frac{s}{2}} \Gamma\left(\frac{s}{2}\right) n^{-s} = \int_0^{\infty} x^{\frac{s}{2}-1} e^{-\pi n^2 x} \, dx
+\]
+Summing both sides over all positive integers $n=1, 2, 3, \dots$ for $\operatorname{Re}(s) > 1$:
+\[
+    \pi^{-\frac{s}{2}} \Gamma\left(\frac{s}{2}\right) \sum_{n=1}^{\infty} n^{-s} = \sum_{n=1}^{\infty} \int_0^{\infty} x^{\frac{s}{2}-1} e^{-\pi n^2 x} \, dx
+\]
+By Fubini-Tonelli theorem, we can interchange the sum and integral:
+\[
+    \pi^{-\frac{s}{2}} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \int_0^{\infty} x^{\frac{s}{2}-1} \omega(x) \, dx
+\]
+where $\omega(x) := \sum_{n=1}^{\infty} e^{-\pi n^2 x} = \frac{\Theta(x) - 1}{2}$.
+
+From Jacobi's theta transformation $\Theta(x) = \frac{1}{\sqrt{x}} \Theta\left(\frac{1}{x}\right)$, the function $\omega(x)$ satisfies:
+\[
+    \omega(x) = \frac{1}{\sqrt{x}} \omega\left(\frac{1}{x}\right) + \frac{1}{2\sqrt{x}} - \frac{1}{2}
+\]
+Now split the integral into two regions $[0, 1]$ and $[1, \infty)$:
+\[
+    \int_0^{\infty} x^{\frac{s}{2}-1} \omega(x) \, dx = \int_0^1 x^{\frac{s}{2}-1} \omega(x) \, dx + \int_1^{\infty} x^{\frac{s}{2}-1} \omega(x) \, dx
+\]
+Substitute the modular transformation of $\omega(x)$ into the integral over $[0, 1]$:
+\begin{align*}
+    \int_0^1 x^{\frac{s}{2}-1} \omega(x) \, dx &= \int_0^1 x^{\frac{s}{2}-1} \left( \frac{1}{\sqrt{x}} \omega\left(\frac{1}{x}\right) + \frac{1}{2 x^{1/2}} - \frac{1}{2} \right) \, dx \\
+    &= \int_0^1 x^{\frac{s-1}{2}-1} \omega\left(\frac{1}{x}\right) \, dx + \frac{1}{2} \left[ \frac{x^{s/2 - 1/2}}{s/2 - 1/2} \right]_0^1 - \frac{1}{2} \left[ \frac{x^{s/2}}{s/2} \right]_0^1 \\
+    &= \int_0^1 x^{\frac{s-1}{2}-1} \omega\left(\frac{1}{x}\right) \, dx + \frac{1}{s-1} - \frac{1}{s} \\
+    &= \int_0^1 x^{\frac{s-1}{2}-1} \omega\left(\frac{1}{x}\right) \, dx + \frac{1}{s(s-1)}
+\end{align*}
+In the integral $\int_0^1 x^{\frac{s-1}{2}-1} \omega\left(\frac{1}{x}\right) \, dx$, substitute $u = 1/x$ ($dx = -u^{-2} du$):
+\[
+    \int_0^1 x^{\frac{s-1}{2}-1} \omega\left(\frac{1}{x}\right) \, dx = \int_{\infty}^1 u^{-\left(\frac{s-1}{2}-1\right)} \omega(u) \left(-\frac{du}{u^2}\right) = \int_1^{\infty} u^{\frac{1-s}{2}-1} \omega(u) \, du
+\]
+Combining both parts, we obtain the fundamental representation:
+\begin{equation}
+    \xi(s) := \pi^{-\frac{s}{2}} \Gamma\left(\frac{s}{2}\right) \zeta(s) = \frac{1}{s(s-1)} + \int_1^{\infty} \left( x^{\frac{s}{2}-1} + x^{\frac{1-s}{2}-1} \right) \omega(x) \, dx
+\end{equation}
+Because $\omega(x) \sim e^{-\pi x}$ as $x \to \infty$, the integral converges absolutely and uniformly for all $s \in \mathbb{C}$, providing the analytic continuation of $\zeta(s)$ to a meromorphic function on $\mathbb{C}$ with a single simple pole at $s=1$. 
+
+Moreover, replacing $s$ with $1-s$ leaves the right-hand side completely invariant:
+\[
+    \xi(1-s) = \frac{1}{(1-s)(-s)} + \int_1^{\infty} \left( x^{\frac{1-s}{2}-1} + x^{\frac{s}{2}-1} \right) \omega(x) \, dx = \xi(s)
+\]
+which proves the theorem.
+\end{proof}
+
+\subsection{Second Asymmetric Form}\label{zf:subsec:second-asymmetric-form}
+
+\begin{theorem}[Reflection Form of the Functional Equation]\label{zf:thm:reflection-functional-equation}
+For all $s \in \mathbb{C} \setminus \{0, 1\}$:
+\begin{equation} 
+\boxed{
+\zeta(s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma (1-s) \zeta(1-s)
+}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+From the first functional equation:
+\[
+    \zeta(s) = \pi^{s - \frac{1}{2}} \frac{\Gamma\left(\frac{1-s}{2}\right)}{\Gamma\left(\frac{s}{2}\right)} \zeta(1-s)
+\]
+We simplify the ratio $\frac{\Gamma((1-s)/2)}{\Gamma(s/2)}$ using two classical identities of the Gamma function:
+\begin{enumerate}
+    \item \textbf{Legendre's Duplication Formula}:
+    \[
+        \Gamma\left(\frac{s}{2}\right) \Gamma\left(\frac{s+1}{2}\right) = 2^{1-s} \sqrt{\pi} \, \Gamma(s) \implies \frac{1}{\Gamma(s/2)} = \frac{2^{s-1}}{\sqrt{\pi}} \frac{\Gamma\left(\frac{s+1}{2}\right)}{\Gamma(s)}
+    \]
+    \item \textbf{Euler's Reflection Formula}:
+    \[
+        \Gamma\left(\frac{1-s}{2}\right) \Gamma\left(\frac{1+s}{2}\right) = \frac{\pi}{\sin\left(\pi \frac{1-s}{2}\right)} = \frac{\pi}{\cos\left(\frac{\pi s}{2}\right)}
+    \]
+    and for $\Gamma(s)$:
+    \[
+        \Gamma(s) \Gamma(1-s) = \frac{\pi}{\sin(\pi s)} \implies \frac{1}{\Gamma(s)} = \frac{\sin(\pi s)}{\pi} \Gamma(1-s) = \frac{2 \sin\left(\frac{\pi s}{2}\right) \cos\left(\frac{\pi s}{2}\right)}{\pi} \Gamma(1-s)
+    \]
+\end{enumerate}
+Combining these gives:
+\begin{align*}
+    \frac{\Gamma\left(\frac{1-s}{2}\right)}{\Gamma\left(\frac{s}{2}\right)} &= \Gamma\left(\frac{1-s}{2}\right) \cdot \frac{2^{s-1}}{\sqrt{\pi}} \frac{\Gamma\left(\frac{s+1}{2}\right)}{\Gamma(s)} \\
+    &= \frac{2^{s-1}}{\sqrt{\pi}} \left[ \Gamma\left(\frac{1-s}{2}\right) \Gamma\left(\frac{1+s}{2}\right) \right] \cdot \frac{1}{\Gamma(s)} \\
+    &= \frac{2^{s-1}}{\sqrt{\pi}} \left[ \frac{\pi}{\cos\left(\frac{\pi s}{2}\right)} \right] \cdot \left[ \frac{2 \sin\left(\frac{\pi s}{2}\right) \cos\left(\frac{\pi s}{2}\right)}{\pi} \Gamma(1-s) \right] \\
+    &= 2^s \pi^{-\frac{1}{2}} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s)
+\end{align*}
+Multiplying by $\pi^{s - 1/2} \zeta(1-s)$ yields:
+\[
+    \zeta(s) = \pi^{s - \frac{1}{2}} \cdot 2^s \pi^{-\frac{1}{2}} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s)
+\]
+\end{proof}
+
+
+\section{Zeros of the Riemann Zeta Function and the Prime Numbers}\label{zf:sec:riemann-hypothesis}
+
+\subsection{The Euler Product: The Bridge to Prime Numbers}\label{zf:subsec:euler-product}
+
+The profound connection between the Riemann zeta function and prime numbers was discovered by Leonhard Euler in 1737. It shows that the analytical behavior of $\zeta(s)$ directly encodes the distribution of prime numbers.
+
+\begin{theorem}[Euler Product Formula]\label{zf:thm:euler-product}
+For any complex number $s$ with $\operatorname{Re}(s) > 1$, the zeta function can be expressed as an absolutely convergent infinite product over all prime numbers:
+\begin{equation}
+    \label{zf:eq:euler-product}
+    \boxed{
+        \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ prime}} \frac{1}{1 - p^{-s}}
+    }
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider the series definition $\zeta(s) = \sum_{n=1}^\infty \frac{1}{n^s}$ for $\operatorname{Re}(s) > 1$. For each prime $p$, the term $p^{-s}$ satisfies $|p^{-s}| = p^{-\operatorname{Re}(s)} < 1$. Expanding each geometric factor:
+\begin{equation*}
+    \frac{1}{1 - p^{-s}} = 1 + \frac{1}{p^s} + \frac{1}{p^{2s}} + \frac{1}{p^{3s}} + \cdots = \sum_{k=0}^{\infty} \frac{1}{p^{ks}}
+\end{equation*}
+Now consider the finite product over the first $N$ primes $p_1, p_2, \dots, p_N$:
+\begin{align*}
+    \prod_{j=1}^N \frac{1}{1 - p_j^{-s}} &= \left( \sum_{k_1=0}^\infty \frac{1}{p_1^{k_1 s}} \right) \left( \sum_{k_2=0}^\infty \frac{1}{p_2^{k_2 s}} \right) \cdots \left( \sum_{k_N=0}^\infty \frac{1}{p_N^{k_N s}} \right) \\
+    &= \sum_{k_1=0}^\infty \sum_{k_2=0}^\infty \cdots \sum_{k_N=0}^\infty \frac{1}{(p_1^{k_1} p_2^{k_2} \cdots p_N^{k_N})^s}
+\end{align*}
+By the \textbf{Fundamental Theorem of Arithmetic}, every positive integer $n \ge 1$ has a unique factorization as a product of prime powers $n = p_1^{k_1} p_2^{k_2} \cdots$. Therefore, multiplying out the terms produces the sum $\sum \frac{1}{n^s}$ over all positive integers $n$ whose prime factors are all among $\{p_1, \dots, p_N\}$:
+\begin{equation*}
+    \zeta(s) - \prod_{j=1}^N \frac{1}{1 - p_j^{-s}} = \sum_{\substack{n > p_N \\ \exists q > p_N \text{ s.t. } q \mid n}} \frac{1}{n^s}
+\end{equation*}
+Because $\sum_{n=1}^\infty |n^{-s}| = \sum_{n=1}^\infty n^{-\operatorname{Re}(s)} < \infty$, the tail of the series vanishes as $N \to \infty$:
+\begin{equation*}
+    \left| \zeta(s) - \prod_{j=1}^N \frac{1}{1 - p_j^{-s}} \right| \le \sum_{n = p_N + 1}^{\infty} \frac{1}{n^{\operatorname{Re}(s)}} \xrightarrow[N \to \infty]{} 0
+\end{equation*}
+which completes the proof.
+\end{proof}
+
+\begin{corollary}[No Zeros in the Half-Plane $\operatorname{Re}(s) > 1$]\label{zf:cor:no-zeros-right}
+The Riemann zeta function has no zeros in the region $\operatorname{Re}(s) > 1$.
+\end{corollary}
+
+\begin{proof}
+Taking the complex logarithm of the Euler product for $\operatorname{Re}(s) > 1$:
+\begin{equation*}
+    \ln \zeta(s) = - \sum_{p} \ln(1 - p^{-s}) = \sum_{p} \sum_{m=1}^{\infty} \frac{1}{m \, p^{ms}}
+\end{equation*}
+Since $\sum_{p} \sum_{m=1}^\infty \frac{1}{m p^{m \operatorname{Re}(s)}} \le \sum_{p} \frac{2}{p^{\operatorname{Re}(s)}} < \infty$, this series converges absolutely. Consequently, $\ln \zeta(s)$ is finite everywhere on $\operatorname{Re}(s) > 1$. Therefore:
+\begin{equation*}
+    |\zeta(s)| = \exp(\operatorname{Re}(\ln \zeta(s))) > 0
+\end{equation*}
+meaning $\zeta(s) \ne 0$ for all $\operatorname{Re}(s) > 1$.
+\end{proof}
+
+\subsection{Trivial Zeros and the Critical Strip}\label{zf:subsec:trivial-zeros}
+
+With the half-plane $\operatorname{Re}(s) > 1$ established as zero-free, we examine the remaining regions using the reflection functional equation (Theorem~\ref{zf:thm:reflection-functional-equation}):
+\begin{equation}
+    \label{zf:eq:reflection-functional}
+    \zeta(s) = 2^s \pi^{s-1} \sin\left(\frac{\pi s}{2}\right) \Gamma(1-s) \zeta(1-s)
+\end{equation}
+
+\subsubsection{Trivial Zeros}
+Consider negative even integers $s = -2m$ for $m \in \{1, 2, 3, \dots\}$:
+\begin{enumerate}[label=(\roman*)]
+    \item The trigonometric factor vanishes: $\sin\left(\frac{\pi (-2m)}{2}\right) = \sin(-\pi m) = 0$.
+    \item The gamma factor $\Gamma(1 - (-2m)) = \Gamma(1 + 2m) = (2m)!$ is a positive real number, hence finite and non-zero.
+    \item The zeta factor $\zeta(1 - (-2m)) = \zeta(2m + 1)$ is evaluated at an odd integer $2m+1 \ge 3 > 1$, where the Euler product guarantees $\zeta(2m+1) > 1 \ne 0$.
+\end{enumerate}
+Therefore, every negative even integer is a zero of $\zeta(s)$:
+\begin{equation}
+    \label{zf:eq:trivial-zeros}
+    \boxed{\zeta(-2m) = 0 \quad \text{for all } m \in \{1, 2, 3, \dots\}}
+\end{equation}
+These are the \textbf{trivial zeros} of the Riemann zeta function.
+
+\begin{remark}[Values at Negative Odd Integers]
+At negative odd integers $s = -(2m-1)$, the sine factor does not vanish: $\sin\left(-\frac{(2m-1)\pi}{2}\right) = (-1)^m \ne 0$. Using the functional equation together with Euler's formula for $\zeta(2m)$ (Equation~\ref{zf:even zeta}), we obtain:
+\begin{equation}
+    \label{zf:eq:negative-odd-zeta}
+    \zeta(-(2m-1)) = -\frac{B_{2m}}{2m} \ne 0
+\end{equation}
+In particular:
+\begin{equation*}
+    \zeta(0) = -\frac{1}{2}, \quad \zeta(-1) = -\frac{1}{12}, \quad \zeta(-3) = \frac{1}{120}, \quad \zeta(-5) = -\frac{1}{252}
+\end{equation*}
+\end{remark}
+
+\subsubsection{The Critical Strip}
+Combining our results:
+\begin{enumerate}
+    \item \textbf{Region $\operatorname{Re}(s) > 1$}: $\zeta(s) \ne 0$ by the Euler product (Corollary~\ref{zf:cor:no-zeros-right}).
+    \item \textbf{Region $\operatorname{Re}(s) < 0$}: By the functional equation~\eqref{zf:eq:reflection-functional}, the only zeros for $\operatorname{Re}(s) < 0$ are the trivial zeros at $s = -2, -4, -6, \dots$, since $\zeta(1-s) \ne 0$ for $\operatorname{Re}(1-s) > 1$.
+    \item \textbf{The Critical Strip}: All non-trivial zeros must lie strictly within the strip:
+    \begin{equation}
+        \mathcal{S} = \{ s \in \mathbb{C} : 0 \le \operatorname{Re}(s) \le 1 \}
+    \end{equation}
+    \item \textbf{Zero-Free Boundary}: In 1896, Jacques Hadamard and Charles Jean de la Vallée Poussin independently proved that $\zeta(s)$ has no zeros on the line $\operatorname{Re}(s) = 1$:
+    \begin{equation*}
+        \zeta(1 + it) \ne 0 \quad \text{for all } t \in \mathbb{R}
+    \end{equation*}
+    By the reflection symmetry $s \leftrightarrow 1-s$, $\zeta(0 + it) \ne 0$ as well. This zero-free boundary is mathematically equivalent to the \textbf{Prime Number Theorem} ($\pi(x) \sim \frac{x}{\ln x}$).
+\end{enumerate}
+Consequently, all non-trivial zeros lie strictly in the interior $0 < \operatorname{Re}(s) < 1$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9, >=Latex]
+    % Critical strip shading
+    \fill[blue!10] (0, -4.5) rectangle (2.5, 4.5);
+    
+    % Boundaries of critical strip
+    \draw[thick, gray] (0, -4.5) -- (0, 4.5) node[below left, font=\footnotesize] {$\operatorname{Re}(s) = 0$};
+    \draw[thick, gray] (2.5, -4.5) -- (2.5, 4.5) node[below right, font=\footnotesize] {$\operatorname{Re}(s) = 1$};
+    
+    % Critical line
+    \draw[thick, blue!80!black, dashed] (1.25, -4.5) -- (1.25, 4.5) node[above, font=\footnotesize] {Critical Line $\operatorname{Re}(s) = \frac{1}{2}$};
+    
+    % Axes
+    \draw[->, thick] (-5.5, 0) -- (5.5, 0) node[right] {$\operatorname{Re}(s)$};
+    \draw[->, thick] (0, -4.5) -- (0, 4.8) node[above] {$\operatorname{Im}(s)$};
+    
+    % Simple pole at s = 1
+    \draw[red, very thick] (2.4, -0.1) -- (2.6, 0.1);
+    \draw[red, very thick] (2.4, 0.1) -- (2.6, -0.1);
+    \node[red, below right, font=\footnotesize] at (2.5, -0.1) {Pole ($s=1$)};
+    
+    % Trivial zeros on negative real axis
+    \fill[red!80!black] (-1.8, 0) circle (2.2pt);
+    \fill[red!80!black] (-3.6, 0) circle (2.2pt);
+    \fill[red!80!black] (-5.0, 0) circle (2.2pt);
+    \node[below, font=\footnotesize] at (-1.8, 0) {$-2$};
+    \node[below, font=\footnotesize] at (-3.6, 0) {$-4$};
+    \node[below, font=\footnotesize] at (-5.0, 0) {$-6$};
+    \node[above, red!80!black, font=\footnotesize] at (-3.2, 0.2) {Trivial Zeros $\zeta(-2m) = 0$};
+    
+    % Non-trivial zeros on the critical line
+    \fill[blue!90!black] (1.25, 1.4) circle (2.2pt);
+    \fill[blue!90!black] (1.25, -1.4) circle (2.2pt);
+    \fill[blue!90!black] (1.25, 2.1) circle (2.2pt);
+    \fill[blue!90!black] (1.25, -2.1) circle (2.2pt);
+    \fill[blue!90!black] (1.25, 2.6) circle (2.2pt);
+    \fill[blue!90!black] (1.25, -2.6) circle (2.2pt);
+    
+    \node[right, blue!90!black, font=\footnotesize] at (1.35, 1.4) {$\rho_1 \approx \frac{1}{2} + 14.13 i$};
+    \node[right, blue!90!black, font=\footnotesize] at (1.35, -1.4) {$\bar{\rho}_1 \approx \frac{1}{2} - 14.13 i$};
+    \node[right, blue!90!black, font=\footnotesize] at (1.35, 2.1) {$\rho_2 \approx \frac{1}{2} + 21.02 i$};
+    \node[right, blue!90!black, font=\footnotesize] at (1.35, -2.1) {$\bar{\rho}_2 \approx \frac{1}{2} - 21.02 i$};
+    \node[right, blue!90!black, font=\footnotesize] at (1.35, 2.6) {$\rho_3 \approx \frac{1}{2} + 25.01 i$};
+    \node[right, blue!90!black, font=\footnotesize] at (1.35, -2.6) {$\bar{\rho}_3 \approx \frac{1}{2} - 25.01 i$};
+    
+    % Annotations
+    \node[align=center, font=\footnotesize, fill=white, inner sep=2pt] at (5.5, 2.6) {$\operatorname{Re}(s) > 1$\\\textbf{No zeros}\\\scriptsize(Euler Product)};
+    \node[align=center, font=\footnotesize, fill=white, inner sep=2pt] at (-3.7, 2.6) {$\operatorname{Re}(s) < 0$\\\textbf{Only trivial zeros}\\\scriptsize(Functional eq.)};
+    \node[blue!70!black, font=\bfseries\footnotesize] at (1.25, -4.1) {Critical Strip};
+\end{tikzpicture}
+\caption{The complex $s$-plane: trivial zeros on the negative real axis, the pole at $s=1$, the critical strip $0 < \operatorname{Re}(s) < 1$, and non-trivial zeros lying symmetrically on the critical line $\operatorname{Re}(s) = \frac{1}{2}$.}
+\label{zf:fig:critical-strip}
+\end{figure}
+
+\subsection{The Riemann Xi Function and Critical Line Symmetry}\label{zf:subsec:xi-function}
+
+To study the non-trivial zeros on the critical line, Riemann introduced the completed function $\xi(s)$ in his 1859 paper:
+\begin{equation}
+    \label{zf:eq:xi-definition}
+    \xi(s) := \frac{1}{2} s(s-1) \pi^{-\frac{s}{2}} \Gamma\left(\frac{s}{2}\right) \zeta(s)
+\end{equation}
+The prefactor $\frac{1}{2} s(s-1)$ cancels the simple pole of $\zeta(s)$ at $s=1$ and the pole of $\Gamma(s/2)$ at $s=0$. Consequently, $\xi(s)$ is an \textbf{entire function} of order 1. 
+
+From Theorem~\ref{zf:thm:symmetric-functional-equation}, $\xi(s)$ satisfies the perfect reflection symmetry:
+\begin{equation}
+    \label{zf:eq:xi-reflection}
+    \xi(s) = \xi(1-s)
+\end{equation}
+Notice that the zeros of $\xi(s)$ are precisely the non-trivial zeros of $\zeta(s)$ (the trivial zeros are cancelled by the poles of $\Gamma(s/2)$).
+
+\begin{theorem}[The Real-Valued Function $\Xi(t)$]\label{zf:thm:xi-real}
+Parameterizing the critical line by $s = \frac{1}{2} + it$ for $t \in \mathbb{R}$, define:
+\begin{equation}
+    \label{zf:eq:xi-t-def}
+    \Xi(t) := \xi\left(\frac{1}{2} + it\right)
+\end{equation}
+Then $\Xi(t)$ is an \textbf{even}, \textbf{purely real-valued} function for all real $t$:
+\begin{equation*}
+    \Xi(-t) = \Xi(t) \quad \text{and} \quad \Xi(t) \in \mathbb{R} \quad (\forall t \in \mathbb{R})
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Using the functional equation $\xi(s) = \xi(1-s)$ with $s = \frac{1}{2} + it$:
+\begin{equation*}
+    \Xi(-t) = \xi\left(\frac{1}{2} - it\right) = \xi\left(1 - \left(\frac{1}{2} + it\right)\right) = \xi\left(\frac{1}{2} + it\right) = \Xi(t)
+\end{equation*}
+which proves that $\Xi(t)$ is an even function.
+
+To prove that $\Xi(t)$ is real-valued, observe that for real $s$, $\zeta(s)$, $\Gamma(s/2)$, and $s(s-1)$ are all real. By the Schwarz reflection principle, $\overline{\xi(s)} = \xi(\bar{s})$ for all $s \in \mathbb{C}$. Evaluating at $s = \frac{1}{2} + it$:
+\begin{equation*}
+    \overline{\Xi(t)} = \overline{\xi\left(\frac{1}{2} + it\right)} = \xi\left(\overline{\frac{1}{2} + it}\right) = \xi\left(\frac{1}{2} - it\right) = \Xi(-t) = \Xi(t)
+\end{equation*}
+Since $\overline{\Xi(t)} = \Xi(t)$, $\Xi(t)$ must be real for all $t \in \mathbb{R}$.
+\end{proof}
+
+\begin{remark}[Significance for Zeros]
+Theorem~\ref{zf:thm:xi-real} converts the two-dimensional problem of locating complex zeros of $\zeta(s)$ on the critical line into the one-dimensional problem of finding the \textbf{real roots of a real-valued curve} $\Xi(t)$.
+
+In 1914, G. H. Hardy used this real-variable formulation to prove that $\Xi(t)$ changes sign infinitely many times, establishing:
+\begin{quote}
+\textit{\textbf{Hardy's Theorem (1914):} There are infinitely many non-trivial zeros of $\zeta(s)$ lying exactly on the critical line $\operatorname{Re}(s) = \frac{1}{2}$.}
+\end{quote}
+In 1989, J. B. Conrey proved that at least $40.77\%$ of all non-trivial zeros lie strictly on the critical line.
+\end{remark}
+
+\subsection{The Riemann Hypothesis}\label{zf:subsec:riemann-hypothesis-statement}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=\textbf{The Riemann Hypothesis (Bernhard Riemann, 1859)}]
+All non-trivial zeros of the Riemann zeta function $\zeta(s)$ lie on the \textbf{critical line}:
+\begin{equation}
+    \boxed{\operatorname{Re}(s) = \frac{1}{2}}
+\end{equation}
+Equivalently, all roots of the Riemann $\Xi$-function $\Xi(t)$ are purely real:
+\begin{equation}
+    \Xi(t) = 0 \implies t \in \mathbb{R}
+\end{equation}
+\end{tcolorbox}
+
+The first five non-trivial zeros on the critical line have imaginary parts:
+\begin{align*}
+    \rho_1 &= \frac{1}{2} + i \cdot 14.13472514\dots \\
+    \rho_2 &= \frac{1}{2} + i \cdot 21.02203964\dots \\
+    \rho_3 &= \frac{1}{2} + i \cdot 25.01085758\dots \\
+    \rho_4 &= \frac{1}{2} + i \cdot 30.42487613\dots \\
+    \rho_5 &= \frac{1}{2} + i \cdot 32.93506159\dots
+\end{align*}
+To date, more than $10^{13}$ non-trivial zeros have been checked by computer algorithms, and every single one lies precisely on the critical line $\operatorname{Re}(s) = 1/2$. A general mathematical proof remains the most celebrated open problem in mathematics and is designated as a Clay Millennium Prize Problem.
+
+\subsection{The ``Music of the Primes'': Riemann's Explicit Formula}\label{zf:subsec:music-of-primes}
+
+Riemann's ultimate goal in studying $\zeta(s)$ was to understand the distribution of prime numbers with exact precision.
+
+\subsubsection{Von Mangoldt and Chebyshev Functions}
+To link primes with analytic continuation, define the \textbf{von Mangoldt function}:
+\begin{equation}
+    \Lambda(n) = \begin{cases}
+        \ln p & \text{if } n = p^k \text{ for some prime } p \text{ and integer } k \ge 1 \\
+        0 & \text{otherwise}
+    \end{cases}
+\end{equation}
+Taking the logarithmic derivative of the Euler product (Theorem~\ref{zf:thm:euler-product}):
+\begin{align*}
+    \ln \zeta(s) &= - \sum_{p} \ln(1 - p^{-s}) \\
+    -\frac{\zeta'(s)}{\zeta(s)} &= \sum_{p} \frac{p^{-s} \ln p}{1 - p^{-s}} = \sum_{p} \sum_{k=1}^\infty (\ln p) \, p^{-k s} = \sum_{n=1}^\infty \frac{\Lambda(n)}{n^s}
+\end{align*}
+The cumulative sum $\psi(x) = \sum_{n \le x} \Lambda(n)$ is \textbf{Chebyshev's second function}. Counting primes via $\psi(x)$ is weighted by $\ln p$, giving $\psi(x) \approx \sum_{p \le x} \ln p \approx \pi(x) \ln x$.
+
+\subsubsection{Riemann's Explicit Formula}
+By applying Perron's contour inversion formula to $-\frac{\zeta'(s)}{\zeta(s)}$ and evaluating the residues at the simple pole $s=1$, the trivial zeros, and the non-trivial zeros $\rho$, Riemann derived his celebrated \textbf{Explicit Formula}:
+
+\begin{theorem}[Riemann's Explicit Formula]\label{zf:thm:explicit-formula}
+For any non-integer $x > 1$:
+\begin{equation}
+    \label{zf:eq:explicit-formula}
+    \boxed{
+        \psi(x) = x - \sum_{\rho} \frac{x^\rho}{\rho} - \ln(2\pi) - \frac{1}{2} \ln(1 - x^{-2})
+    }
+\end{equation}
+where the sum ranges over all non-trivial zeros $\rho = \beta + i\gamma$ of $\zeta(s)$, paired as $\lim_{T \to \infty} \sum_{|\gamma| < T} \frac{x^\rho}{\rho}$.
+\end{theorem}
+
+\subsubsection{The Harmonic Interpretation}
+Writing each non-trivial zero as $\rho = \beta + i \gamma$:
+\begin{equation}
+    x^\rho = x^{\beta + i \gamma} = x^\beta e^{i \gamma \ln x} = x^\beta \left[ \cos(\gamma \ln x) + i \sin(\gamma \ln x) \right]
+\end{equation}
+Pairing conjugate zeros $\rho = \beta + i \gamma$ and $\bar{\rho} = \beta - i \gamma$ produces real oscillating harmonics:
+\begin{equation*}
+    \frac{x^\rho}{\rho} + \frac{x^{\bar{\rho}}}{\bar{\rho}} = 2 \operatorname{Re}\left( \frac{x^{\beta + i\gamma}}{\beta + i\gamma} \right) = \frac{2 x^\beta}{|\rho|} \cos\left( \gamma \ln x - \arg(\rho) \right)
+\end{equation*}
+Equation~\eqref{zf:eq:explicit-formula} decomposes the prime distribution into:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{The Baseline Trend $x$}: Produced by the residue at the pole $s = 1$. This corresponds to the smooth asymptotic distribution of primes $\psi(x) \sim x$ (the Prime Number Theorem).
+    \item \textbf{The Harmonic Oscillations $-\sum_\rho \frac{x^\rho}{\rho}$}: Each non-trivial zero $\rho$ contributes a pure wave with frequency $\frac{\gamma}{2\pi}$ on a logarithmic scale $\ln x$. The primes are literally the \textbf{constructive interference} of these infinite waves!
+    \item \textbf{The Smooth Tail $-\ln(2\pi) - \frac{1}{2}\ln(1-x^{-2})$}: Produced by the residues at the trivial zeros $s = -2, -4, \dots$ and $s = 0$.
+\end{enumerate}
+
+\subsubsection{The Optimal Error Bound}
+The real part $\beta = \operatorname{Re}(\rho)$ controls the \textbf{amplitude} of the prime fluctuations ($x^\beta$). 
+\begin{itemize}
+    \item If any zero had $\beta > 1/2$, the fluctuations would blow up with amplitude $x^\beta$, creating massive, irregular swings in prime density.
+    \item Under the \textbf{Riemann Hypothesis}, all zeros have $\beta = 1/2$, making every oscillation have amplitude exactly $\sqrt{x}$.
+\end{itemize}
+This establishes the ultimate equivalence:
+\begin{theorem}[Equivalence with the Prime Error Bound]
+The Riemann Hypothesis is mathematically equivalent to the sharpest possible error bound for prime counting:
+\begin{equation}
+    \label{zf:eq:pnt-rh-error}
+    \boxed{
+        \pi(x) = \operatorname{Li}(x) + O\left(\sqrt{x} \ln x\right)
+    }
+\end{equation}
+where $\operatorname{Li}(x) = \int_2^x \frac{dt}{\ln t}$ is the logarithmic integral.
+\end{theorem}
+The error $O(\sqrt{x} \ln x)$ is identical to the statistical fluctuation of an unbiased random walk of size $x$. Thus, the Riemann Hypothesis asserts that prime numbers are distributed with the maximum possible regularity permitted by arithmetic.
+
+\end{document}

@@ -19,25 +19,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-science latexmk
 
-      - name: Compile Master Document and Subfiles
+      - name: Compile Master Compendium and All Standalone Chapters
         run: |
-          mkdir -p pdfs
-          cd tex_files
-          # Compile master.tex
-          if [ -f "master.tex" ]; then
-            echo "Compiling master.tex..."
-            pdflatex -interaction=nonstopmode -output-directory=../pdfs master.tex
-            pdflatex -interaction=nonstopmode -output-directory=../pdfs master.tex
-          fi
-          # Compile all standalone .tex files
-          for f in *.tex; do
-            if [ "$f" != "preamble.tex" ] && grep -q "\\\\begin{document}" "$f"; then
-              echo "Compiling $f..."
-              pdflatex -interaction=nonstopmode -output-directory=../pdfs "$f"
-              pdflatex -interaction=nonstopmode -output-directory=../pdfs "$f"
-            fi
-          done
-          cd ..
+          set -euo pipefail
+          make all
+          make clean
 
       - name: Upload Compiled PDFs as Artifacts
         uses: actions/upload-artifact@v4

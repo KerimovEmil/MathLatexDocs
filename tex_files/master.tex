@@ -1,211 +1,183 @@
-\documentclass[a4paper]{article}
+\documentclass[a4paper,oneside]{book}
 
 \input{preamble}
 
 \title{\textbf{Mathematical Notes and Proofs}\\
-\large A Collection of Mathematical Documents}
+\large A Nine-Part Compendium of Classical and Modern Mathematics}
 \author{Emil Kerimov}
-% Widen TOC number boxes to accommodate 3-digit section numbers without overlapping titles
+
+% Ensure section numbers like 40.12 never collide with titles in the TOC
 \makeatletter
-\renewcommand*\l@section[2]{%
-  \ifnum \c@tocdepth >\z@
-    \addpenalty\@secpenalty
-    \addvspace{1.0em \@plus\p@}%
-    \setlength\@tempdima{2.5em}%
-    \begingroup
-      \parindent \z@ \rightskip \@pnumwidth
-      \parfillskip -\@pnumwidth
-      \leavevmode \bfseries
-      \advance\leftskip\@tempdima
-      \hskip -\leftskip
-      #1\nobreak\hfil
-      \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
-    \endgroup
-  \fi}
-\renewcommand*\l@subsection{\@dottedtocline{2}{2.5em}{3.3em}}
-\renewcommand*\l@subsubsection{\@dottedtocline{3}{5.8em}{4.0em}}
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3.0em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.5em}{3.8em}}
 \makeatother
 
+% book.cls omits the abstract environment used by standalone article chapters
+\newenvironment{abstract}{%
+  \begin{quotation}\small\noindent\textbf{Abstract.}\ \ignorespaces
+}{%
+  \end{quotation}\medskip
+}
+
 \begin{document}
+\frontmatter
 \maketitle
 
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 \tableofcontents
-\clearpage
 
-% Suppress individual subfile TOCs inside the master compendium so pdfTeX
-% does not open duplicate .toc write streams or repeat the master TOC.
+% Suppress individual subfile title blocks and TOCs inside the master compendium
+\def\maketitle{}
 \renewcommand{\tableofcontents}{}
+\renewcommand{\subfiletoc}{}
+
+\mainmatter
 
 % ========================================================
-\part{Foundations of Real Analysis, Series \& Measure Theory}
+\part{Foundations of Real Analysis, Series \& Probability}
 % ========================================================
-\input{real_analysis_foundations_main.tex}
-\clearpage
+\chapter{Real Analysis Foundations}
+\input{real_analysis_foundations.tex}
 
-\input{series_convergence_tests_main.tex}
-\clearpage
+\chapter{Series Convergence Tests and Generalized Binomial Series}
+\input{series_convergence_tests.tex}
 
-\input{measure_theory_probability_main.tex}
-\clearpage
+\chapter{Measure Theory and Probability}
+\input{measure_theory_probability.tex}
+
+\chapter{The Gaussian Integral and Normal Distribution}
+\input{gaussian_and_normal_distribution.tex}
 
 % ========================================================
 \part{Special Functions \& Classical Analysis}
 % ========================================================
-\input{bernoulli_numbers_main.tex}
-\clearpage
+\chapter{Bernoulli Numbers}
+\input{bernoulli_numbers.tex}
 
-\input{gamma_function_main.tex}
-\clearpage
+\chapter{Darboux's Formula and the Euler--Maclaurin Expansion}
+\input{darboux_formula.tex}
 
-\input{zeta_function_main.tex}
-\clearpage
+\chapter{The Gamma Function}
+\input{gamma_function.tex}
 
-\input{Integral_zeta_2_main.tex}
-\clearpage
+\chapter{The Riemann Zeta Function}
+\input{zeta_function.tex}
 
-\input{Sine_Product_Formula_main.tex}
-\clearpage
+\chapter{Euler's Sine Product Formula and the Basel Problem}
+\input{sine_product_formula.tex}
 
-\input{Darboux_formula_main.tex}
-\clearpage
+\chapter{The Arithmetic--Geometric Mean and Elliptic Integrals}
+\input{elliptic_integrals_agm.tex}
 
-\input{Gaussian_integral_main.tex}
-\clearpage
-
-\input{elliptic_integrals_agm_main.tex}
-\clearpage
-
-\input{special_integrals_series_main.tex}
-\clearpage
-
-\input{useful_imaginary_identities_main.tex}
-\clearpage
+\chapter{Special Integrals, Series, and Products}
+\input{special_integrals_series.tex}
 
 % ========================================================
-\part{Integral Transforms, Distributions \& Harmonic Analysis}
+\part{Harmonic Analysis, Integral Transforms \& Distributions}
 % ========================================================
-\input{Fourier_Series_main.tex}
-\clearpage
+\chapter{Fourier Series}
+\input{fourier_series.tex}
 
-\input{fourier_transform_main.tex}
-\clearpage
+\chapter{The Fourier Transform}
+\input{fourier_transform.tex}
 
-\input{laplace_transform_main.tex}
-\clearpage
+\chapter{The Laplace Transform}
+\input{laplace_transform.tex}
 
-\input{normal_distribution_main.tex}
-\clearpage
+\chapter{The Dirac Delta Function and Poisson Summation}
+\input{dirac_delta_poisson_summation.tex}
 
 % ========================================================
 \part{Complex Analysis \& Residue Calculus}
 % ========================================================
-\input{complex_analysis_main.tex}
-\clearpage
+\chapter{Complex Identities, Euler's Formula, and Complex Trigonometry}
+\input{complex_identities_and_trig.tex}
+
+\chapter{Complex Analysis and Residue Calculus}
+\input{complex_analysis.tex}
 
 % ========================================================
-\part{Number Theory \& Diophantine Equations}
+\part{Number Theory, Modular Forms \& Diophantine Equations}
 % ========================================================
-\input{elementary_number_theory_main.tex}
-\clearpage
+\chapter{Elementary Number Theory}
+\input{elementary_number_theory.tex}
 
-\input{analytic_number_theory_primes_main.tex}
-\clearpage
+\chapter{Analytic Number Theory and the Distribution of Primes}
+\input{analytic_number_theory_primes.tex}
 
-\input{irrationality_proofs_main.tex}
-\clearpage
+\chapter{Classical Irrationality Proofs}
+\input{irrationality_proofs.tex}
 
-\input{diophantine_equations_main.tex}
-\clearpage
+\chapter{Diophantine Equations and Elliptic Curves}
+\input{diophantine_equations.tex}
 
-\input{class_numbers_main.tex}
-\clearpage
+\chapter{Page 341 of Ramanujan's Lost Notebook}
+\input{ramanujan_lost_notebook_341.tex}
 
-\input{j_invariant_main.tex}
-\clearpage
+\chapter{An Introduction to Class Numbers}
+\input{class_numbers.tex}
 
-\input{Ramanujan_Identity_main.tex}
-\clearpage
+\chapter{The Klein $j$-Invariant}
+\input{j_invariant.tex}
+
+\chapter{A Modular Identity of Ramanujan}
+\input{ramanujan_identity.tex}
 
 % ========================================================
 \part{Continued Fractions \& Dynamical Systems}
 % ========================================================
-\input{continued_fraction_main.tex}
-\clearpage
+\chapter{Continued Fractions}
+\input{continued_fractions.tex}
 
+\chapter{How Irrational Is a Number? Golden Ratio, Markov \& Lagrange Numbers}
 \input{markov_lagrange_irrationality.tex}
-\clearpage
 
+\chapter{From Khinchin's Constant to the Gauss--Kuzmin--Wirsing Constant}
 \input{gauss_kuzmin_wirsing.tex}
-\clearpage
 
 % ========================================================
 \part{Sequences, Combinatorics \& Recurrences}
 % ========================================================
-\input{fibonacci_numbers_main.tex}
-\clearpage
+\chapter{Elementary Sequences and Series}
+\input{elementary_sequences_series.tex}
 
-\input{tribonacci_numbers_main.tex}
-\clearpage
+\chapter{Fibonacci Numbers}
+\input{fibonacci_numbers.tex}
 
+\chapter{Tribonacci Numbers}
+\input{tribonacci_numbers.tex}
+
+\chapter{The Game of Nim, Bouton's Theorem, and Fibonacci Bit-Patterns}
 \input{nim_game_fibonacci.tex}
-\clearpage
 
-\input{Pascal_s_row_sum_main.tex}
-\clearpage
+\chapter{Combinatorics, Power Sums, and Binomial Identities}
+\input{combinatorics_binomial_identities.tex}
 
-\input{combinatorics_binomial_identities_main.tex}
-\clearpage
-
-\input{polynomial_interpolation_recurrences_main.tex}
-\clearpage
-
-\input{Geometric_Series_main.tex}
-\clearpage
-
-\input{Sum_of_Arithmetic_sequence_main.tex}
-\clearpage
-
-\input{Recursive_Sum_of_Powers_main.tex}
-\clearpage
-
-% ========================================================
-\part{Algebra, Polynomials \& Ramanujan Identities}
-% ========================================================
-\input{quadratic_equation_main.tex}
-\clearpage
-
-\input{Exact_Polynomial_solutions_equations_main.tex}
-\clearpage
-
-\input{ramanujan_lost_notebook_341_main.tex}
-\clearpage
+\chapter{Polynomial Interpolation, Functional Equations, and Linear Recurrences}
+\input{polynomial_interpolation_recurrences.tex}
 
 % ========================================================
 \part{Linear Algebra, Vector Calculus \& Optimization}
 % ========================================================
-\input{proof_eigenvalue_are_lagrange_mult.tex}
-\clearpage
+\chapter{Eigenvalues as Lagrange Multipliers}
+\input{eigenvalues_as_lagrange_multipliers.tex}
 
-\input{Symmetric_Positive_Definite_matrix_bounds_main.tex}
-\clearpage
+\chapter{Symmetric Positive-Definite Matrix Bounds}
+\input{spd_matrix_bounds.tex}
 
-\input{vector_calculus_coordinates_main.tex}
-\clearpage
+\chapter{Vector Calculus and Cylindrical Coordinates}
+\input{vector_calculus_coordinates.tex}
 
 % ========================================================
-\part{Geometry, Trigonometry \& Elementary Methods}
+\part{Algebra, Geometry \& Elementary Methods}
 % ========================================================
-\input{basic_trig_functions.tex}
-\clearpage
+\chapter{Exact Solutions to Polynomial Equations}
+\input{exact_polynomial_solutions.tex}
 
-\input{euclidean_geometry_trig_main.tex}
-\clearpage
+\chapter{Euclidean Geometry and Trigonometric Identities}
+\input{euclidean_geometry_trig.tex}
 
-\input{slope_of_tangent_without_derivative_main.tex}
-\clearpage
-
-\input{Logs_simple_method_1_main.tex}
-\clearpage
+\chapter{Elementary Methods: Tangents Without Calculus and Logarithms}
+\input{elementary_methods.tex}
 
 \end{document}

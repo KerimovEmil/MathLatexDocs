@@ -1,0 +1,397 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+
+\title{\textbf{Classical Irrationality Proofs}\\[4pt]\large Irrationality of $\sqrt{2}$, $e$, $\zeta(2)$, $\pi^2$, and $\pi$}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+\subfiletoc
+
+% ============================================================================
+\section{Irrationality of $\sqrt{2}$}
+\label{irr:sec:sqrt2}
+
+We begin with the classical proof by contradiction of the irrationality of $\sqrt{2}$ (see also \extref{ra:thm:sqrt2-irrational}{Real Analysis Foundations}).
+
+\begin{theorem}[Irrationality of $\sqrt{2}$]
+\label{irr:thm:sqrt2}
+The number $\sqrt{2}$ is irrational.
+\end{theorem}
+
+\begin{proof}
+Assume for contradiction that $\sqrt{2}$ is rational, and write
+\[
+  \sqrt{2} = \frac{a}{b},
+\]
+where $a, b \in \Z^+$ have no common factors (i.e., the fraction $a/b$ is in lowest terms). Squaring both sides yields
+\[
+  2 = \frac{a^2}{b^2} \implies a^2 = 2b^2.
+\]
+By unique prime factorization, $2 \divides a^2$ implies $2 \divides a$, so $a = 2k$ for some integer $k \in \Z^+$, and hence $a^2 = 4k^2$. Substituting back into $a^2 = 2b^2$ gives
+\[
+  4k^2 = 2b^2 \implies b^2 = 2k^2 \implies 2 \divides b^2 \implies 2 \divides b,
+\]
+so $b = 2\ell$ for some integer $\ell \in \Z^+$. But then $\frac{a}{b} = \frac{2k}{2\ell}$ simplifies to $\frac{k}{\ell}$, contradicting the assumption that $a$ and $b$ have no common factors. Therefore, $\sqrt{2}$ is irrational.
+\end{proof}
+
+% ============================================================================
+\section{Fourier's Proof of the Irrationality of $e$}
+\label{irr:sec:e}
+
+We next prove that Euler's constant $e$ is irrational via Fourier's elementary remainder estimate on the exponential series.
+
+\begin{theorem}[Irrationality of $e$]
+\label{irr:thm:e}
+The number $e = \sum_{k=0}^{\infty} \frac{1}{k!}$ is irrational.
+\end{theorem}
+
+\begin{proof}
+Recall the series expansion
+\[
+  e = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \frac{1}{4!} + \dots + \frac{1}{n!} + \dots,
+\]
+and define the $n$-th partial sum for $n \ge 1$ by
+\[
+  s_n = 1 + 1 + \frac{1}{2!} + \dots + \frac{1}{n!}.
+\]
+Then for every integer $n \ge 1$, the tail $e - s_n$ is strictly positive and satisfies
+\begin{align*}
+  0 < e - s_n &= \frac{1}{(n+1)!} + \frac{1}{(n+2)!} + \frac{1}{(n+3)!} + \dots \\
+  &= \frac{1}{(n+1)!} \left[ 1 + \frac{1}{n+2} + \frac{1}{(n+2)(n+3)} + \dots \right] \\
+  &< \frac{1}{(n+1)!} \left[ 1 + \frac{1}{n+1} + \frac{1}{(n+1)^2} + \frac{1}{(n+1)^3} + \dots \right].
+\end{align*}
+Since the common ratio $r = \frac{1}{n+1} < 1$ for $n \ge 1$, summing the geometric series yields
+\[
+  0 < e - s_n < \frac{1}{(n+1)!} \left( \frac{1}{1 - \frac{1}{n+1}} \right) = \frac{1}{(n+1)!} \left( \frac{n+1}{n} \right) = \frac{1}{n \cdot n!}.
+\]
+Multiplying through by $n!$ gives the fundamental bound
+\begin{equation}
+\label{irr:eq:e-remainder}
+  0 < n!(e - s_n) < \frac{1}{n}, \qquad n \ge 1.
+\end{equation}
+
+Now assume for contradiction that $e = \frac{p}{q}$ with $p, q \in \Z^+$ having no common factors. Since $2 < e < 3$, $e$ is not an integer, so $q > 1$. Choose an integer $n > q$; then $n > 1$, so $\frac{1}{n} < 1$, and \eqref{irr:eq:e-remainder} implies
+\[
+  0 < n!(e - s_n) < \frac{1}{n} < 1.
+\]
+In particular, $n!(e - s_n)$ cannot be an integer.
+
+On the other hand, substituting $e = \frac{p}{q}$ directly into $n!(e - s_n)$ gives
+\begin{align*}
+  n!(e - s_n) &= n!\left(\frac{p}{q}\right) - n!\left(1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \dots + \frac{1}{n!}\right) \\
+  &= \frac{n!}{q}\, p - \left(n! + n! + \frac{n!}{2!} + \frac{n!}{3!} + \dots + 1\right).
+\end{align*}
+Since $n > q$, we have $q \divides n!$, so $\frac{n!}{q}\,p \in \Z$. Moreover, every term $\frac{n!}{k!}$ for $0 \le k \le n$ inside the parentheses is an integer. Thus $n!(e - s_n)$ is an integer, contradicting $0 < n!(e - s_n) < 1$. Hence $e$ is irrational.
+\end{proof}
+
+% ============================================================================
+\section{Beukers' Double-Integral Proof of the Irrationality of $\zeta(2)$}
+\label{irr:sec:zeta2}
+
+Following Frits Beukers' celebrated elementary proof (which adapts the same double- and triple-integral philosophy used for Ap\'ery's theorem on $\zeta(3)$), we prove that $\zeta(2) = \sum_{n=1}^{\infty} \frac{1}{n^2}$ is irrational, and deduce as immediate corollaries the irrationality of $\pi^2$ and $\pi$.
+
+% ----------------------------------------------------------------------------
+\subsection{Fundamental Double Integrals}
+\label{irr:subsec:double-integrals}
+
+\begin{lemma}[Diagonal Double Integral]
+\label{irr:lem:claim1}
+For every integer $r \ge 0$,
+\begin{equation}
+\label{irr:eq:claim1}
+  \int_0^1 \int_0^1 \frac{x^r y^r}{1 - xy} \dd x \dd y = \sum_{n=1}^{\infty} \frac{1}{(n+r)^2}.
+\end{equation}
+In particular,
+\begin{equation}
+\label{irr:eq:zeta2-integral}
+  \zeta(2) = \int_0^1 \int_0^1 \frac{1}{1 - xy} \dd x \dd y,
+\end{equation}
+and for every $r \ge 1$,
+\begin{equation}
+\label{irr:eq:claim1-zeta}
+  \int_0^1 \int_0^1 \frac{x^r y^r}{1 - xy} \dd x \dd y = \zeta(2) - \left(\frac{1}{1^2} + \frac{1}{2^2} + \dots + \frac{1}{r^2}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since the integrand has a singularity at $x = y = 1$, the improper integral is understood as the limit of the integral over $[0, 1-\varepsilon]^2$ as $\varepsilon \to 0^+$. Expanding $\frac{1}{1-xy} = \sum_{n=0}^{\infty} x^n y^n$ on $[0,1)^2$ and interchanging summation and integration (justified by the monotone convergence theorem since all terms are non-negative), we obtain
+\begin{align*}
+  \int_0^1 \int_0^1 \frac{x^r y^r}{1 - xy} \dd x \dd y
+  &= \int_0^1 \int_0^1 x^r y^r \sum_{n=0}^{\infty} x^n y^n \dd x \dd y \\
+  &= \sum_{n=0}^{\infty} \int_0^1 \int_0^1 x^{n+r} y^{n+r} \dd x \dd y \\
+  &= \sum_{n=0}^{\infty} \left(\int_0^1 x^{n+r} \dd x\right)\left(\int_0^1 y^{n+r} \dd y\right) \\
+  &= \sum_{n=0}^{\infty} \frac{1}{n+r+1} \cdot \frac{1}{n+r+1}
+   = \sum_{n=1}^{\infty} \frac{1}{(n+r)^2}.
+\end{align*}
+Setting $r = 0$ yields \eqref{irr:eq:zeta2-integral}, and subtracting the first $r$ terms from $\zeta(2) = \sum_{k=1}^{\infty} \frac{1}{k^2}$ gives \eqref{irr:eq:claim1-zeta}.
+\end{proof}
+
+\begin{lemma}[Off-Diagonal Double Integral]
+\label{irr:lem:claim2}
+For integers $r > s \ge 0$,
+\begin{equation}
+\label{irr:eq:claim2}
+  \int_0^1 \int_0^1 \frac{x^r y^s}{1 - xy} \dd x \dd y = \frac{1}{r - s} \left(\frac{1}{s+1} + \frac{1}{s+2} + \dots + \frac{1}{r}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Proceeding identically to the proof of \cref{irr:lem:claim1} up to the series evaluation, we have
+\begin{align*}
+  \int_0^1 \int_0^1 \frac{x^r y^s}{1 - xy} \dd x \dd y
+  &= \sum_{n=0}^{\infty} \frac{1}{n+r+1} \cdot \frac{1}{n+s+1} \\
+  &= \sum_{n=0}^{\infty} \frac{1}{r - s} \left(\frac{(n+r+1) - (n+s+1)}{(n+r+1)(n+s+1)}\right) \\
+  &= \frac{1}{r - s} \sum_{n=0}^{\infty} \left(\frac{1}{n+s+1} - \frac{1}{n+r+1}\right).
+\end{align*}
+The series telescopes cleanly, leaving only the first $r - s$ positive terms:
+\[
+  \int_0^1 \int_0^1 \frac{x^r y^s}{1 - xy} \dd x \dd y = \frac{1}{r - s}\left(\frac{1}{s+1} + \frac{1}{s+2} + \dots + \frac{1}{r}\right).
+\]
+By symmetry of the integrand in $x$ and $y$, the corresponding identity holds with $r$ and $s$ interchanged whenever $s > r$.
+\end{proof}
+
+\begin{definition}[Least Common Multiple $d_n$]
+\label{irr:def:dn}
+For each integer $n \ge 1$, define
+\[
+  d_n = \lcm(1, 2, \dots, n),
+\]
+with the convention $d_0 = 1$.
+\end{definition}
+
+Observe that for any $r \ge 0$, every integer $k \in \{1, \dots, r\}$ divides $d_r$, so $k^2 \divides d_r^2$. Similarly, for $r > s \ge 0$, both $r - s \le r$ and every denominator $s+1, \dots, r$ divide $d_r$, so each product $(r-s)(s+j)$ divides $d_r^2$. Hence \cref{irr:lem:claim1,irr:lem:claim2} immediately yield
+\[
+  \int_0^1 \int_0^1 \frac{x^r y^r}{1 - xy} \dd x \dd y = \zeta(2) - \frac{a}{d_r^2},
+  \qquad
+  \int_0^1 \int_0^1 \frac{x^r y^s}{1 - xy} \dd x \dd y = \frac{b}{d_r^2} \quad (r > s)
+\]
+for suitable integers $a, b \in \Z$. Since $d_r \divides d_n$ for all $0 \le r \le n$, linearity gives the following key structural property.
+
+\begin{proposition}[Polynomial Integrals as Linear Forms in $1$ and $\zeta(2)$]
+\label{irr:prop:poly-integral}
+If $P(x), Q(y) \in \Z[x]$ are polynomials of degree at most $n$ with integer coefficients, then there exist integers $a, b \in \Z$ such that
+\begin{equation}
+\label{irr:eq:poly-integral}
+  \int_0^1 \int_0^1 \frac{P(x)Q(y)}{1 - xy} \dd x \dd y = \frac{a\,\zeta(2) + b}{d_n^2}.
+\end{equation}
+\end{proposition}
+
+\begin{example}
+\label{irr:ex:poly-n2}
+Take $n = 2$, $P(x) = x^2 + x$, and $Q(y) = y$. Expanding by linearity gives
+\[
+  \int_0^1 \int_0^1 \frac{x^2 y}{1 - xy} \dd x \dd y + \int_0^1 \int_0^1 \frac{xy}{1 - xy} \dd x \dd y
+  = \frac{b}{d_2^2} + \left(\zeta(2) - \frac{a}{d_1^2}\right)
+  = \frac{a'\zeta(2) + b'}{d_2^2}
+\]
+for integers $a', b' \in \Z$.
+\end{example}
+
+% ----------------------------------------------------------------------------
+\subsection{Construction of the Beukers Integral $I_n$}
+\label{irr:subsec:beukers-integral}
+
+For each integer $n \ge 1$, let $f(x) = x^n(1-x)^n$ and choose the shifted Legendre polynomial
+\[
+  P_n(x) = \frac{1}{n!} \frac{\dd^n}{\dd x^n}\bigl(x^n(1-x)^n\bigr) = \frac{1}{n!} f^{(n)}(x),
+\]
+together with $Q(y) = (1-y)^n$. Both $P_n(x)$ and $Q(y)$ have degree $n$ and integer coefficients (indeed, differentiating $x^n(1-x)^n = \sum_{k=0}^n (-1)^k \binom{n}{k} x^{n+k}$ $n$ times multiplies each term by $\frac{(n+k)!}{k!} = n!\binom{n+k}{n}$, which is divisible by $n!$). Furthermore, because $f(x)$ vanishes to order $n$ at both $x = 0$ and $x = 1$, we have
+\begin{equation}
+\label{irr:eq:f-boundary}
+  f^{(k)}(0) = f^{(k)}(1) = 0 \qquad \text{for all } 0 \le k \le n - 1.
+\end{equation}
+
+Define the sequence of double integrals
+\begin{equation}
+\label{irr:eq:In-def}
+  I_n = \int_0^1 \int_0^1 \frac{(1-y)^n P_n(x)}{1 - xy} \dd x \dd y.
+\end{equation}
+By \cref{irr:prop:poly-integral}, for every $n \ge 1$ there exist integers $a_n, b_n \in \Z$ such that
+\begin{equation}
+\label{irr:eq:In-linear-form}
+  I_n = \frac{a_n \zeta(2) + b_n}{d_n^2}.
+\end{equation}
+To deduce the irrationality of $\zeta(2)$, we need to establish two facts:
+\begin{enumerate}[label=(\roman*)]
+  \item $I_n \neq 0$ for all $n \in \Z^+$, and
+  \item $d_n^2 |I_n| \to 0$ as $n \to \infty$.
+\end{enumerate}
+
+We establish (i) and rewrite $I_n$ in a form amenable to estimation by integrating by parts $n$ times with respect to $x$. Substituting $P_n(x) = \frac{1}{n!} f^{(n)}(x)$ into \eqref{irr:eq:In-def} and integrating by parts once with $u = (1-xy)^{-1}$ and $\dd v = f^{(n)}(x)\dd x$, the boundary term vanishes by \eqref{irr:eq:f-boundary}:
+\begin{align*}
+  I_n &= \frac{1}{n!} \int_0^1 \int_0^1 \frac{(1-y)^n f^{(n)}(x)}{1 - xy} \dd x \dd y \\
+  &= \frac{1}{n!} \int_0^1 \left( \left[\frac{(1-y)^n}{1 - xy} f^{(n-1)}(x)\right]_{x=0}^{x=1} - \int_0^1 \frac{y(1-y)^n}{(1 - xy)^2} f^{(n-1)}(x) \dd x \right) \dd y \\
+  &= -\frac{1}{n!} \int_0^1 \int_0^1 \frac{y(1-y)^n f^{(n-1)}(x)}{(1 - xy)^2} \dd x \dd y.
+\end{align*}
+Integrating by parts repeatedly in $x$, each step introduces a factor of $-k y/(1-xy)$ (at the $k$-th step) while all boundary terms vanish by \eqref{irr:eq:f-boundary}:
+\begin{align*}
+  I_n &= \frac{2}{n!} \int_0^1 \int_0^1 \frac{y^2(1-y)^n f^{(n-2)}(x)}{(1 - xy)^3} \dd x \dd y \\
+  &= -\frac{3!}{n!} \int_0^1 \int_0^1 \frac{y^3(1-y)^n f^{(n-3)}(x)}{(1 - xy)^4} \dd x \dd y \\
+  &\;\;\vdots \\
+  &= (-1)^n \frac{n!}{n!} \int_0^1 \int_0^1 \frac{y^n(1-y)^n x^n(1-x)^n}{(1 - xy)^{n+1}} \dd x \dd y.
+\end{align*}
+Hence, for every $n \ge 1$,
+\begin{equation}
+\label{irr:eq:In-symmetric}
+  I_n = (-1)^n \int_0^1 \int_0^1 \frac{x^n(1-x)^n y^n(1-y)^n}{(1 - xy)^{n+1}} \dd x \dd y.
+\end{equation}
+Since the integrand is strictly positive on $(0,1)^2$, the integral is strictly positive, which immediately proves that
+\[
+  I_n \neq 0 \qquad \text{for all } n \in \Z^+.
+\]
+
+% ----------------------------------------------------------------------------
+\subsection{Estimation of $|I_n|$}
+\label{irr:subsec:estimate-In}
+
+To bound $|I_n|$ from above, consider the auxiliary function
+\[
+  f(x, y) = \frac{x(1-x)y(1-y)}{1 - xy}, \qquad 0 \le x \le 1,\; 0 \le y \le 1,
+\]
+so that \eqref{irr:eq:In-symmetric} becomes
+\[
+  |I_n| = \int_0^1 \int_0^1 \bigl(f(x, y)\bigr)^n \frac{1}{1 - xy} \dd x \dd y.
+\]
+Note that $f(x, y) > 0$ on $(0,1)^2$ and $f(x, y) = 0$ on the boundary of $[0,1]^2$ (including in the limit as $(x,y) \to (1,1)$). Therefore $f$ attains its global maximum on $[0,1]^2$ at an interior stationary point where $\frac{\partial f}{\partial x} = 0 = \frac{\partial f}{\partial y}$.
+
+Since $f(x, y) = f(y, x)$ is symmetric, both coordinates satisfy the same stationarity equation, giving $x = y$ at the stationary point. (Explicitly, $\frac{\partial f}{\partial x} = 0 \iff 1 - 2x + x^2 y = 0$ and $\frac{\partial f}{\partial y} = 0 \iff 1 - 2y + x y^2 = 0$; subtracting yields $(x - y)(xy - 2) = 0$, and since $xy < 1 < 2$ on $(0,1)^2$, we must have $x = y$.)
+
+Setting $x = y = t \in (0, 1)$, define
+\[
+  g(t) = f(t, t) = \frac{(t - t^2)^2}{1 - t^2} = (t - t^2)^2 (1 - t^2)^{-1}.
+\]
+Differentiating $g(t)$ and setting $g'(t) = 0$:
+\begin{align*}
+  g'(t) &= (t - t^2)^2(-1)(1 - t^2)^{-2}(-2t) + 2(t - t^2)(1 - 2t)(1 - t^2)^{-1} = 0 \\
+  &\implies (t - t^2)^2(2t) + 2(t - t^2)(1 - 2t)(1 - t^2) = 0.
+\end{align*}
+Since $t \in (0, 1)$, we have $t - t^2 = t(1-t) \neq 0$. Dividing by $2(t - t^2)$ gives
+\[
+  t(1-t)t + (1 - 2t)(1 - t)(1 + t) = 0.
+\]
+Dividing further by $1 - t \neq 0$ yields
+\begin{align*}
+  (1 - 2t)(1 + t) + t^2 = 0 &\implies t^2 + t - 1 = 0 \\
+  &\implies t = \frac{-1 \pm \sqrt{5}}{2}.
+\end{align*}
+Since $t \in (0, 1)$, the unique interior critical point is
+\[
+  t_0 = \frac{\sqrt{5} - 1}{2},
+\]
+where $g''(t_0) < 0$ (and $f > 0$ inside $(0,1)^2$ while vanishing on the boundary), confirming that $\max_{[0,1]^2} f(x, y) = f(t_0, t_0) = g(t_0)$.
+
+To evaluate $g(t_0)$ in closed form, note from $t_0^2 + t_0 - 1 = 0$ that $t_0^2 = 1 - t_0$ and $t_0 + 1 = \frac{1}{t_0}$. Therefore,
+\begin{align*}
+  g(t_0) &= \frac{(t_0 - t_0^2)^2}{1 - t_0^2}
+   = \frac{(t_0 + t_0 - 1)^2}{1 - (1 - t_0)}
+   = \frac{(2t_0 - 1)^2}{t_0}
+   = \frac{4t_0^2 - 4t_0 + 1}{t_0} \\
+  &= 4t_0 - 4 + \frac{1}{t_0}
+   = 4t_0 - 4 + (t_0 + 1)
+   = 5t_0 - 3
+   = \frac{5\sqrt{5} - 5}{2} - 3
+   = \frac{5\sqrt{5} - 11}{2}.
+\end{align*}
+On the other hand, repeated reduction via $t_0^2 = 1 - t_0$ shows that
+\begin{align*}
+  t_0^5 &= t_0(1 - t_0)(1 - t_0)
+   = t_0(1 - 2t_0 + t_0^2)
+   = t_0(1 - 2t_0 + 1 - t_0) \\
+  &= t_0(2 - 3t_0)
+   = 2t_0 - 3t_0^2
+   = 2t_0 - 3(1 - t_0)
+   = 5t_0 - 3.
+\end{align*}
+Consequently,
+\[
+  \max_{(x,y) \in [0,1]^2} f(x, y) = g(t_0) = \frac{5\sqrt{5} - 11}{2} = \left(\frac{\sqrt{5} - 1}{2}\right)^5.
+\]
+Using this maximum together with \eqref{irr:eq:zeta2-integral}, we obtain the upper bound
+\begin{equation}
+\label{irr:eq:In-bound}
+\begin{aligned}
+  |I_n| &= \int_0^1 \int_0^1 \bigl(f(x, y)\bigr)^n \frac{1}{1 - xy} \dd x \dd y \\
+  &\le \left(\frac{\sqrt{5} - 1}{2}\right)^{5n} \int_0^1 \int_0^1 \frac{1}{1 - xy} \dd x \dd y
+  = \zeta(2)\left(\frac{\sqrt{5} - 1}{2}\right)^{5n}.
+\end{aligned}
+\end{equation}
+
+% ----------------------------------------------------------------------------
+\subsection{Prime Number Theorem Bound on $d_n$}
+\label{irr:subsec:estimate-dn}
+
+We now bound the growth of $d_n = \lcm(1, 2, \dots, n)$. In the prime factorization of $d_n$, each prime $p \le n$ occurs with the largest exponent $k$ such that $p^k \le n$, namely $k = \lfloor \ln n / \ln p \rfloor$. Thus
+\[
+  d_n = \prod_{p \le n} p^{\lfloor \ln n / \ln p \rfloor}
+  \le \prod_{p \le n} p^{\ln n / \ln p}
+  = \prod_{p \le n} n
+  = n^{\pi(n)},
+\]
+where $\pi(n)$ denotes the number of primes less than or equal to $n$.
+
+By the Prime Number Theorem,
+\[
+  \lim_{n \to \infty} \frac{\pi(n) \ln n}{n} = 1.
+\]
+Hence, for any fixed constant $A > 1$, there exists $N \in \Z^+$ such that
+\[
+  \frac{\pi(n) \ln n}{n} < A \qquad \text{for all } n > N.
+\]
+Therefore $\pi(n) \ln n < nA$, which implies
+\[
+  n^{\pi(n)} = e^{\pi(n)\ln n} < e^{An} = K^n, \qquad \text{where } K = e^A > e.
+\]
+It follows that for any fixed $K > e$,
+\begin{equation}
+\label{irr:eq:dn-bound}
+  d_n < K^n \qquad \text{for all sufficiently large } n.
+\end{equation}
+
+% ----------------------------------------------------------------------------
+\subsection{Irrationality of $\zeta(2)$, $\pi^2$, and $\pi$}
+\label{irr:subsec:conclusion}
+
+We now combine the estimates \eqref{irr:eq:In-bound} and \eqref{irr:eq:dn-bound} to complete the proof.
+
+\begin{theorem}[Beukers' Theorem: Irrationality of $\zeta(2)$]
+\label{irr:thm:beukers-zeta2}
+The value $\zeta(2) = \sum_{n=1}^{\infty} \frac{1}{n^2}$ is irrational.
+\end{theorem}
+
+\begin{proof}
+Combining \eqref{irr:eq:In-bound} and \eqref{irr:eq:dn-bound}, for any fixed $K > e$ and all sufficiently large $n$ we have
+\[
+  0 < d_n^2 |I_n| \le \zeta(2) \left(\left(\frac{\sqrt{5} - 1}{2}\right)^5 K^2\right)^n.
+\]
+Choose $K = 3 > e$. Then
+\[
+  \left(\frac{\sqrt{5} - 1}{2}\right)^5 K^2 = 9 \cdot \frac{5\sqrt{5} - 11}{2} \approx 0.8115 < 1.
+\]
+Letting $n \to \infty$, the squeeze theorem gives
+\[
+  0 \le \lim_{n \to \infty} d_n^2 |I_n| \le 0 \implies \lim_{n \to \infty} d_n^2 |I_n| = 0.
+\]
+
+Now suppose for contradiction that $\zeta(2)$ is rational, say $\zeta(2) = \frac{p}{q}$ with $p, q \in \Z^+$. From \eqref{irr:eq:In-linear-form} and the fact that $I_n \neq 0$, we have for every $n \ge 1$ that
+\[
+  d_n^2 I_n = a_n \zeta(2) + b_n = \frac{a_n p + b_n q}{q} \neq 0.
+\]
+Since $a_n p + b_n q$ is a non-zero integer, $|a_n p + b_n q| \ge 1$, and therefore
+\[
+  d_n^2 |I_n| = |a_n \zeta(2) + b_n| \ge \frac{1}{q} \qquad \text{for all } n \ge 1.
+\]
+However, $\lim_{n \to \infty} d_n^2 |I_n| = 0$ implies $d_n^2 |I_n| < \frac{1}{q}$ for all sufficiently large $n$, a contradiction. Thus $\zeta(2)$ is irrational.
+\end{proof}
+
+\begin{corollary}[Irrationality of $\pi^2$ and $\pi$]
+\label{irr:cor:pi-irrational}
+Both $\pi^2$ and $\pi$ are irrational.
+\end{corollary}
+
+\begin{proof}
+By Euler's Basel identity \extref{zf:even zeta}{$\zeta(2) = \pi^2/6$}, we have $\frac{\pi^2}{6} = \zeta(2)$. Since $\zeta(2)$ is irrational by \cref{irr:thm:beukers-zeta2}, $\frac{\pi^2}{6}$ is irrational, and hence $\pi^2$ is irrational. Finally, if $\pi$ were rational then $\pi^2$ would also be rational, so $\pi$ must be irrational.
+\end{proof}
+
+\end{document}

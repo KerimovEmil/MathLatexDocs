@@ -1,0 +1,424 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{The Fourier Transform}\\[4pt]\large Derivations from Fourier Series, Properties, Worked Examples, and Parseval's Theorem}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\subfiletoc
+
+% ==============================================================================
+\section{Derivation of the Fourier Integral Formula from Fourier Series}\label{ft:sec:derivation-1}
+% ==============================================================================
+
+We derive the Fourier integral representation and the complex Fourier transform by taking the period $2L \to \infty$ limit of a real Fourier series (see \extref{fs:fourier}{Fourier Series}).
+
+\subsection{The Real Fourier Integral Formula}\label{ft:subsec:real-integral}
+
+Recall the general Fourier series of a function $f(x)$ on $[-L, L]$:
+\begin{equation}\label{ft:eq:general-fourier-series}
+  f(x) = a_0 + \sum_{n=1}^{\infty} \left[ a_n \cos\!\left(\frac{n\pi x}{L}\right) + b_n \sin\!\left(\frac{n\pi x}{L}\right) \right],
+\end{equation}
+where the Fourier coefficients are given by
+\begin{align*}
+  a_0 &= \frac{1}{2L} \int_{-L}^{L} f(x)\dd x, \\
+  a_n &= \frac{1}{L} \int_{-L}^{L} f(x)\cos\!\left(\frac{n\pi x}{L}\right)\dd x,
+  \qquad
+  b_n = \frac{1}{L} \int_{-L}^{L} f(x)\sin\!\left(\frac{n\pi x}{L}\right)\dd x.
+\end{align*}
+Define the discrete angular frequencies and their spacing by
+\[
+  \omega_n \equiv \frac{n\pi}{L},
+  \qquad
+  \Delta\omega \equiv \omega_{n+1} - \omega_n = \frac{(n+1)\pi}{L} - \frac{n\pi}{L} = \frac{\pi}{L},
+  \qquad\text{or}\qquad
+  \frac{1}{L} = \frac{\Delta\omega}{\pi}.
+\]
+Substituting $a_0$, $a_n$, and $b_n$ (using $t$ as the dummy integration variable) into \eqref{ft:eq:general-fourier-series} gives
+\begin{align*}
+  f(x) &= \frac{1}{2L}\int_{-L}^{L} f(t)\dd t \\
+  &\quad + \frac{\Delta\omega}{\pi} \sum_{n=1}^{\infty} \left[ \cos(\omega_n x)\int_{-L}^{L} f(t)\cos(\omega_n t)\dd t + \sin(\omega_n x)\int_{-L}^{L} f(t)\sin(\omega_n t)\dd t \right].
+\end{align*}
+Assume that $f$ is absolutely integrable over $\R$, i.e., $\int_{-\infty}^{\infty} |f(x)|\dd x < \infty$. As $L \to \infty$, we have
+\[
+  a_0 \to 0,
+  \qquad
+  \Delta\omega \to 0,
+  \qquad
+  \sum_{n=1}^{\infty} (\cdots)\,\Delta\omega \longrightarrow \int_{\omega=0}^{\infty} (\cdots)\dd\omega.
+\]
+Hence, in the limit $L \to \infty$,
+\begin{equation}\label{ft:eq:real-fourier-expanded}
+  f(x) = \frac{1}{\pi} \int_{0}^{\infty} \left( \cos(\omega x)\int_{-\infty}^{\infty} f(t)\cos(\omega t)\dd t + \sin(\omega x)\int_{-\infty}^{\infty} f(t)\sin(\omega t)\dd t \right)\dd\omega.
+\end{equation}
+Defining the cosine and sine coefficient functions
+\[
+  A(\omega) \equiv \int_{-\infty}^{\infty} f(t)\cos(\omega t)\dd t,
+  \qquad
+  B(\omega) \equiv \int_{-\infty}^{\infty} f(t)\sin(\omega t)\dd t,
+\]
+equation \eqref{ft:eq:real-fourier-expanded} takes the compact \emph{Fourier integral form}:
+\begin{equation}\label{ft:eq:real-fourier-integral}
+  \boxed{f(x) = \frac{1}{\pi} \int_{0}^{\infty} \bigl(A(\omega)\cos(\omega x) + B(\omega)\sin(\omega x)\bigr)\dd\omega.}
+\end{equation}
+
+\subsection{Application: Third Way of Computing the Dirichlet Integral}\label{ft:subsec:dirichlet}
+
+As an immediate application of \eqref{ft:eq:real-fourier-integral}, we obtain a third method for evaluating the Dirichlet integral.
+
+\begin{theorem}[Dirichlet Integral via the Fourier Integral Formula]\label{ft:thm:dirichlet-integral}
+\[
+  \int_{0}^{\infty} \frac{\sin t}{t}\dd t = \frac{\pi}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider the boxcar (rectangular pulse) function
+\[
+  f(x) = \begin{cases}
+    1, & |x| < 1, \\
+    0, & |x| \ge 1.
+  \end{cases}
+\]
+Its Fourier cosine and sine coefficients are
+\[
+  A(\omega) = \int_{-1}^{1} \cos(\omega t)\dd t = \left.\frac{\sin(\omega t)}{\omega}\right|_{-1}^{1} = \frac{2\sin(\omega)}{\omega},
+  \qquad
+  B(\omega) = \int_{-1}^{1} \sin(\omega t)\dd t = 0,
+\]
+since $\sin(\omega t)$ is an odd function of $t$. Substituting $A(\omega)$ and $B(\omega)$ into \eqref{ft:eq:real-fourier-integral} yields, at every point of continuity of $f$,
+\[
+  f(x) = \frac{1}{\pi} \int_{0}^{\infty} \frac{2\sin(\omega)}{\omega}\cos(\omega x)\dd\omega
+  = \frac{2}{\pi} \int_{0}^{\infty} \frac{\sin(\omega)}{\omega}\cos(\omega x)\dd\omega.
+\]
+Evaluating at $x = 0$, where $f(0) = 1$ and $\cos(0) = 1$, we obtain
+\[
+  1 = \frac{2}{\pi} \int_{0}^{\infty} \frac{\sin\omega}{\omega}\dd\omega
+  \implies
+  \boxed{\int_{0}^{\infty} \frac{\sin t}{t}\dd t = \frac{\pi}{2}.} \qedhere
+\]
+\end{proof}
+
+\subsection{Complex Form and Definition of the Fourier Transform}\label{ft:subsec:complex-form}
+
+Continuing from \eqref{ft:eq:real-fourier-expanded}, we combine the two inner integrals and apply the cosine difference identity $\cos(\omega x)\cos(\omega t) + \sin(\omega x)\sin(\omega t) = \cos(\omega x - \omega t)$:
+\begin{align*}
+  f(x) &= \frac{1}{\pi} \int_{\omega=0}^{\infty} \Biggl( \cos(\omega x)\int_{t=-\infty}^{\infty} \cos(\omega t)f(t)\dd t \\
+  &\qquad\qquad\qquad + \sin(\omega x)\int_{t=-\infty}^{\infty} \sin(\omega t)f(t)\dd t \Biggr)\dd\omega \\
+  &= \frac{1}{\pi} \int_{\omega=0}^{\infty} \int_{t=-\infty}^{\infty} f(t)\bigl[\cos(\omega x)\cos(\omega t) + \sin(\omega x)\sin(\omega t)\bigr]\dd t\dd\omega \\
+  &= \frac{1}{\pi} \int_{\omega=0}^{\infty} \int_{t=-\infty}^{\infty} f(t)\cos(\omega x - \omega t)\dd t\dd\omega.
+\end{align*}
+Since $\cos(\omega(x - t))$ is an even function of $\omega$, we have $\int_{\omega=0}^{\infty} = \frac{1}{2}\int_{\omega=-\infty}^{\infty}$, which gives
+\[
+  f(x) = \frac{1}{2\pi} \int_{\omega=-\infty}^{\infty} \int_{t=-\infty}^{\infty} f(t)\cos(\omega x - \omega t)\dd t\dd\omega.
+\]
+Furthermore, since $\sin(\omega(x - t))$ is an odd function of $\omega$, its symmetric integral vanishes:
+\[
+  \int_{\omega=-\infty}^{\infty} \sin\bigl(\omega(x - t)\bigr)\dd\omega = 0.
+\]
+We may therefore add $i \cdot \frac{1}{2\pi}\int_{\omega=-\infty}^{\infty}\int_{t=-\infty}^{\infty} f(t)\sin(\omega x - \omega t)\dd t\dd\omega = 0$ to obtain
+\begin{align*}
+  f(x) &= \frac{1}{2\pi} \int_{\omega=-\infty}^{\infty} \int_{t=-\infty}^{\infty} f(t)\bigl[\cos(\omega x - \omega t) + i\sin(\omega x - \omega t)\bigr]\dd t\dd\omega \\
+  &= \frac{1}{2\pi} \int_{\omega=-\infty}^{\infty} \int_{t=-\infty}^{\infty} f(t)\, e^{i(\omega x - \omega t)}\dd t\dd\omega \\
+  &= \frac{1}{2\pi} \int_{\omega=-\infty}^{\infty} \left(\int_{t=-\infty}^{\infty} f(t)\, e^{-i\omega t}\dd t\right) e^{i\omega x}\dd\omega.
+\end{align*}
+This motivates the following definition.
+
+\begin{definition}[Fourier Transform and Inverse Fourier Transform]\label{ft:def:fourier-transform}
+For an absolutely integrable function $f : \R \to \C$, the \emph{Fourier transform} of $f$ is defined as
+\begin{equation}\label{ft:eq:ft-def}
+  \boxed{\hat{f}(\omega) \equiv \int_{-\infty}^{\infty} f(t)\, e^{-i\omega t}\dd t,}
+\end{equation}
+and the corresponding \emph{inverse Fourier transform} recovers $f$ via
+\begin{equation}\label{ft:eq:ift-def}
+  \boxed{f(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} \hat{f}(\omega)\, e^{i\omega x}\dd\omega.}
+\end{equation}
+\end{definition}
+
+% ==============================================================================
+\section{Worked Examples}\label{ft:sec:examples}
+% ==============================================================================
+
+\begin{example}[Truncated Ramp Function]\label{ft:ex:ramp}
+Let $a > 0$ and consider the ramp function supported on $(0, a)$:
+\[
+  f(x) = \begin{cases}
+    x, & 0 < x < a, \\
+    0, & \text{elsewhere.}
+  \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[->, gray] (-1.2, 0) -- (2.8, 0) node[right, black] {$x$};
+  \draw[->, gray] (0, -0.5) -- (0, 2.0) node[above, black] {$f(x)$};
+  \draw[very thick, blue!70!black] (-1.0, 0) -- (0, 0);
+  \draw[very thick, blue!70!black] (0, 0) -- (1.6, 1.6);
+  \draw[very thick, blue!70!black] (1.6, 0) -- (2.5, 0);
+  \draw[dashed, gray] (1.6, 0) node[below, black] {$a$} -- (1.6, 1.6);
+  \fill[white, draw=blue!70!black, thick] (1.6, 1.6) circle (2pt);
+\end{tikzpicture}
+\end{center}
+Computing $\hat{f}(\omega)$ for $\omega \neq 0$ via integration by parts:
+\begin{align*}
+  \hat{f}(\omega) &= \int_{0}^{a} x\, e^{-i\omega x}\dd x
+  = \left.\frac{x\, e^{-i\omega x}}{-i\omega}\right|_{0}^{a} - \int_{0}^{a} \frac{1}{-i\omega} e^{-i\omega x}\dd x \\
+  &= \frac{-a\, e^{-i\omega a}}{i\omega} + \frac{1}{i\omega}\left[\frac{e^{-i\omega x}}{-i\omega}\right]_{0}^{a} \\
+  &= \frac{i a\, e^{-i\omega a}}{\omega} + \frac{1}{\omega^2}\bigl[e^{-i\omega a} - 1\bigr] \\
+  &= \frac{1}{\omega^2}\, e^{-i\omega a} + \frac{i a}{\omega}\, e^{-i\omega a} - \frac{1}{\omega^2} \\
+  &= \frac{1}{\omega^2}\Bigl(e^{-i\omega a}(1 + i a\omega) - 1\Bigr).
+\end{align*}
+\end{example}
+
+\begin{example}[Gaussian Function]\label{ft:ex:gaussian}
+Consider $f(x) = e^{-a x^2}$ for $x \in \R$ with $a > 0$. Completing the square in the exponent, note that
+\[
+  \left(\sqrt{a}\, x + \frac{i\omega}{2\sqrt{a}}\right)^2 = a x^2 + i\omega x - \frac{\omega^2}{4a}.
+\]
+Therefore,
+\begin{align*}
+  \hat{f}(\omega) &= \int_{-\infty}^{\infty} e^{-a x^2} e^{-i\omega x}\dd x
+  = \int_{-\infty}^{\infty} e^{-\left(a x^2 + i\omega x - \frac{\omega^2}{4a} + \frac{\omega^2}{4a}\right)}\dd x \\
+  &= \int_{-\infty}^{\infty} e^{-\left(\sqrt{a}\, x + \frac{i\omega}{2\sqrt{a}}\right)^2} e^{-\frac{\omega^2}{4a}}\dd x
+  = e^{-\frac{\omega^2}{4a}} \int_{-\infty}^{\infty} e^{-\left(\sqrt{a}\, x + \frac{i\omega}{2\sqrt{a}}\right)^2}\dd x.
+\end{align*}
+Substituting $t = \sqrt{a}\, x + \frac{i\omega}{2\sqrt{a}}$, so that $\dd t = \sqrt{a}\dd x$, and applying \extref{gi:sec:parameterized-integrals}{the Gaussian Integral} ($\int_{-\infty}^{\infty} e^{-t^2}\dd t = \sqrt{\pi}$; shifting the horizontal contour back to the real axis via Cauchy's theorem), we obtain
+\begin{equation}\label{ft:eq:gaussian-ft}
+  \hat{f}(\omega) = e^{-\frac{\omega^2}{4a}} \int_{-\infty}^{\infty} e^{-t^2} \frac{1}{\sqrt{a}}\dd t
+  = e^{-\frac{\omega^2}{4a}}\sqrt{\frac{\pi}{a}}.
+\end{equation}
+\end{example}
+
+% ==============================================================================
+\section{Properties of the Fourier Transform}\label{ft:sec:properties}
+% ==============================================================================
+
+\subsection{Fourier Transform of Derivatives}\label{ft:subsec:derivatives}
+
+\begin{proposition}[Fourier Transform of $f'(x)$ and Higher-Order Derivatives]\label{ft:prop:derivatives}
+If $f$ is differentiable and $f(x) \to 0$ as $x \to \pm\infty$, then
+\begin{equation}\label{ft:eq:ft-derivative}
+  \boxed{\widehat{f'}(\omega) = i\omega\,\hat{f}(\omega).}
+\end{equation}
+More generally, if $f^{(k)}(x) \to 0$ as $x \to \pm\infty$ for all $0 \le k < n$, then
+\begin{equation}\label{ft:eq:ft-nth-derivative}
+  \widehat{f^{(n)}}(\omega) = (i\omega)^n \hat{f}(\omega).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Integrating by parts gives
+\[
+  \widehat{f'}(\omega) = \int_{-\infty}^{\infty} f'(t)\, e^{-i\omega t}\dd t
+  = \left.f(t)\, e^{-i\omega t}\right|_{-\infty}^{\infty} + i\omega \int_{-\infty}^{\infty} f(t)\, e^{-i\omega t}\dd t.
+\]
+Since $f(t) \to 0$ as $t \to \pm\infty$ and $|e^{-i\omega t}| = 1$, the boundary term vanishes, leaving $\widehat{f'}(\omega) = i\omega\,\hat{f}(\omega)$.
+
+For higher-order derivatives, applying \eqref{ft:eq:ft-derivative} repeatedly yields
+\[
+  \widehat{f''}(\omega) = i\omega\,\widehat{f'}(\omega) = (i\omega)^2 \hat{f}(\omega) = -\omega^2 \hat{f}(\omega),
+\]
+and by induction, $\widehat{f^{(n)}}(\omega) = (i\omega)^n \hat{f}(\omega)$.
+\end{proof}
+
+\begin{example}[Using the Derivative Property]\label{ft:ex:derivative-gaussian}
+Let $f(x) = x e^{-x^2}$. Observing that $f(x) = -\frac{1}{2}\bigl(e^{-x^2}\bigr)'$, and using \eqref{ft:eq:ft-derivative} together with \eqref{ft:eq:gaussian-ft} at $a = 1$, we immediately obtain
+\[
+  \hat{f}(\omega) = -\frac{1}{2}(i\omega)\, e^{-\omega^2/4}\sqrt{\pi}.
+\]
+\end{example}
+
+\subsection{The Convolution Theorem}\label{ft:subsec:convolution}
+
+As seen in the theory of Laplace transforms, the \emph{convolution} of two functions $f$ and $g$ is defined by
+\[
+  (f * g)(x) \equiv \int_{-\infty}^{\infty} f(t)\, g(x - t)\dd t = \int_{-\infty}^{\infty} f(x - t)\, g(t)\dd t.
+\]
+Recall that for Laplace transforms, $\Lop\{(f * g)(x)\} = \Lop\{f(x)\}\,\Lop\{g(x)\}$. An analogous identity holds for the Fourier transform.
+
+\begin{theorem}[Convolution Theorem]\label{ft:thm:convolution}
+Under the convention of \cref{ft:def:fourier-transform}, the Fourier transform of a convolution is the pointwise product of the Fourier transforms:
+\begin{equation}\label{ft:eq:convolution}
+  \boxed{\widehat{(f * g)}(\omega) = \hat{f}(\omega)\,\hat{g}(\omega).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By definition of the Fourier transform and convolution,
+\begin{align*}
+  \widehat{(f * g)}(\omega)
+  &= \int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(t)\, g(x - t)\dd t\right) e^{-i\omega x}\dd x \\
+  &= \int_{x=-\infty}^{\infty} \int_{t=-\infty}^{\infty} f(t)\, g(x - t)\, e^{-i\omega x}\dd t\dd x.
+\end{align*}
+Make the change of variables $z = x - t$, so that $x = t + z$ and $\dd x = \dd z$ when $t$ is held constant. Interchanging the order of integration yields
+\begin{align*}
+  \widehat{(f * g)}(\omega)
+  &= \int_{t=-\infty}^{\infty} \int_{z=-\infty}^{\infty} f(t)\, g(z)\, e^{-i\omega(t + z)}\dd z\dd t \\
+  &= \left(\int_{-\infty}^{\infty} f(t)\, e^{-i\omega t}\dd t\right) \left(\int_{-\infty}^{\infty} g(z)\, e^{-i\omega z}\dd z\right) \\
+  &= \hat{f}(\omega)\,\hat{g}(\omega). \qedhere
+\end{align*}
+\end{proof}
+
+% ==============================================================================
+\section{Alternative Derivation from Complex Fourier Series and Unitary Symmetrization}\label{ft:sec:derivation-2}
+% ==============================================================================
+
+We now give a second derivation of the Fourier transform directly from the complex form of the Fourier series, verify its self-consistency using the Dirac delta function, and introduce the symmetric (unitary) normalization.
+
+\subsection{Complex Fourier Series on \texorpdfstring{$[-L, L]$}{[-L, L]} and the \texorpdfstring{$L \to \infty$}{L -> infinity} Limit}\label{ft:subsec:complex-series-limit}
+
+Recall from \extref{fs:fourier}{Fourier Series} that on $[-\pi, \pi]$,
+\[
+  f(x) = \frac{a_0}{2} + \sum_{m=1}^{\infty} \bigl(a_m \cos(m x) + b_m \sin(m x)\bigr),
+\]
+where
+\begin{align*}
+  a_0 &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\dd x, \\
+  a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(n x)\dd x,
+  \qquad
+  b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(n x)\dd x.
+\end{align*}
+Using Euler's formula $e^{ix} = \cos x + i\sin x$, we write
+\[
+  \cos x = \frac{e^{ix} + e^{-ix}}{2},
+  \qquad
+  \sin x = \frac{e^{ix} - e^{-ix}}{2i},
+\]
+which converts the series into complex exponential form:
+\[
+  f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{i n x},
+\]
+with coefficients
+\[
+  c_0 = \frac{a_0}{2},
+  \qquad
+  c_n = \frac{1}{2}(a_n - i b_n) \quad (n > 0),
+  \qquad
+  c_n = \frac{1}{2}(a_{|n|} + i b_{|n|}) \quad (n < 0).
+\]
+Applying the rescaling substitution $z = \frac{\pi x}{L}$ to pass from $[-\pi, \pi]$ to $[-L, L]$, we obtain the complex Fourier series on $[-L, L]$:
+\begin{equation}\label{ft:eq:complex-fs-L}
+  \boxed{
+    c_n = \frac{1}{2L} \int_{-L}^{L} f(x)\, e^{-i\frac{n\pi}{L} x}\dd x,
+    \qquad
+    f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{i\frac{n\pi}{L} x}.
+  }
+\end{equation}
+
+To transform the sum $\sum_{n=-\infty}^{\infty}$ into an integral $\int_{-\infty}^{\infty}$, first note that $\Delta n = 1$ for consecutive integers, so
+\[
+  f(x) = \sum_{n=-\infty}^{\infty} c_n\, e^{i\frac{n\pi}{L} x}\,\Delta n.
+\]
+Define
+\[
+  k \equiv \frac{n\pi}{L},
+  \qquad
+  \Delta k \equiv \frac{\pi}{L}\Delta n,
+  \qquad
+  C(k) \equiv L c_n.
+\]
+Then $\Delta n = \frac{L}{\pi}\Delta k$, so $c_n \Delta n = \frac{L c_n}{\pi}\Delta k = \frac{1}{\pi} C(k)\Delta k$, and
+\[
+  C(k) = L c_n = \frac{1}{2} \int_{-L}^{L} f(x)\, e^{-i k x}\dd x.
+\]
+Allowing $L \to \infty$ (so $\Delta k \to \mathrm{d}k$), we arrive at the transform pair
+\begin{equation}\label{ft:eq:Ck-pair}
+  f(x) = \frac{1}{\pi}\int_{-\infty}^{\infty} C(k)\, e^{i k x}\dd k,
+  \qquad
+  C(k) = \frac{1}{2}\int_{-\infty}^{\infty} f(x)\, e^{-i k x}\dd x.
+\end{equation}
+
+\subsection{Self-Consistency Check via \texorpdfstring{$\delta(x - x')$}{delta(x - x')}}\label{ft:subsec:self-consistency}
+
+To verify directly that \eqref{ft:eq:Ck-pair} remains valid in the $L \to \infty$ limit (and that $C(k)$ stays well-defined), substitute $C(k)$ (with dummy variable $x'$) back into the expression for $f(x)$:
+\begin{align*}
+  f(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \left(\int_{-\infty}^{\infty} f(x')\, e^{-i k x'}\dd x'\right) e^{i k x}\dd k \\
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(x') \left(\int_{-\infty}^{\infty} e^{i k (x - x')}\dd k\right)\dd x'.
+\end{align*}
+By \extref{dd:thm:fourier-rep}{the Fourier integral representation of $\delta(x)$},
+\[
+  \delta(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{i k x}\dd k
+  \implies
+  \delta(x - x') = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{i k (x - x')}\dd k.
+\]
+Substituting this into the double integral and invoking the sifting property of the Dirac delta function yields
+\[
+  f(x) = \int_{-\infty}^{\infty} f(x')\,\delta(x - x')\dd x' = f(x),
+\]
+confirming that the transform pair \eqref{ft:eq:Ck-pair} is self-consistent.
+
+\subsection{Unitary Symmetrization}\label{ft:subsec:unitary-symmetrization}
+
+We can adjust the constants in \eqref{ft:eq:Ck-pair} to make the forward and inverse transforms completely symmetric by setting
+\[
+  C(k) = \sqrt{\frac{\pi}{2}}\, F(k).
+\]
+Then
+\[
+  F(k) = \sqrt{\frac{2}{\pi}}\, C(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)\, e^{-i k x}\dd x
+\]
+and
+\[
+  f(x) = \frac{1}{\pi}\int_{-\infty}^{\infty} \sqrt{\frac{\pi}{2}}\, F(k)\, e^{i k x}\dd k = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(k)\, e^{i k x}\dd k.
+\]
+Thus we obtain the \emph{unitary Fourier transform pair}:
+\begin{equation}\label{ft:eq:unitary-ft}
+  \boxed{
+    \begin{aligned}
+      \mathcal{F}\{f(x)\} &= F(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} f(x)\, e^{-i k x}\dd x, \\[4pt]
+      \mathcal{F}^{-1}\{F(k)\} &= f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(k)\, e^{i k x}\dd k.
+    \end{aligned}
+  }
+\end{equation}
+
+% ==============================================================================
+\section{Parseval's Theorem}\label{ft:sec:parseval}
+% ==============================================================================
+
+Using the symmetric unitary convention \eqref{ft:eq:unitary-ft}, the $L^2$-norm (total probability or energy) is preserved under the Fourier transform.
+
+\begin{theorem}[Parseval's Theorem]\label{ft:thm:parseval}
+Let $F(k) = \mathcal{F}\{f(x)\}$ be the unitary Fourier transform \eqref{ft:eq:unitary-ft} of $f(x)$. Then
+\begin{equation}\label{ft:eq:parseval}
+  \boxed{\int_{-\infty}^{\infty} F(k)\,\overline{F(k)}\dd k = \int_{-\infty}^{\infty} f(x)\,\overline{f(x)}\dd x.}
+\end{equation}
+In particular, if $P(x) = f(x)\,\overline{f(x)}$ is a normalized probability density ($\int_{-\infty}^{\infty} P(x)\dd x = 1$), then $F(k)$ is also normalized, i.e., $\int_{-\infty}^{\infty} F(k)\,\overline{F(k)}\dd k = 1$.
+\end{theorem}
+
+\begin{proof}
+Assume $P(x) = \overline{f(x)}\, f(x)$ is a normalized probability density, so that $\int_{-\infty}^{\infty} P(x)\dd x = 1$ (the same calculation without setting the integral to $1$ establishes \eqref{ft:eq:parseval} in general). From \eqref{ft:eq:unitary-ft} and its complex conjugate,
+\[
+  f(x) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} F(k)\, e^{i k x}\dd k,
+  \qquad
+  \overline{f(x)} = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} \overline{F(k')}\, e^{-i k' x}\dd k'.
+\]
+Multiplying these two expressions gives
+\[
+  P(x) = f(x)\,\overline{f(x)} = \frac{1}{2\pi}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} F(k)\,\overline{F(k')}\, e^{i(k - k')x}\dd k\dd k'.
+\]
+Integrating both sides over $x \in (-\infty, \infty)$ yields
+\[
+  1 = \int_{-\infty}^{\infty} P(x)\dd x
+  = \frac{1}{2\pi}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} F(k)\,\overline{F(k')}\, e^{i(k - k')x}\dd k\dd k'\dd x.
+\]
+Using \extref{dd:thm:fourier-rep}{the Fourier integral representation of $\delta$},
+\[
+  \delta(k - k') = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{i(k - k')x}\dd x,
+\]
+we perform the $x$-integration first to obtain
+\[
+  1 = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} F(k)\,\overline{F(k')}\,\delta(k - k')\dd k\dd k'
+  = \int_{-\infty}^{\infty} P(x)\dd x
+  = \int_{-\infty}^{\infty} f(x)\,\overline{f(x)}\dd x.
+\]
+Finally, since $\int_{-\infty}^{\infty} \overline{F(k')}\,\delta(k - k')\dd k' = \overline{F(k)}$, this collapses to
+\[
+  \boxed{\int_{-\infty}^{\infty} F(k)\,\overline{F(k)}\dd k = \int_{-\infty}^{\infty} f(x)\,\overline{f(x)}\dd x = 1.}
+\]
+Therefore, if $f(x)$ is normalized, so is $F(k)$.
+\end{proof}
+
+\end{document}

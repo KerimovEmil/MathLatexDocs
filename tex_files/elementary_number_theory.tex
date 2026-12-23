@@ -1,0 +1,1097 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+
+\title{\textbf{Elementary Number Theory}\\[4pt]\large Divisibility, Primes, Multiplicative Functions, Congruences, RSA, and Lagrange's Four-Square Theorem}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+\subfiletoc
+
+% ============================================================================
+\section{Divisibility, GCD, and the Euclidean Algorithm}
+\label{ent:sec:divisibility}
+
+We write $n \divides m$ to mean that ``$n$ divides $m$'' (i.e., there exists $k \in \Z$ such that $m = nk$), and $n \ndivides m$ otherwise.
+
+\subsection{Basic Properties of Divisibility and the Division Algorithm}
+\label{ent:subsec:division-algorithm}
+
+\begin{proposition}[Basic Properties of Divisibility]
+\label{ent:prop:divisibility-properties}
+For all integers $a, b, d, m, n \in \Z$:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $n \divides n$ \emph{(reflexivity)}.
+  \item If $d \divides n$ and $n \divides m$, then $d \divides m$ \emph{(transitivity)}.
+  \item If $d \divides n$ and $d \divides m$, then $d \divides (an + bm)$ for all $a, b \in \Z$ \emph{(linearity property)}.
+  \item If $d \divides n$, then $ad \divides an$ \emph{(multiplication property)}.
+  \item If $ad \divides an$ and $a \neq 0$, then $d \divides n$ \emph{(cancellation property)}.
+  \item $1 \divides n$ for all $n \in \Z$.
+  \item If $n \divides 1$, then $n = \pm 1$.
+  \item $d \divides 0$ for all $d \in \Z$.
+  \item If $0 \divides n$, then $n = 0$.
+  \item If $d, n > 0$ and $d \divides n$, then $d \le n$ \emph{(comparison property)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+\label{ent:rem:divisibility-fta}
+All of these properties follow directly from the definition of divisibility (and can also be verified quickly using the fundamental theorem of arithmetic).
+\end{remark}
+
+\begin{theorem}[Division Algorithm]
+\label{ent:thm:division-algorithm}
+If $a, b \in \Z$ with $b > 0$, then there exist unique integers $q, r \in \Z$ such that
+\[
+  a = bq + r \qquad \text{and} \qquad 0 \le r < b.
+\]
+\end{theorem}
+
+\begin{proof}
+Given $b > 0$ and any $a \in \Z$, define
+\[
+  q = \left\lfloor \frac{a}{b} \right\rfloor \qquad \text{and} \qquad r = a - bq,
+\]
+so that $a = bq + r$. To prove that $0 \le r < b$, recall by definition of the floor function that
+\[
+  \frac{a}{b} - 1 < \left\lfloor \frac{a}{b} \right\rfloor \le \frac{a}{b}.
+\]
+Multiplying all sides by $-b < 0$ reverses the inequalities:
+\[
+  -a + b > -b\left\lfloor \frac{a}{b} \right\rfloor \ge -a.
+\]
+Adding $a$ throughout yields
+\[
+  b > a - bq \ge 0 \implies 0 \le r < b.
+\]
+
+To prove that $q$ and $r$ are unique, assume that
+\[
+  a = bq_1 + r_1 \quad (0 \le r_1 < b) \qquad \text{and} \qquad a = bq_2 + r_2 \quad (0 \le r_2 < b).
+\]
+Suppose for contradiction that $r_1 \neq r_2$; without loss of generality, assume $r_2 > r_1$. Subtracting the two equations gives
+\[
+  0 = a - a = b(q_1 - q_2) + (r_1 - r_2) \implies r_2 - r_1 = b(q_1 - q_2) \implies b \divides (r_2 - r_1).
+\]
+Since $b > 0$ and $r_2 - r_1 > 0$, the comparison property gives $b \le r_2 - r_1$. However, $0 \le r_1 < r_2 < b$ implies $r_2 - r_1 < b$, contradicting $r_2 - r_1 \ge b$. Therefore $r_2 - r_1 = 0$ (which is consistent with $b \divides 0$), so $r_2 = r_1$. Substituting back gives $0 = b(q_1 - q_2)$, and since $b > 0$, we conclude $q_1 - q_2 = 0$, i.e., $q_1 = q_2$. Hence $q$ and $r$ are uniquely defined.
+\end{proof}
+
+\subsection{Greatest Common Divisor and the Euclidean Algorithm}
+\label{ent:subsec:gcd-euclidean}
+
+\begin{definition}[Common Divisor and Greatest Common Divisor]
+\label{ent:def:gcd}
+If $e \divides a$ and $e \divides b$, then $e$ is called a \emph{common divisor} of $a$ and $b$. Let
+\[
+  C(a, b) = \{ e \in \Z \mid e \divides a \text{ and } e \divides b \}.
+\]
+Note that $C(0, 0) = \Z$, whose maximum does not exist; we define $\gcd(0, 0) = 0$. When at least one of $a, b$ is nonzero, we define
+\[
+  \gcd(a, b) = \max C(a, b).
+\]
+\end{definition}
+
+\begin{lemma}
+\label{ent:lem:neg-divisor}
+If $e \divides a$, then $-e \divides a$.
+\end{lemma}
+
+\begin{proof}
+If $e \divides a$, then $a = ek$ for some $k \in \Z$. Then $a = (-e)(-k)$, so $-e \divides a$.
+\end{proof}
+
+\begin{lemma}
+\label{ent:lem:gcd-abs}
+For all $a, b \in \Z$, $\gcd(a, b) = \gcd(|a|, |b|)$.
+\end{lemma}
+
+\begin{proof}
+If $a = b = 0$, the equality is immediate. If $a \neq 0$ or $b \neq 0$, then $d \divides a \iff d \divides |a|$ (using \cref{ent:lem:neg-divisor}), and similarly $d \divides b \iff d \divides |b|$. Thus $C(a, b) = C(|a|, |b|)$, and therefore $\gcd(a, b) = \gcd(|a|, |b|)$.
+\end{proof}
+
+\begin{remark}
+\label{ent:rem:gcd-bounds}
+Note that $\gcd(a, b) = \gcd(b, a)$, $\gcd(a, 0) = |a|$, and if $a \neq 0$ and $b \neq 0$, then
+\[
+  0 < \gcd(a, b) \le \min\{|a|, |b|\}.
+\]
+\end{remark}
+
+\begin{theorem}[The Euclidean Algorithm]
+\label{ent:thm:euclidean-algorithm}
+Let $a > b > 0$. If $a = bq + r$, then $\gcd(a, b) = \gcd(b, r)$.
+\end{theorem}
+
+\begin{proof}
+We show that $C(a, b) = C(b, r)$. Let $d \in C(a, b)$, so $d \divides a$ and $d \divides b$. Since $r = a - bq$ is a linear combination of $a$ and $b$, we have $d \divides r$ by the linearity property, whence $C(a, b) \subseteq C(b, r)$. Conversely, if $d \divides b$ and $d \divides r$, then since $a = bq + r$, linearity yields $d \divides a$, so $C(b, r) \subseteq C(a, b)$. Therefore $C(a, b) = C(b, r)$, which implies $\gcd(a, b) = \gcd(b, r)$.
+\end{proof}
+
+\begin{example}
+\label{ent:ex:euclidean-803-154}
+Compute $\gcd(803, 154)$ via the Euclidean algorithm:
+\begin{align*}
+  803 &= 154 \cdot 5 + 33 &&\implies \gcd(803, 154) = \gcd(154, 33), \\
+  154 &= 33 \cdot 4 + 22  &&\implies \gcd(154, 33) = \gcd(33, 22), \\
+  33  &= 22 \cdot 1 + 11  &&\implies \gcd(33, 22) = \gcd(22, 11), \\
+  22  &= 11 \cdot 2 + 0   &&\implies \gcd(22, 11) = \gcd(11, 0) = 11.
+\end{align*}
+Hence $\gcd(803, 154) = 11$.
+\end{example}
+
+\subsection{B\'ezout's Lemma and Blankinship's Method}
+\label{ent:subsec:bezout-blankinship}
+
+\begin{theorem}[B\'ezout's Lemma]
+\label{ent:thm:bezout}
+For all $a, b \in \Z$, there exist $s, t \in \Z$ such that
+\[
+  \gcd(a, b) = sa + tb.
+\]
+\end{theorem}
+
+\begin{proof}
+If $a = b = 0$, then $s, t \in \Z$ may be chosen arbitrarily. Assume now that $a \neq 0$ or $b \neq 0$. Let
+\[
+  J = \{ na + mb \mid n, m \in \Z \}.
+\]
+Notice that $a, -a, b, -b \in J$. Since at least one of $a, b$ is nonzero, $J$ contains positive integers. Define
+\[
+  S = \{ na + mb \mid na + mb > 0,\ n, m \in \Z \},
+\]
+so $S$ is a nonempty subset of $\N$. By the well-ordering principle of $\N$, $S$ contains a smallest positive integer $d$.
+
+We show that $d = \gcd(a, b)$. By definition of $S$, $d = sa + tb$ for some $s, t \in \Z$ and $d > 0$. Let $e = \gcd(a, b)$. Then $e \divides a$ and $e \divides b$, so $e \divides d$ by the linearity property. Since $e > 0$ and $d > 0$, we have $e \le d$. Thus, once we show that $d \divides a$ and $d \divides b$, it will follow that $d$ is a common divisor of $a$ and $b$ with $d \ge e = \gcd(a, b)$, forcing $d = \gcd(a, b)$.
+
+To show that $d \divides a$, apply the Division Algorithm (\cref{ent:thm:division-algorithm}) to write
+\[
+  a = dq + r, \qquad 0 \le r < d.
+\]
+Then
+\[
+  r = a - dq = a - (sa + tb)q = a(1 - sq) + (-tq)b,
+\]
+so $r \in J$. If $r > 0$, then $r \in S$, contradicting the minimality of $d \in S$ since $r < d$. Therefore $r = 0$, so $a = dq$ and $d \divides a$. The exact same argument shows $d \divides b$. Hence $d = \gcd(a, b) = sa + tb$.
+\end{proof}
+
+\paragraph{Blankinship's Method.}
+To compute explicit B\'ezout coefficients $s$ and $t$, begin with the $2 \times 3$ matrix
+\[
+  \begin{bmatrix}
+    a & 1 & 0 \\
+    b & 0 & 1
+  \end{bmatrix}
+\]
+and apply elementary row operations (adding integer multiples of one row to the other) until one of the entries in the first column becomes $0$:
+\[
+  \begin{bmatrix}
+    0 & x_1 & x_2 \\
+    d & y_1 & y_2
+  \end{bmatrix}
+  \qquad \text{or} \qquad
+  \begin{bmatrix}
+    d & y_1 & y_2 \\
+    0 & x_1 & x_2
+  \end{bmatrix}.
+\]
+Then $d = \gcd(a, b) = y_1 a + y_2 b$. This works because at every step $\begin{bmatrix} a_1 & x_1 & x_2 \\ b_1 & y_1 & y_2 \end{bmatrix}$ we preserve the invariant
+\[
+  a_1 = x_1 a + x_2 b, \qquad b_1 = y_1 a + y_2 b.
+\]
+
+\begin{example}
+\label{ent:ex:blankinship-35-15}
+Let $a = 35$ and $b = 15$. Using $35 = 15 \cdot 2 + 5$ and $15 = 5 \cdot 3 + 0$:
+\[
+  \begin{bmatrix}
+    35 & 1 & 0 \\
+    15 & 0 & 1
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    5 & 1 & -2 \\
+    15 & 0 & 1
+  \end{bmatrix}
+  \sim
+  \begin{bmatrix}
+    5 & 1 & -2 \\
+    0 & -3 & 7
+  \end{bmatrix}.
+\]
+At the intermediate step, $5 = 35 - 2(15)$ and $15 = 0(35) + 1(15)$. From the final matrix we read off
+\[
+  \gcd(35, 15) = 5 = 1(35) - 2(15).
+\]
+\end{example}
+
+% ============================================================================
+\section{Primes, Euclid's Lemma, and Fermat \& Mersenne Primes}
+\label{ent:sec:primes}
+
+\subsection{Prime Divisors, Prime Gaps, and Euclid's Lemma}
+\label{ent:subsec:prime-divisors-euclid}
+
+\begin{proposition}[Trial Division Bound]
+\label{ent:prop:trial-division}
+If $n > 1$ is not prime, then $n$ has a prime divisor $p \le \sqrt{n}$.
+\end{proposition}
+
+\begin{proof}
+Since $n > 1$ is composite, write $n = ab$ where $1 < a < n$ and $1 < b < n$. If both $a > \sqrt{n}$ and $b > \sqrt{n}$, then $n = ab > \sqrt{n}\sqrt{n} = n$, a contradiction. Thus at least one of $a, b$ satisfies $\le \sqrt{n}$; without loss of generality, $a \le \sqrt{n}$. Since $a > 1$, there exists a prime $p$ such that $p \divides a$, which implies $p \divides n$ and $p \le a \le \sqrt{n}$.
+\end{proof}
+
+\begin{example}
+\label{ent:ex:prime-97}
+To test whether $97$ is prime, note that $\sqrt{97} < \sqrt{100} = 10$, so we only need to test the primes $p = 2, 3, 5, 7$:
+\[
+  97 \bmod 2 = 1, \qquad 97 \bmod 3 = 1, \qquad 97 \bmod 5 = 2, \qquad 97 \bmod 7 = 6.
+\]
+None divides $97$, so $97$ is prime.
+\end{example}
+
+Let $\pi(x)$ denote the number of primes less than or equal to $x$.
+
+\begin{proposition}[Arbitrarily Long Prime Gaps]
+\label{ent:prop:prime-gaps}
+For every positive integer $n$, there exist $n$ consecutive composite integers.
+\end{proposition}
+
+\begin{proof}
+Let $a = (n+1)! + 2$. Then the $n$ consecutive integers
+\[
+  a,\ a + 1,\ \dots,\ a + (n - 1)
+\]
+are all composite, since for each $0 \le k \le n - 1$, $k + 2$ divides $(n + 1)!$ and hence divides $(n + 1)! + (k + 2) = a + k$ while $1 < k + 2 < a + k$.
+\end{proof}
+
+\begin{proposition}
+\label{ent:prop:an-minus-1-base2}
+If $a, n \in \Z^+$ satisfy $n \ge 2$ and $a^n - 1$ is prime, then $a = 2$.
+\end{proposition}
+
+\begin{proof}
+Factor
+\[
+  a^n - 1 = (a - 1)(1 + a + a^2 + \dots + a^{n-1}).
+\]
+Since $a \ge 1$ and $n \ge 2$, the second factor satisfies $1 + a + \dots + a^{n-1} > 1$. Therefore, if $a^n - 1$ is prime, we must have $a - 1 = 1$, i.e., $a = 2$.
+\end{proof}
+
+\begin{lemma}[Coprime Divisibility]
+\label{ent:lem:coprime-divisibility}
+If $a \divides bc$ and $\gcd(a, b) = 1$, then $a \divides c$.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(a, b) = 1$, B\'ezout's Lemma (\cref{ent:thm:bezout}) gives integers $s, t$ such that $1 = as + bt$. Multiplying by $c$ yields
+\[
+  c = cas + cbt = a(cs) + (bc)t.
+\]
+Since $a \divides a(cs)$ and $a \divides bc$, we conclude $a \divides c$.
+\end{proof}
+
+\begin{theorem}[Euclid's Lemma]
+\label{ent:thm:euclid-lemma}
+If $p$ is prime and $p \divides ab$, then $p \divides a$ or $p \divides b$.
+\end{theorem}
+
+\begin{proof}
+Assume $p \divides ab$. If $p \divides a$, we are done. Suppose $p \ndivides a$, and let $d = \gcd(p, a)$. Then $d > 0$, $d \divides p$, and $d \divides a$. Since $p$ is prime and $d \divides p$, either $d = 1$ or $d = p$. If $d = p$, then $p \divides a$, contradicting our assumption. Hence $d = 1$, i.e., $\gcd(p, a) = 1$, and \cref{ent:lem:coprime-divisibility} yields $p \divides b$.
+\end{proof}
+
+\begin{remark}
+\label{ent:rem:euclid-to-fta}
+Euclid's Lemma (\cref{ent:thm:euclid-lemma}) quickly leads to the uniqueness part of the Fundamental Theorem of Arithmetic.
+\end{remark}
+
+\subsection{Fermat Primes, Mersenne Primes, and the Lucas--Lehmer Test}
+\label{ent:subsec:fermat-mersenne}
+
+\begin{theorem}[Necessary Conditions for $a^n \pm 1$ to be Prime]
+\label{ent:thm:fermat-mersenne-necessary}
+Let $a > 1$ and $n > 1$ be integers. Then:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item If $a^n - 1$ is prime, then $a = 2$ and $n$ is prime.
+  \item If $a^n + 1$ is prime, then $a$ is even and $n = 2^k$ for some $k \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part 1:} We already proved $a = 2$ in \cref{ent:prop:an-minus-1-base2}. Now assume $2^n - 1$ is prime. If $n$ were composite, then $n = st$ with $1 < s < n$ and $1 < t < n$, so
+\[
+  2^n - 1 = 2^{st} - 1 = (2^s)^t - 1.
+\]
+However, $s > 1$ implies $2^s \neq 2$, so by \cref{ent:prop:an-minus-1-base2}, $(2^s)^t - 1$ is not prime, a contradiction. Hence $n$ must be prime.
+
+\textbf{Part 2:} Starting from $x^m - 1 = (x - 1)(x^{m-1} + \dots + x + 1)$ and replacing $x$ by $-x$ gives
+\[
+  (-x)^m - 1 = (-x - 1)\bigl((-x)^{m-1} + \dots + (-x) + 1\bigr).
+\]
+When $m$ is odd, $m - 1$ is even, $m - 2$ is odd, and so on, yielding
+\[
+  -(x^m + 1) = -(x + 1)(x^{m-1} - x^{m-2} + \dots - x + 1),
+\]
+that is,
+\[
+  x^m + 1 = (x + 1)(x^{m-1} - x^{m-2} + \dots - x + 1).
+\]
+If $m \ge 3$ is odd and $x > 1$, then $1 < x + 1 < x^m + 1$, so $(x + 1) \divides (x^m + 1)$ and $x^m + 1$ is composite. In particular, if $n$ has any odd factor $m > 1$, writing $n = 2^k m$ and $x = a^{2^k} > 1$ shows that $a^n + 1 = x^m + 1$ is composite. Therefore $n = 2^k$ for some $k \ge 1$.
+
+Finally, if $a$ were odd, then $a^n$ would be odd, so $a^n + 1$ would be even and $2 \divides (a^n + 1)$. Since $a > 1$, we have $a \ge 2$ and $a^n + 1 \ge 3$, so $a^n + 1 \neq 2$, making $a^n + 1$ composite. Thus $a$ must be even.
+\end{proof}
+
+\begin{definition}[Mersenne and Fermat Numbers]
+\label{ent:def:mersenne-fermat}
+\leavevmode
+\begin{itemize}
+  \item The $n$-th \emph{Mersenne number} is $M_n = 2^n - 1$ for $n \ge 2$. It is a \emph{Mersenne prime} if $M_n$ is prime (which requires $n$ to be prime).
+  \item The $n$-th \emph{Fermat number} is $F_n = 2^{2^n} + 1$ for $n \ge 0$. It is a \emph{Fermat prime} if $F_n$ is prime.
+\end{itemize}
+\end{definition}
+
+\begin{example}
+\label{ent:ex:fermat-numbers}
+The first five Fermat numbers
+\[
+  F_0 = 3, \quad F_1 = 5, \quad F_2 = 17, \quad F_3 = 257, \quad F_4 = 65537
+\]
+are all prime, whereas for $5 \le n \le 30$, $F_n$ is composite (see \cref{ent:ex:f5-composite} for $F_5$).
+\end{example}
+
+\begin{theorem}[Lucas--Lehmer Mersenne Prime Test]
+\label{ent:thm:lucas-lehmer}
+Let $p$ be an odd prime and $M_p = 2^p - 1$. Define the sequence $\{r_k\}_{k \ge 1}$ recursively by
+\[
+  r_1 = 4, \qquad r_k = \bigl(r_{k-1}^2 - 2\bigr) \bmod M_p \quad (k \ge 2).
+\]
+Then $M_p$ is prime if and only if $r_{p-1} = 0$.
+\end{theorem}
+
+\begin{remark}
+\label{ent:rem:lucas-lehmer-proof}
+Proving the sufficiency direction ($r_{p-1} \equiv 0 \pmod{M_p} \implies M_p$ is prime) uses solutions to nonlinear recurrence relations, while the necessity direction relies on the theory of quadratic residues.
+\end{remark}
+
+% ============================================================================
+\section{Divisor Functions and Even Perfect Numbers}
+\label{ent:sec:divisor-functions}
+
+\begin{definition}[Divisor Functions $\tau$, $\sigma$, and $\sigma^*$]
+\label{ent:def:tau-sigma}
+For a positive integer $n$, define:
+\begin{align*}
+  \tau(n) &= \text{the number of positive divisors of } n, \\
+  \sigma(n) &= \text{the sum of all positive divisors of } n, \\
+  \sigma^*(n) &= \sigma(n) - n \quad \text{(the sum of all proper positive divisors of } n\text{)}.
+\end{align*}
+An integer $n > 1$ is called \emph{perfect} if $\sigma^*(n) = n$ (equivalently, $\sigma(n) = 2n$).
+\end{definition}
+
+\begin{example}
+\label{ent:ex:tau-sigma-12-6}
+For $12 = 3 \cdot 2^2$, the positive divisors are $1, 2, 3, 4, 6, 12$, so
+\[
+  \tau(12) = 6, \qquad \sigma(12) = 28, \qquad \sigma^*(12) = 16.
+\]
+For $6$, $\sigma^*(6) = 1 + 2 + 3 = 6$, so $6$ is perfect.
+\end{example}
+
+\begin{theorem}[Closed Formulas for $\tau(n)$ and $\sigma(n)$]
+\label{ent:thm:tau-sigma-formulas}
+Let $n = p_1^{e_1} p_2^{e_2} \cdots p_r^{e_r}$ be the prime factorization of $n > 1$, with $r \ge 1$ and $p_1 < p_2 < \dots < p_r$. Then:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $\tau(n) = (e_1 + 1)(e_2 + 1) \cdots (e_r + 1)$.
+  \item $\displaystyle \sigma(n) = \left(\frac{p_1^{e_1+1} - 1}{p_1 - 1}\right)\left(\frac{p_2^{e_2+1} - 1}{p_2 - 1}\right) \cdots \left(\frac{p_r^{e_r+1} - 1}{p_r - 1}\right)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part 1:} Every positive divisor of $n$ has the form $p_1^{k_1} p_2^{k_2} \cdots p_r^{k_r}$ with $0 \le k_i \le e_i$. For each prime $p_i$, there are $e_i + 1$ choices for its exponent, so the total number of divisors is the product $(e_1 + 1)(e_2 + 1) \cdots (e_r + 1)$.
+
+\textbf{Part 2:} Expanding the product
+\[
+  \sigma(n) = \bigl(1 + p_1 + p_1^2 + \dots + p_1^{e_1}\bigr)\bigl(1 + p_2 + \dots + p_2^{e_2}\bigr) \cdots \bigl(1 + p_r + \dots + p_r^{e_r}\bigr)
+\]
+produces every positive divisor of $n$ exactly once. Summing each geometric progression yields the stated formula.
+\end{proof}
+
+\begin{lemma}[Multiplicativity of $\sigma$]
+\label{ent:lem:sigma-multiplicative}
+If $n = ab$ with $a, b > 0$ and $\gcd(a, b) = 1$, then $\sigma(n) = \sigma(a)\sigma(b)$.
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(a, b) = 1$, every positive divisor $d$ of $n$ factors uniquely as $d = d_1 d_2$ with $d_1 \divides a$ and $d_2 \divides b$. Let $1, a_1, a_2, \dots, a_s$ denote the positive divisors of $a$, and let $1, b_1, \dots, b_t$ denote the positive divisors of $b$. Grouping the divisors of $n$ by their $a$-part gives
+\[
+  \left.
+  \begin{aligned}
+    1 + b_1 + \dots + b_t &= \sigma(b), \\
+    a_1 \cdot 1 + a_1 b_1 + \dots + a_1 b_t &= a_1 \sigma(b), \\
+    &\;\;\vdots \\
+    a_s \cdot 1 + a_s b_1 + \dots + a_s b_t &= a_s \sigma(b).
+  \end{aligned}
+  \right\}
+\]
+Since $\gcd(a, b) = 1$, there are no repetitions among the terms on the left. Summing all rows yields $(1 + a_1 + \dots + a_s)\sigma(b) = \sigma(a)\sigma(b)$.
+\end{proof}
+
+\begin{theorem}[Euclid--Euler Theorem on Even Perfect Numbers]
+\label{ent:thm:euclid-euler-perfect}
+An even positive integer $n$ is perfect if and only if there exists a Mersenne prime $2^p - 1$ such that
+\[
+  n = 2^{p-1}(2^p - 1).
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{($\Leftarrow$) Euclid's Direction:} Suppose $q = 2^p - 1$ is a Mersenne prime and let $n = 2^{p-1} q$. Since $q$ is odd and prime, $\gcd(2^{p-1}, q) = 1$, so by \cref{ent:lem:sigma-multiplicative} and \cref{ent:thm:tau-sigma-formulas},
+\[
+  \sigma(n) = \sigma(2^{p-1})\sigma(q) = \left(\frac{2^p - 1}{2 - 1}\right)\left(\frac{q^2 - 1}{q - 1}\right) = (2^p - 1)(q + 1) = (2^p - 1) 2^p = 2n.
+\]
+Hence $\sigma^*(n) = \sigma(n) - n = 2n - n = n$, so $2^{p-1}(2^p - 1)$ is perfect.
+
+\textbf{($\Rightarrow$) Euler's Direction:} Suppose $n$ is even and perfect. Write $n = 2^k q$ where $k \ge 1$ and $q$ is odd. Since $q$ is odd, $\gcd(2^k, q) = 1$, so
+\[
+  \sigma(n) = \sigma(2^k)\sigma(q) = (2^{k+1} - 1)\sigma(q).
+\]
+Because $n$ is perfect, $\sigma(n) = 2n = 2^{k+1} q$, giving
+\[
+  2^{k+1} q = (2^{k+1} - 1)\sigma(q).
+\]
+Substituting $\sigma(q) = \sigma^*(q) + q$, we obtain
+\[
+  2^{k+1} q = (2^{k+1} - 1)\bigl(\sigma^*(q) + q\bigr) = 2^{k+1}\sigma^*(q) - \sigma^*(q) + 2^{k+1} q - q,
+\]
+which simplifies to
+\[
+  \sigma^*(q)(2^{k+1} - 1) = q.
+\]
+Thus $\sigma^*(q) \divides q$. Since $k \ge 1$, we have $2^{k+1} - 1 \ge 3$, so $\sigma^*(q) \neq q$ (meaning $\sigma^*(q)$ is a proper positive divisor of $q$). However, $\sigma^*(q)$ is the sum of \emph{all} proper positive divisors of $q$, which is only possible if $q$ has exactly one proper positive divisor, namely $1$. Therefore $\sigma^*(q) = 1$, so $q$ is prime and $q = 2^{k+1} - 1$ is a Mersenne prime. Setting $p = k + 1$, we obtain $n = 2^{p-1}(2^p - 1)$.
+\end{proof}
+
+\begin{remark}
+\label{ent:rem:perfect-mersenne-bijection}
+\cref{ent:thm:euclid-euler-perfect} establishes a one-to-one correspondence between even perfect numbers and Mersenne primes.
+\end{remark}
+
+% ============================================================================
+\section{Congruences, Divisibility Tests, and Modular Inverses}
+\label{ent:sec:congruences}
+
+\subsection{Basic Congruence Arithmetic}
+\label{ent:subsec:congruence-arithmetic}
+
+For $m > 0$, we write $a \equiv b \pmod m$ if and only if $m \divides (a - b)$. Congruence modulo $m$ is an equivalence relation on $\Z$:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $a \equiv a \pmod m$ \emph{(reflexivity)},
+  \item $a \equiv b \pmod m \implies b \equiv a \pmod m$ \emph{(symmetry)},
+  \item $a \equiv b \pmod m$ and $b \equiv c \pmod m \implies a \equiv c \pmod m$ \emph{(transitivity)}.
+\end{enumerate}
+
+\begin{theorem}[Compatibility of Congruences with Arithmetic]
+\label{ent:thm:congruence-ops}
+If $a \equiv b \pmod m$ and $c \equiv d \pmod m$, then:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $a \pm c \equiv b \pm d \pmod m$,
+  \item $ac \equiv bd \pmod m$,
+  \item $a^n \equiv b^n \pmod m$ for all $n \in \N$,
+  \item $f(a) \equiv f(b) \pmod m$ for any polynomial $f(x)$ with integer coefficients.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (2), since $m \divides (a - b)$ and $m \divides (c - d)$, linearity gives
+\[
+  m \divides c(a - b) + b(c - d) = ac - bd,
+\]
+so $ac \equiv bd \pmod m$. Property (1) follows immediately from linearity, and (3) and (4) follow by induction from (1) and (2).
+\end{proof}
+
+\begin{example}[$F_5$ is Composite]
+\label{ent:ex:f5-composite}
+We show that the fifth Fermat number $F_5 = 2^{32} + 1$ is divisible by $641$:
+\begin{align*}
+  2^2 &= 4, \\
+  2^4 &= 16, \\
+  2^8 &= 256, \\
+  2^{16} &= 65536 \equiv 154 \pmod{641}, \\
+  2^{32} &\equiv 154^2 = 23716 \equiv 640 \equiv -1 \pmod{641}.
+\end{align*}
+Therefore $2^{32} + 1 \equiv 0 \pmod{641}$, so $F_5 = 2^{32} + 1$ is composite.
+\end{example}
+
+\begin{remark}
+\label{ent:rem:mod-remainder}
+If $m > 0$ and $a \equiv r \pmod m$ where $0 \le r < m$, then $a \bmod m = r$.
+\end{remark}
+
+\begin{proposition}[Combining Coprime Moduli]
+\label{ent:prop:coprime-moduli}
+Let $\gcd(m_1, m_2) = 1$. Then
+\[
+  a \equiv b \pmod{m_1} \text{ and } a \equiv b \pmod{m_2} \iff a \equiv b \pmod{m_1 m_2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose $m_1 \divides (a - b)$ and $m_2 \divides (a - b)$. Since $\gcd(m_1, m_2) = 1$, $m_1$ and $m_2$ share no common prime factors, so they divide disjoint prime-power parts of $a - b$; hence $m_1 m_2 \divides (a - b)$. The converse holds immediately since $m_1 \divides m_1 m_2$ and $m_2 \divides m_1 m_2$.
+\end{proof}
+
+\subsection{Divisibility Tests for $2, 3, 5, 7, 9, 11, 13$}
+\label{ent:subsec:divisibility-tests}
+
+Write a positive integer $a$ in base $10$ as $a = (a_{n-1} a_{n-2} \dots a_1 a_0)_{10}$, meaning
+\[
+  a = a_{n-1} 10^{n-1} + a_{n-2} 10^{n-2} + \dots + a_1 \cdot 10 + a_0.
+\]
+
+\paragraph{Tests for $2, 3, 5, 9, 11$.}
+Reducing the base-$10$ expansion modulo each divisor yields:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $a \bmod 2 = (0 + \dots + 0 + a_0) \bmod 2 = a_0 \bmod 2$, since $10 \equiv 0 \pmod 2$.
+  \item $a \bmod 5 = (0 + \dots + 0 + a_0) \bmod 5 = a_0 \bmod 5$, since $10 \equiv 0 \pmod 5$.
+  \item $a \bmod 3 = (a_{n-1} + a_{n-2} + \dots + a_1 + a_0) \bmod 3$ (sum of all digits), since $10 \equiv 1 \pmod 3$.
+  \item $a \bmod 9 = (a_{n-1} + a_{n-2} + \dots + a_1 + a_0) \bmod 9$ (sum of all digits), since $10 \equiv 1 \pmod 9$.
+  \item $a \bmod 11 = (a_0 - a_1 + a_2 - \dots) \bmod 11$, since $10 \equiv -1 \pmod{11}$.
+\end{enumerate}
+
+\paragraph{Tests for $7$ and $13$.}
+Write $a = 10c + a_0$ where $c = (a_r \dots a_1)_{10}$.
+
+\begin{proposition}[Divisibility Tests for $7$ and $13$]
+\label{ent:prop:div-tests-7-13}
+Let $a = 10c + a_0$ with $c, a_0 \in \Z$. Then:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $7 \divides a \iff 7 \divides (c - 2a_0)$.
+  \item $13 \divides a \iff 13 \divides (c - 9a_0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{Part 1:} Multiply $a = 10c + a_0$ by $-2$ to get $-2a = -20c - 2a_0$. Since $20 \equiv -1 \pmod 7$ (i.e., $-20 \equiv 1 \pmod 7$), we have
+\[
+  -2a \equiv c - 2a_0 \pmod 7,
+\]
+so $7 \divides (-2a) \iff 7 \divides (c - 2a_0)$. Because $\gcd(-2, 7) = 1$, this is equivalent to $7 \divides a \iff 7 \divides (c - 2a_0)$.
+
+\textbf{Part 2:} Multiply $a = 10c + a_0$ by $-9$ to get $-9a = -90c - 9a_0$. Since $-90 \equiv 1 \pmod{13}$, we have
+\[
+  -9a \equiv c - 9a_0 \pmod{13}.
+\]
+Because $\gcd(-9, 13) = 1$, it follows that $13 \divides a \iff 13 \divides (c - 9a_0)$.
+\end{proof}
+
+\begin{example}
+\label{ent:ex:div-test-7}
+Test whether $7 \divides 2481$:
+\[
+  7 \divides 2481 \iff 7 \divides (248 - 2) = 246 \iff 7 \divides (24 - 12) = 12.
+\]
+Since $7 \ndivides 12$, we conclude $7 \ndivides 2481$.
+\end{example}
+
+\subsection{Modular Inverses and Cancellation}
+\label{ent:subsec:modular-inverses}
+
+\begin{theorem}[Existence and Uniqueness of Modular Inverses]
+\label{ent:thm:modular-inverse}
+Let $m \ge 2$. If $\gcd(a, m) = 1$, then there exists a unique integer $a^*$ with $0 < a^* < m$ such that
+\[
+  aa^* \equiv 1 \pmod m.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\gcd(a, m) = 1$, B\'ezout's Lemma (\cref{ent:thm:bezout}) provides $s, t \in \Z$ such that
+\[
+  as + mt = 1 \implies as - 1 = m(-t) \implies m \divides (as - 1) \implies as \equiv 1 \pmod m.
+\]
+Setting $a^* = s \bmod m$ gives $aa^* \equiv 1 \pmod m$ with $0 < a^* < m$ (note $a^* \neq 0$ since $m \ge 2$ and $m \ndivides 1$).
+
+For uniqueness, assume $ac \equiv 1 \pmod m$ with $0 < c < m$. Then $ac \equiv aa^* \pmod m$, so $m \divides (ac - aa^*) = a(c - a^*)$. Since $\gcd(a, m) = 1$, \cref{ent:lem:coprime-divisibility} implies $m \divides (c - a^*)$, so $c \equiv a^* \pmod m$. Since $0 < c, a^* < m$, we must have $c = a^*$.
+\end{proof}
+
+\begin{lemma}
+\label{ent:lem:inverse-implies-coprime}
+Let $m \ge 2$. If $ab \equiv 1 \pmod m$, then both $a$ and $b$ are coprime to $m$.
+\end{lemma}
+
+\begin{proof}
+Since $m \divides (ab - 1)$, we have $ab - 1 = mt$ for some $t \in \Z$, hence $ab + m(-t) = 1$. Any positive common divisor $d$ of $b$ and $m$ divides $ab + m(-t) = 1$, so $d = 1$. Thus $\gcd(b, m) = 1$, and by symmetry $\gcd(a, m) = 1$.
+\end{proof}
+
+\begin{theorem}[Cancellation Law for Congruences]
+\label{ent:thm:cancellation}
+Let $m > 0$ and $\gcd(c, m) = 1$. Then
+\[
+  ca \equiv cb \pmod m \implies a \equiv b \pmod m.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\gcd(c, m) = 1$, by \cref{ent:thm:modular-inverse} there exists $c^*$ such that $cc^* \equiv 1 \pmod m$. Multiplying $ca \equiv cb \pmod m$ by $c^*$ gives $c^* ca \equiv c^* cb \pmod m$. Since $c^* ca \equiv a \pmod m$ and $c^* cb \equiv b \pmod m$, transitivity yields $a \equiv b \pmod m$.
+\end{proof}
+
+\begin{remark}
+\label{ent:rem:scale-modulus}
+For $c > 0$ and $m > 0$, we have $a \equiv b \pmod m \iff ca \equiv cb \pmod{cm}$, because $m \divides (a - b) \iff mc \divides c(a - b)$.
+\end{remark}
+
+\begin{theorem}[General Cancellation Law]
+\label{ent:thm:general-cancellation}
+Let $m > 0$ and $d = \gcd(c, m)$. Then
+\[
+  ca \equiv cb \pmod m \implies a \equiv b \pmod{m/d}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $c = d(c/d)$ and $m = d(m/d)$, where $c/d, m/d \in \Z$ and $\gcd(c/d, m/d) = 1$. The congruence $ca \equiv cb \pmod m$ becomes
+\[
+  d\left(\frac{c}{d}\right)a \equiv d\left(\frac{c}{d}\right)b \pmod{d\left(\frac{m}{d}\right)}.
+\]
+By \cref{ent:rem:scale-modulus}, this is equivalent to $(c/d)a \equiv (c/d)b \pmod{m/d}$. Since $\gcd(c/d, m/d) = 1$, \cref{ent:thm:cancellation} yields $a \equiv b \pmod{m/d}$.
+\end{proof}
+
+\begin{theorem}[Invariance of $\gcd$ Under Congruence]
+\label{ent:thm:gcd-congruence-invariance}
+If $m > 0$ and $a \equiv b \pmod m$, then $\gcd(a, m) = \gcd(b, m)$.
+\end{theorem}
+
+\begin{proof}
+Write $a - b = mt$ for some $t \in \Z$, so $a = b + mt$ and $b = a + m(-t)$. Let $d = \gcd(m, a)$ and $e = \gcd(m, b)$. Since $e \divides m$ and $e \divides b$, we have $e \divides a$, so $e \le d$. By the same argument, $d \le e$. Hence $d = e$, i.e., $\gcd(a, m) = \gcd(b, m)$.
+\end{proof}
+
+% ============================================================================
+\section{Residue Classes, $\Z_m$, Unit Groups $U_m$, $\phi(n)$, and CRT}
+\label{ent:sec:residue-classes}
+
+\subsection{Residue Classes and Complete Residue Systems}
+\label{ent:subsec:residue-classes}
+
+\begin{definition}[Residue Class]
+\label{ent:def:residue-class}
+Let $m > 0$. For every $a \in \Z$, the \emph{residue class} (or \emph{congruence class} / \emph{equivalence class}) of $a$ modulo $m$ is
+\[
+  [a] = [a]_m = \{ x \in \Z \mid x \equiv a \pmod m \}.
+\]
+Any element $x \in [a]$ is called a \emph{representative} of $[a]$ and satisfies $[x] = [a]$.
+\end{definition}
+
+Note that $[a] = \{ mq + a \mid q \in \Z \}$, since $x \in [a] \iff x \equiv a \pmod m \iff m \divides (x - a) \iff x = a + mq$ for some $q \in \Z$.
+
+\begin{proposition}
+\label{ent:prop:residue-class-eq}
+For any $m > 0$, $[a] = [b] \iff a \equiv b \pmod m$.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) Assume $[a] = [b]$. Since $a \equiv a \pmod m$, we have $a \in [a] = [b]$, whence $a \equiv b \pmod m$.
+($\Leftarrow$) Assume $a \equiv b \pmod m$. By symmetry and transitivity of congruence modulo $m$, $x \equiv a \pmod m \iff x \equiv b \pmod m$, so $[a] = [b]$.
+\end{proof}
+
+By the Division Algorithm (\cref{ent:thm:division-algorithm}), for every $a \in \Z$ there exists a unique $r$ with $0 \le r < m$ such that $[a] = [r]$. Consequently, there are exactly $m$ distinct residue classes modulo $m$: $[0], [1], \dots, [m - 1]$.
+
+\begin{definition}[$\Z_m$ and Complete Residue Systems]
+\label{ent:def:zm-crs}
+Define the set of \emph{integers modulo $m$} as
+\[
+  \Z_m = \{ [a] \mid a \in \Z \} = \{ [0], [1], \dots, [m - 1] \},
+\]
+which has exactly $m$ elements. A set $\{a_0, a_1, \dots, a_{m-1}\} \subset \Z$ is called a \emph{complete residue system} modulo $m$ if $\Z_m = \{[a_0], [a_1], \dots, [a_{m-1}]\}$. The set $\{0, 1, \dots, m - 1\}$ is called the \emph{least non-negative residues} modulo $m$.
+\end{definition}
+
+\begin{remark}
+\label{ent:rem:balanced-crs}
+If $m = 2k$, then $\{0, 1, 2, \dots, k - 1, k, -(k - 1), \dots, -2, -1\}$ is a complete residue system modulo $m$.
+\end{remark}
+
+\subsection{Arithmetic in $\Z_m$ and the Group of Units $U_m$}
+\label{ent:subsec:zm-um}
+
+We define addition and multiplication in $\Z_m$ by
+\[
+  [a] + [b] = [a + b], \qquad [a][b] = [ab].
+\]
+For example, in $\Z_5$ with $a = 2, b = 3$, $[2] + [3] = [5] = [0]$ and $[2][3] = [6] = [1]$.
+
+\begin{proposition}[Well-Definedness of Operations in $\Z_m$]
+\label{ent:prop:zm-well-defined}
+For all $m \in \N$, if $[a] = [b]$ and $[c] = [d]$, then $[a] + [c] = [b] + [d]$ and $[a][c] = [b][d]$.
+\end{proposition}
+
+\begin{proof}
+Since $a \equiv b \pmod m$ and $c \equiv d \pmod m$, \cref{ent:thm:congruence-ops} gives $a + c \equiv b + d \pmod m$ and $ac \equiv bd \pmod m$, and the result follows by \cref{ent:prop:residue-class-eq}.
+\end{proof}
+
+Similarly, defining $J_m = \{0, 1, \dots, m - 1\}$ with operations
+\[
+  a \oplus b = (a + b) \bmod m, \qquad a \odot b = (ab) \bmod m,
+\]
+the system $(J_m, \oplus, \odot)$ is isomorphic to $(\Z_m, +, \cdot)$.
+
+\begin{definition}[Units and the Group $U_m$]
+\label{ent:def:units-um}
+Let $m > 0$. A residue class $[a] \in \Z_m$ is called a \emph{unit} if there exists $[b] \in \Z_m$ such that $[a][b] = [1]$; in this case $[a]$ and $[b]$ are inverses of each other in $\Z_m$. The set of all units in $\Z_m$ is denoted $U_m$ and called the \emph{group of units} of $\Z_m$.
+\end{definition}
+
+\begin{theorem}[Characterization of Units in $\Z_m$]
+\label{ent:thm:units-coprime}
+For $[a] \in \Z_m$, $[a]$ is a unit in $\Z_m$ if and only if $\gcd(a, m) = 1$.
+\end{theorem}
+
+\begin{proof}
+For $m = 1$, $U_1 = \{[0]\} = \{[1]\}$ and $\gcd(a, 1) = 1$ holds for all $a$. Assume $m \ge 2$.
+($\Rightarrow$) If $[a]$ is a unit, then $ab \equiv 1 \pmod m$ for some $b \in \Z$, so $\gcd(a, m) = 1$ by \cref{ent:lem:inverse-implies-coprime}.
+($\Leftarrow$) If $\gcd(a, m) = 1$, then by \cref{ent:thm:modular-inverse} there exists $a^*$ with $aa^* \equiv 1 \pmod m$; setting $b = a^*$ gives $[a][b] = [1]$, so $[a]$ is a unit.
+\end{proof}
+
+In particular, $[1]$ and $[m - 1] = [-1]$ are always units in $\Z_m$, and
+\[
+  U_m = \{ [i] \mid 1 \le i \le m \text{ and } \gcd(i, m) = 1 \}.
+\]
+
+\begin{theorem}[$U_m$ is an Abelian Group]
+\label{ent:thm:um-group}
+Under multiplication in $\Z_m$, $U_m$ is an abelian group: for all $[a], [b], [c] \in U_m$,
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item $[a][b] \in U_m$ \emph{(closure)},
+  \item $([a][b])[c] = [a]([b][c])$ \emph{(associativity)},
+  \item $[1][a] = [a][1] = [a]$ \emph{(identity)},
+  \item there exists $[b] \in U_m$ such that $[a][b] = [1]$ \emph{(inverses)},
+  \item $[a][b] = [b][a]$ \emph{(commutativity)}.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Euler's Totient Function $\phi(n)$ and the Chinese Remainder Theorem}
+\label{ent:subsec:totient-crt}
+
+\begin{definition}[Euler's Totient Function]
+\label{ent:def:euler-phi}
+For $m \in \N$, \emph{Euler's totient function} (or \emph{Euler phi function}) is defined by
+\[
+  \phi(m) = \bigl|\{ i \in \Z \mid 1 \le i \le m \text{ and } \gcd(i, m) = 1 \}\bigr| = |U_m|.
+\]
+\end{definition}
+
+\begin{theorem}[Chinese Remainder Theorem]
+\label{ent:thm:crt}
+Let $a, b > 0$ with $\gcd(a, b) = 1$. For any integers $p, q \in \Z$, the system of congruences
+\[
+  x \equiv p \pmod a, \qquad x \equiv q \pmod b
+\]
+has a unique solution $x$ with $0 \le x < ab$.
+\end{theorem}
+
+\begin{proof}
+We give a constructive proof. From $x \equiv p \pmod a$, write $x = p + ak$ for some $k \in \Z$. Substituting into the second congruence gives
+\[
+  p + ak \equiv q \pmod b \implies ak \equiv q - p \pmod b.
+\]
+Since $\gcd(a, b) = 1$, $a$ has a multiplicative inverse $a^*$ modulo $b$ satisfying $a^* a \equiv 1 \pmod b$ (with $1 \le a^* < b$ when $b \ge 2$). Multiplying by $a^*$ yields
+\[
+  a^* ak \equiv a^*(q - p) \pmod b \implies k \equiv a^*(q - p) \pmod b,
+\]
+so $k = a^*(q - p) + tb$ for some $t \in \Z$. Substituting back gives
+\[
+  x = p + aa^*(q - p) + abt.
+\]
+Reducing modulo $ab$ produces a unique integer $x \in [0, ab)$ satisfying $x \equiv p + aa^*(q - p) \pmod{ab}$. Indeed, expanding $x \equiv p + aa^* q - aa^* p \pmod{ab}$, we verify:
+\begin{align*}
+  x &\equiv p \pmod a, \\
+  x &\equiv p + q - p \equiv q \pmod b \qquad (\text{since } aa^* \equiv 1 \pmod b).
+\end{align*}
+Uniqueness modulo $ab$ also follows directly from \cref{ent:prop:coprime-moduli}.
+\end{proof}
+
+\begin{remark}[Polynomial Analogue: Lagrange Interpolation]
+\label{ent:rem:crt-lagrange}
+Applying the same constructive idea in the polynomial ring $F[x]$ with pairwise coprime linear moduli $(x - x_1), \dots, (x - x_{n+1})$ yields \extref{pir:thm:lagrange-interpolation}{Lagrange Interpolation}: the condition $P(x_m) = y_m$ is the congruence $P(x) \equiv y_m \pmod{x - x_m}$, and the Lagrange basis polynomials $l_m(x) = \prod_{k \neq m} \frac{x - x_k}{x_m - x_k}$ are precisely the CRT indicator elements satisfying $l_m(x) \equiv \delta_{mj} \pmod{x - x_j}$.
+\end{remark}
+
+\begin{theorem}[Multiplicativity of $\phi$]
+\label{ent:thm:phi-multiplicative}
+If $a, b > 0$ and $\gcd(a, b) = 1$, then $\phi(ab) = \phi(a)\phi(b)$.
+\end{theorem}
+
+\begin{proof}
+We show $|U_{ab}| = |U_a||U_b|$ by establishing a bijection between
+\begin{align*}
+  S_1 &= \{ x \mid 1 \le x \le ab \text{ and } \gcd(x, ab) = 1 \}, \\
+  S_2 &= \{ (y, z) \mid 1 \le y \le a,\ \gcd(y, a) = 1 \text{ and } 1 \le z \le b,\ \gcd(z, b) = 1 \}.
+\end{align*}
+For every $x \in S_1$, its reductions $(y, z)$ modulo $a$ and $b$ satisfy $\gcd(y, a) = \gcd(x, a) = 1$ and $\gcd(z, b) = \gcd(x, b) = 1$ (by \cref{ent:thm:gcd-congruence-invariance}), giving an injective map $S_1 \to S_2$ (by \cref{ent:thm:crt}), so $|S_1| \le |S_2|$. Conversely, for every $(p, q) \in S_2$, the Chinese Remainder Theorem (\cref{ent:thm:crt}) produces a unique $x$ with $1 \le x \le ab$ solving $x \equiv p \pmod a$ and $x \equiv q \pmod b$; since $\gcd(x, a) = 1$ and $\gcd(x, b) = 1$, we have $\gcd(x, ab) = 1$, so $x \in S_1$ and $|S_2| \le |S_1|$. Thus $|S_1| = |S_2|$, i.e., $|U_{ab}| = |U_a||U_b|$, and therefore $\phi(ab) = \phi(a)\phi(b)$.
+\end{proof}
+
+\begin{theorem}[Prime-Power and General Formula for $\phi(m)$]
+\label{ent:thm:phi-formula}
+If $p$ is prime, then $\phi(p) = p - 1$, and more generally for any $r \ge 1$,
+\[
+  \phi(p^r) = p^r - p^{r-1}.
+\]
+Consequently, if $m = p_1^{n_1} p_2^{n_2} \cdots p_k^{n_k}$ is the prime factorization of $m > 1$, then
+\[
+  \phi(m) = \prod_{i=1}^k \bigl(p_i^{n_i} - p_i^{n_i - 1}\bigr) = m \prod_{i=1}^k \left(1 - \frac{1}{p_i}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+For $r = 1$, $\gcd(i, p) = 1$ for all $1 \le i < p$, so $\phi(p) = p - 1$. For general $r \ge 1$, let $A = \{1, 2, \dots, p^r\}$ and let $B \subseteq A$ be the subset of elements \emph{not} coprime to $p^r$. Then
+\begin{align*}
+  b \in B &\iff \gcd(b, p^r) = d > 1 \iff p \divides b \\
+          &\iff b = kp \text{ with } p \le kp \le p^r \iff 1 \le k \le p^{r-1}.
+\end{align*}
+Hence $B = \{p, 2p, 3p, \dots, p^{r-1} p\}$, so $|B| = p^{r-1}$ and $|A| = p^r$, giving
+\[
+  \phi(p^r) = |A| - |B| = p^r - p^{r-1}.
+\]
+The general product formula then follows immediately from multiplicativity (\cref{ent:thm:phi-multiplicative}).
+\end{proof}
+
+\begin{example}
+\label{ent:ex:phi-9000}
+\[
+  \phi(9000) = \phi(2^3 \cdot 5^3 \cdot 3^2) = (2^3 - 2^2)(5^3 - 5^2)(3^2 - 3) = 4 \cdot 100 \cdot 6 = 2400.
+\]
+\end{example}
+
+% ============================================================================
+\section{Fermat's Little Theorem and Euler's Theorem}
+\label{ent:sec:flt-euler}
+
+\begin{theorem}[Fermat's Little Theorem]
+\label{ent:thm:flt}
+For every prime $p$ and every integer $a \in \Z$,
+\[
+  a^p \equiv a \pmod p.
+\]
+Equivalently, if $p \ndivides a$, then $a^{p-1} \equiv 1 \pmod p$.
+\end{theorem}
+
+Note that if $p \divides a$ (i.e., $a \equiv 0 \pmod p$), the congruence $a^p \equiv a \pmod p$ holds trivially; if $p \ndivides a$, then $1 \le (a \bmod p) \le p - 1$, so we may cancel $a$ modulo $p$ to see that $a^p \equiv a \pmod p$ is equivalent to $a^{p-1} \equiv 1 \pmod p$. We present two proofs.
+
+\begin{proof}[Proof 1 (By Induction and the Binomial Theorem)]
+Recall the binomial expansion $(x + y)^n = \sum_{i=0}^n \binom{n}{i} x^{n-i} y^i$. For a prime $p$ and any $1 \le i \le p - 1$, the factor $p$ in the numerator of $\binom{p}{i} = \frac{p!}{i!(p-i)!}$ cannot be cancelled by the denominator, so $p \divides \binom{p}{i}$. Reducing modulo $p$ gives
+\[
+  (x + y)^p \equiv x^p + y^p \pmod p.
+\]
+Setting $y = 1$ yields $(x + 1)^p \equiv x^p + 1 \pmod p$. For $x = 0$, $0^p \equiv 0 \pmod p$ holds trivially. Assuming the inductive hypothesis $x^p \equiv x \pmod p$, we obtain
+\[
+  (x + 1)^p \equiv x^p + 1 \equiv x + 1 \pmod p.
+\]
+By induction, $a^p \equiv a \pmod p$ holds for all $a \ge 0$ (and hence for all $a \in \Z$ by reducing $a$ to its least non-negative residue modulo $p$).
+\end{proof}
+
+\begin{proof}[Proof 2 (Modular Arithmetic)]
+Assume $a > 0$ and $p \ndivides a$. Consider the $p - 1$ multiples
+\[
+  a,\ 2a,\ 3a,\ \dots,\ (p - 1)a.
+\]
+When reduced modulo $p$ and rearranged, they become $1, 2, 3, \dots, p - 1$. Indeed, none is divisible by $p$, and if $ma \equiv ka \pmod p$ with $1 \le k, m \le p - 1$, then cancellation (\cref{ent:thm:cancellation}) gives $k \equiv m \pmod p$, forcing $k = m$. Thus each multiple corresponds to a distinct element of $\{1, 2, \dots, p - 1\}$.
+
+Multiplying all elements of both sets modulo $p$ yields
+\begin{align*}
+  (a)(2a)(3a)\cdots\bigl((p - 1)a\bigr) &\equiv (1)(2)\cdots(p - 1) \pmod p \\
+  \implies a^{p-1}(p - 1)! &\equiv (p - 1)! \pmod p.
+\end{align*}
+Since $\gcd((p - 1)!, p) = 1$, cancelling $(p - 1)!$ gives
+\[
+  a^{p-1} \equiv 1 \pmod p. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Euler's Theorem]
+\label{ent:thm:euler-theorem}
+If $m \in \N$ and $\gcd(a, m) = 1$, then
+\[
+  a^{\phi(m)} \equiv 1 \pmod m.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $R = \{[x_1], [x_2], \dots, [x_{\phi(m)}]\} = U_m$. Since $\gcd(a, m) = 1$, we have $[a] \in U_m$, so $[ax_i] \in U_m$ for every $i$. Moreover, by the cancellation law (\cref{ent:thm:cancellation}),
+\[
+  [ax_j] = [ax_k] \iff ax_j \equiv ax_k \pmod m \iff x_j \equiv x_k \pmod m \iff j = k.
+\]
+Therefore $aR = \{[ax_1], [ax_2], \dots, [ax_{\phi(m)}]\}$ is simply a permutation of $R$, so the product of the elements of $R$ equals the product of the elements of $aR$:
+\[
+  \prod_{i=1}^{\phi(m)} [x_i] = \prod_{i=1}^{\phi(m)} [a][x_i] = [a]^{\phi(m)} \prod_{i=1}^{\phi(m)} [x_i] \qquad \text{in } \Z_m.
+\]
+Since each $[x_i] \in U_m$, the product $\prod_{i=1}^{\phi(m)} [x_i]$ is also a unit in $\Z_m$. Cancelling it yields $[a]^{\phi(m)} = [1]$, i.e., $a^{\phi(m)} \equiv 1 \pmod m$.
+\end{proof}
+
+% ============================================================================
+\section{The RSA Cryptosystem}
+\label{ent:sec:rsa}
+
+Assume a message has been converted into an integer $x \in J_m = \{0, 1, 2, \dots, m - 1\}$. We seek an encoding function $E \colon J_m \to J_m$ and a decoding function $D \colon J_m \to J_m$ such that
+\[
+  D\bigl(E(x)\bigr) = x \qquad \forall\, x \in J_m.
+\]
+
+\begin{theorem}[RSA Correctness]
+\label{ent:thm:rsa}
+Let $p$ and $q$ be two distinct primes and set $m = pq$. If positive integers $e, d$ satisfy $ed \equiv 1 \pmod{\phi(m)}$, then
+\[
+  x^{ed} \equiv x \pmod m \qquad \forall\, x \in \Z.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{ent:thm:phi-formula}, $\phi(m) = \phi(pq) = (p - 1)(q - 1)$, so $ed \equiv 1 \pmod{(p - 1)(q - 1)}$, meaning
+\[
+  ed - 1 = k(p - 1)(q - 1)
+\]
+for some integer $k \ge 0$. If $k = 0$, then $ed = 1$ and $x \equiv x \pmod m$ is immediate. Assume $k > 0$.
+
+If $\gcd(x, p) = 1$, then by Fermat's Little Theorem (\cref{ent:thm:flt}), $x^{p-1} \equiv 1 \pmod p$. Raising both sides to the $k(q - 1)$-th power and multiplying by $x$ gives
+\[
+  x^{ed} = x^{(p-1)(q-1)k + 1} \equiv x \pmod p.
+\]
+If instead $p \divides x$, then both $x^{ed}$ and $x$ are $0 \pmod p$, so $x^{ed} \equiv x \pmod p$ holds for all $x \in \Z$. An identical argument proves $x^{ed} \equiv x \pmod q$ for all $x \in \Z$. Since $\gcd(p, q) = 1$, \cref{ent:prop:coprime-moduli} yields
+\[
+  x^{ed} \equiv x \pmod{pq} \implies x^{ed} \equiv x \pmod m. \qedhere
+\]
+\end{proof}
+
+\paragraph{The RSA Scheme.}
+Choose two large distinct primes $p, q$, set $m = pq$, and choose $e, d$ with $ed \equiv 1 \pmod{\phi(m)}$. Define
+\[
+  E(x) = x^e \bmod m, \qquad D(x) = x^d \bmod m.
+\]
+By \cref{ent:thm:rsa}, for every $x \in J_m$,
+\[
+  D\bigl(E(x)\bigr) = (x^e)^d \bmod m = x^{ed} \bmod m = x.
+\]
+
+% ============================================================================
+\section{Lagrange's Four-Square Theorem}
+\label{ent:sec:lagrange-four-squares}
+
+We now prove that every natural number can be expressed as the sum of four squares of integers. We establish three preliminary lemmas first.
+
+\begin{lemma}[Euler's Four-Square Identity]
+\label{ent:lem:euler-four-square}
+For all $a, b, c, d, w, x, y, z \in \Z$,
+\begin{align*}
+  (a^2 + b^2 + c^2 + d^2)&(w^2 + x^2 + y^2 + z^2) \\
+  &= (aw + bx + cy + dz)^2 + (ax - bw - cz + dy)^2 \\
+  &\quad + (ay + bz - cw - dx)^2 + (az - by + cx - dw)^2.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Recall that for any four quantities $A, B, C, D$,
+\begin{align*}
+  (A + B + C + D)^2 &= \underbrace{A^2 + B^2 + C^2 + D^2}_{\text{squared terms}} \\
+                    &\quad + 2\underbrace{(AB + AC + AD + BC + BD + CD)}_{\text{cross terms}}.
+\end{align*}
+Collecting all $16$ squared terms from the four squares on the right-hand side reproduces $(a^2 + b^2 + c^2 + d^2)(w^2 + x^2 + y^2 + z^2)$ exactly. It remains to check that the sum of the cross terms vanishes:
+\begin{align*}
+  &\phantom{+\ }(awbx + awcy + awdz + bxcy + bxdz + cydz) \\
+  &+ (-axbw - axcz + axdy + bwcz - bwdy - czdy) \\
+  &+ (aybz - aycw - aydx - bzcw - bzdx + cwdx) \\
+  &+ (-azby + azcx - azdw - bycx + bydw - cxdw) = 0,
+\end{align*}
+as all $12$ pairs of opposite cross terms cancel identically.
+\end{proof}
+
+\begin{lemma}[Descent by $2$]
+\label{ent:lem:descent-by-2}
+If $2m$ is the sum of two squares of integers, then so is $m$. Consequently, if $2m$ is the sum of four squares of integers, then so is $m$.
+\end{lemma}
+
+\begin{proof}
+Write $2m = x^2 + y^2$. Since $x^2 + y^2$ is even, either $x, y$ are both even or $x, y$ are both odd. Either way, $\frac{x - y}{2}$ and $\frac{x + y}{2}$ are integers, and
+\begin{align*}
+  \left(\frac{x - y}{2}\right)^2 + \left(\frac{x + y}{2}\right)^2
+  &= \frac{1}{4}\bigl(x^2 - 2xy + y^2 + x^2 + 2xy + y^2\bigr) \\
+  &= \frac{1}{2}(x^2 + y^2) = \frac{1}{2}(2m) = m,
+\end{align*}
+so $m$ is the sum of two squares. For four squares $2m = a^2 + b^2 + c^2 + d^2$, the parities of $a, b, c, d$ allow them to be grouped into two pairs of equal parity (all four even, all four odd, or two even and two odd); applying the identity above to each pair writes $m$ as a sum of four squares.
+\end{proof}
+
+\begin{lemma}[Pigeonhole Lemma]
+\label{ent:lem:pigeonhole-four-squares}
+If $p$ is an odd prime, then there exist integers $a, b, k$ with $0 < k < p$ such that
+\[
+  a^2 + b^2 + 1 = kp.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $p = 2n + 1$, and consider the two sets
+\[
+  A = \{ a^2 \mid a = 0, 1, \dots, n \}, \qquad B = \{ -b^2 - 1 \mid b = 0, 1, \dots, n \}.
+\]
+We observe four facts:
+\begin{enumerate}[label=\arabic*., leftmargin=2.5em]
+  \item No two elements of $A$ are congruent modulo $p$: if $a^2 \equiv c^2 \pmod p$ with $0 \le c < a \le n$, then $p \divides (a^2 - c^2) = (a - c)(a + c)$, which is impossible since $0 < a - c < a + c \le 2n < p$.
+  \item No two elements of $B$ are congruent modulo $p$, for the same reason.
+  \item $A \cap B = \emptyset$, since every element of $A$ is non-negative and every element of $B$ is negative.
+  \item Therefore $C = A \cup B$ has $(n + 1) + (n + 1) = 2n + 2 = p + 1$ distinct elements.
+\end{enumerate}
+Since there are only $p$ residue classes modulo $p$, by the pigeonhole principle two distinct elements of $C$ must be congruent modulo $p$. By facts (1) and (2), they must come from different sets, so
+\[
+  a^2 \equiv -b^2 - 1 \pmod p \implies a^2 + b^2 + 1 = kp
+\]
+for some integers $a, b \in \{0, 1, \dots, n\}$ and $k > 0$. Furthermore,
+\[
+  p^2 = (2n + 1)^2 = 4n^2 + 4n + 1 > 2n^2 + 1 \ge a^2 + b^2 + 1 = kp,
+\]
+whence $k < p$. Note that this expresses a multiple $kp$ ($0 < k < p$) of $p$ as $a^2 + b^2 + 1^2 + 0^2$.
+\end{proof}
+
+\begin{theorem}[Lagrange's Four-Square Theorem]
+\label{ent:thm:lagrange-four-squares}
+Every natural number can be written as the sum of four squares of integers.
+\end{theorem}
+
+\begin{proof}
+By Euler's Four-Square Identity (\cref{ent:lem:euler-four-square}), the product of two sums of four squares is again a sum of four squares. Since $1 = 1^2 + 0^2 + 0^2 + 0^2$, by prime factorization it suffices to prove that every prime $p$ is a sum of four squares.
+
+For $p = 2$, we have $2 = 1^2 + 1^2 + 0^2 + 0^2$. Now assume $p$ is an odd prime. By \cref{ent:lem:pigeonhole-four-squares}, there exists an integer $m$ with $0 < m < p$ such that
+\[
+  mp = a^2 + b^2 + c^2 + d^2.
+\]
+If $m = 1$, we are done. Otherwise $m > 1$, and we show that $np$ is a sum of four squares for some integer $n$ with $1 \le n < m$:
+\begin{itemize}
+  \item If $m$ is even, \cref{ent:lem:descent-by-2} allows us to take $n = m/2 < m$.
+  \item If $m$ is odd, choose integers $w, x, y, z \in (-m/2, m/2)$ such that
+  \[
+    w \equiv a, \quad x \equiv b, \quad y \equiv c, \quad z \equiv d \pmod m.
+  \]
+  Then
+  \[
+    w^2 + x^2 + y^2 + z^2 < 4 \cdot \frac{m^2}{4} = m^2,
+  \]
+  and
+  \[
+    w^2 + x^2 + y^2 + z^2 \equiv a^2 + b^2 + c^2 + d^2 = mp \equiv 0 \pmod m,
+  \]
+  so $w^2 + x^2 + y^2 + z^2 = nm$ for some non-negative integer $n < m$.
+
+  If $n = 0$, then $w = x = y = z = 0$, so $a \equiv b \equiv c \equiv d \equiv 0 \pmod m$. Writing $a = q_1 m$, $b = q_2 m$, $c = q_3 m$, $d = q_4 m$ gives
+  \[
+    mp = (q_1^2 + q_2^2 + q_3^2 + q_4^2) m^2 \implies m \divides p,
+  \]
+  contradicting that $p$ is prime and $1 < m < p$. Hence $1 \le n < m$.
+
+  Applying Euler's Four-Square Identity (\cref{ent:lem:euler-four-square}) to $(mp)(nm) = m^2 np$ yields
+  \begin{align*}
+    m^2 np &= (aw + bx + cy + dz)^2 + (ax - bw - cz + dy)^2 \\
+           &\quad + (ay + bz - cw - dx)^2 + (az - by + cx - dw)^2.
+  \end{align*}
+  Reducing each of the four parenthesized expressions modulo $m$ gives
+  \begin{align*}
+    aw + bx + cy + dz &\equiv a^2 + b^2 + c^2 + d^2 = mp \equiv 0 \pmod m, \\
+    ax - bw - cz + dy &\equiv ab - ba - cd + dc = 0 \pmod m, \\
+    ay + bz - cw - dx &\equiv ac + bd - ca - db = 0 \pmod m, \\
+    az - by + cx - dw &\equiv ad - bc + cb - da = 0 \pmod m.
+  \end{align*}
+  Thus each of the four squares on the right-hand side is divisible by $m^2$. Dividing through by $m^2$ expresses $np$ as a sum of four integer squares with $1 \le n < m$.
+\end{itemize}
+By infinite descent, we eventually reach $m = 1$, showing that $p$ is a sum of four squares.
+\end{proof}
+
+\end{document}

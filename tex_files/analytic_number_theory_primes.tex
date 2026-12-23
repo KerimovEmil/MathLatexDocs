@@ -1,0 +1,492 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+\title{\textbf{Analytic Number Theory and the Distribution of Primes}\\[4pt]\large Erd\H{o}s's Proof of Infinitely Many Primes, Bertrand's Postulate, the Prime Number Theorem via $\zeta(s)$, and Selberg's Identity}
+\author{Emil Kerimov}
+\date{\today}
+\begin{document}
+\maketitle
+\subfiletoc
+
+% ============================================================================
+\section{Erd\H{o}s's Proof of Infinitely Many Primes} \label{ant:sec:erdos-primes}
+% ============================================================================
+
+Let $\pi(N)$ denote the prime-counting function, i.e., the number of primes $p \le N$. In addition to proving that there are infinitely many primes, Erd\H{o}s's elementary counting argument yields an explicit logarithmic lower bound on $\pi(N)$.
+
+\begin{theorem}[Erd\H{o}s's Lower Bound on $\pi(N)$ and Infinitude of Primes] \label{ant:thm:erdos-primes}
+For every natural number $N \ge 1$,
+\begin{equation} \label{ant:eq:erdos-lower-bound}
+\pi(N) \ge \frac{\ln N}{2 \ln 2}.
+\end{equation}
+In particular, $\pi(N) \to \infty$ as $N \to \infty$, so there are infinitely many prime numbers.
+\end{theorem}
+
+\begin{proof}
+Let $N \ge 1$ be any natural number. Every positive integer $m \le N$ can be factored uniquely in the form
+\[
+m = r s^2,
+\]
+where $r$ is square-free (a product of distinct primes, each with exponent $0$ or $1$) and $s^2$ is the largest perfect square dividing $m$. For example, $45 = 5 \cdot 3^2$, with $r = 5$ and $s = 3$.
+
+We bound the number of possible pairs $(r, s)$ that can produce an integer $m = r s^2 \le N$:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Choices for $s$:} Since $s^2 \le m \le N$, we have $1 \le s \le \sqrt{N}$, so the maximum possible value of $s$ is $\lfloor \sqrt{N} \rfloor \le \sqrt{N}$.
+    \item \textbf{Choices for $r$:} Since $r \le N$ is square-free, its prime factorization has the form
+    \[
+    r = p_1^{x_1} p_2^{x_2} \cdots p_{\pi(N)}^{x_{\pi(N)}}, \qquad x_i \in \{0, 1\},
+    \]
+    where $p_1, p_2, \dots, p_{\pi(N)}$ are all the primes less than or equal to $N$. Choosing a square-free integer $r$ from these primes corresponds to choosing a subset of $\{p_1, \dots, p_{\pi(N)}\}$, so the total number of possible values of $r$ is
+    \[
+    \binom{\pi(N)}{0} + \binom{\pi(N)}{1} + \binom{\pi(N)}{2} + \dots + \binom{\pi(N)}{\pi(N)} = 2^{\pi(N)},
+    \]
+    by \extref{pas:PascalRowSum}{Pascal's Row Sum}.
+\end{enumerate}
+
+Since each of the $N$ integers $m \in \{1, 2, \dots, N\}$ is represented by a distinct pair $(r, s)$, the total number of integers up to $N$ cannot exceed the total number of available pairs $(r, s)$:
+\[
+N \le \lfloor \sqrt{N} \rfloor \cdot 2^{\pi(N)} \le \sqrt{N} \cdot 2^{\pi(N)}.
+\]
+Dividing both sides by $\sqrt{N}$ and taking natural logarithms gives
+\[
+\sqrt{N} \le 2^{\pi(N)}
+\implies \frac{1}{2} \ln N \le \pi(N) \ln 2
+\implies \pi(N) \ge \frac{\ln N}{2 \ln 2}.
+\]
+Taking the limit as $N \to \infty$, we obtain $\pi(N) \to \infty$, establishing that there are infinitely many primes.
+\end{proof}
+
+% ============================================================================
+\section{Bertrand's Postulate} \label{ant:sec:bertrand}
+% ============================================================================
+
+Bertrand's Postulate asserts that for every positive integer $n \ge 1$, there exists at least one prime number strictly between $n$ and $2n$ (inclusively at $2n$ for $n=1$). We present Erd\H{o}s's celebrated elementary proof, which proceeds by bounding the prime factorization of the central binomial coefficient $\binom{2n}{n}$ using two key lemmas: a primorial upper bound and Legendre's formula.
+
+\subsection{The Primorial Upper Bound} \label{ant:subsec:primorial-bound}
+
+\begin{theorem}[Primorial Upper Bound] \label{ant:thm:primorial-bound}
+For every real number $x \ge 2$, the product of all primes up to $x$ satisfies
+\begin{equation} \label{ant:eq:primorial-bound}
+\prod_{p \le x} p \le 4^{x - 1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $q$ be the largest prime such that $q \le x$. Then
+\[
+\prod_{p \le x} p = \prod_{p \le q} p \qquad \text{and} \qquad 4^{q - 1} \le 4^{x - 1},
+\]
+so it suffices to prove the inequality when $x = q$ is prime.
+
+We proceed by strong induction on the prime $q$:
+\begin{itemize}
+    \item For $q = 2$: $\prod_{p \le 2} p = 2 \le 4^1 = 4$.
+    \item For $q = 3$: $\prod_{p \le 3} p = 2 \cdot 3 = 6 \le 4^2 = 16$.
+\end{itemize}
+Now let $q = 2m + 1$ be any odd prime with $m \ge 1$, and assume the bound holds for all real numbers $x$ with $2 \le x < 2m + 1$ (in particular, for $x = m + 1$). Split the product at $m + 1$:
+\[
+\prod_{p \le 2m + 1} p = \left(\prod_{p \le m + 1} p\right) \left(\prod_{m + 1 < p \le 2m + 1} p\right).
+\]
+Consider the binomial coefficient
+\[
+\binom{2m + 1}{m} = \frac{(2m + 1)!}{m!\,(m + 1)!}.
+\]
+Every prime $p$ satisfying $m + 1 < p \le 2m + 1$ divides the numerator $(2m + 1)!$, while none of these primes divide the denominator $m!\,(m + 1)!$. Because $\binom{2m + 1}{m}$ is an integer, the product of all such primes divides $\binom{2m + 1}{m}$, and therefore
+\[
+\prod_{m + 1 < p \le 2m + 1} p \le \binom{2m + 1}{m}.
+\]
+By \extref{pas:PascalRowSum}{Pascal's Row Sum}, $\sum_{k=0}^{2m+1} \binom{2m+1}{k} = 2^{2m+1}$. Since $\binom{2m+1}{m} = \binom{2m+1}{m+1}$ and all remaining terms in the binomial sum are positive, we have
+\[
+2 \binom{2m + 1}{m} + \sum_{\substack{0 \le k \le 2m+1 \\ k \notin \{m, m+1\}}} \binom{2m+1}{k} = 2^{2m + 1}
+\implies \binom{2m + 1}{m} \le 2^{2m} = 4^m.
+\]
+Combining this with the inductive hypothesis $\prod_{p \le m + 1} p \le 4^{(m+1)-1} = 4^m$ yields
+\[
+\prod_{p \le 2m + 1} p \le 4^m \cdot 4^m = 4^{2m} = 4^{(2m + 1) - 1}.
+\]
+By strong induction, $\prod_{p \le x} p \le 4^{x - 1}$ holds for all $x \ge 2$.
+\end{proof}
+
+\subsection{Legendre's Formula for Factorials} \label{ant:subsec:legendre}
+
+\begin{theorem}[Legendre's Theorem] \label{ant:thm:legendre-factorial}
+For any positive integer $n$ and any prime $p$, the exact exponent $v_p(n!)$ of $p$ in the prime factorization of $n!$ is given by
+\begin{equation} \label{ant:eq:legendre-factorial}
+v_p(n!) = \sum_{k \ge 1} \left\lfloor \frac{n}{p^k} \right\rfloor.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Among the factors $1, 2, \dots, n$ of $n!$:
+\begin{itemize}
+    \item exactly $\lfloor n / p \rfloor$ are divisible by $p$,
+    \item exactly $\lfloor n / p^2 \rfloor$ are divisible by $p^2$,
+    \item in general, for each $k \ge 1$, exactly $\lfloor n / p^k \rfloor$ are divisible by $p^k$.
+\end{itemize}
+A factor $m \in \{1, \dots, n\}$ whose exact $p$-adic valuation is $r$ is counted once in each of the terms $\lfloor n / p \rfloor, \lfloor n / p^2 \rfloor, \dots, \lfloor n / p^r \rfloor$, and $0$ times for $k > r$, contributing $r$ to the sum. Summing over all $k \ge 1$ therefore gives the total number of factors of $p$ in $n!$.
+\end{proof}
+
+\begin{example}[Factors of $2$ and $5$ in $26!$] \label{ant:ex:legendre-26}
+For $n = 26$:
+\begin{align*}
+v_2(26!) &= \left\lfloor \frac{26}{2} \right\rfloor + \left\lfloor \frac{26}{4} \right\rfloor + \left\lfloor \frac{26}{8} \right\rfloor + \left\lfloor \frac{26}{16} \right\rfloor + \left\lfloor \frac{26}{32} \right\rfloor + \dots = 13 + 6 + 3 + 1 + 0 + \dots = 23, \\
+v_5(26!) &= \left\lfloor \frac{26}{5} \right\rfloor + \left\lfloor \frac{26}{25} \right\rfloor + \dots = 5 + 1 = 6.
+\end{align*}
+\end{example}
+
+\begin{corollary}[Prime Factorization of the Central Binomial Coefficient] \label{ant:cor:central-binom-vp}
+For any integer $n \ge 1$ and any prime $p$, the central binomial coefficient $\binom{2n}{n} = \frac{(2n)!}{n!\,n!}$ contains the prime $p$ with exact exponent
+\begin{equation} \label{ant:eq:central-binom-vp}
+R_p \coloneqq v_p\!\left(\binom{2n}{n}\right) = \sum_{k \ge 1} \left( \left\lfloor \frac{2n}{p^k} \right\rfloor - 2 \left\lfloor \frac{n}{p^k} \right\rfloor \right).
+\end{equation}
+Moreover:
+\begin{enumerate}[label=(\roman*)]
+    \item $p^{R_p} \le 2n$ for every prime $p$;
+    \item if $p > \sqrt{2n}$, then $R_p \le 1$ (so $p$ appears at most once in $\binom{2n}{n}$);
+    \item for $n \ge 3$, no prime $p$ satisfying $\frac{2}{3}n < p \le n$ divides $\binom{2n}{n}$ (i.e., $R_p = 0$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{ant:eq:central-binom-vp} follows immediately from \cref{ant:thm:legendre-factorial} applied to $(2n)!$ and $n!\,n!$.
+
+For (i), each summand in \eqref{ant:eq:central-binom-vp} satisfies
+\[
+\left\lfloor \frac{2n}{p^k} \right\rfloor - 2 \left\lfloor \frac{n}{p^k} \right\rfloor < \frac{2n}{p^k} - 2\left(\frac{n}{p^k} - 1\right) = 2.
+\]
+Since this difference is an integer, each summand is at most $1$. Furthermore, every summand with $p^k > 2n$ equals $0$. Thus
+\[
+R_p = \sum_{k \ge 1} \left( \left\lfloor \frac{2n}{p^k} \right\rfloor - 2 \left\lfloor \frac{n}{p^k} \right\rfloor \right) \le \max\{r \ge 0 \mid p^r \le 2n\},
+\]
+which implies $p^{R_p} \le 2n$.
+
+For (ii), if $p > \sqrt{2n}$, then $p^2 > 2n$, so $\max\{r \ge 0 \mid p^r \le 2n\} \le 1$, whence $R_p \le 1$.
+
+For (iii), suppose $n \ge 3$ and $\frac{2}{3}n < p \le n$. Then $2n < 3p$, so the only multiples of $p$ in $\{1, 2, \dots, 2n\}$ are $p$ and $2p$. Also $p^2 > 2n$ (for $n = 3, 4$, the only prime in $(\frac{2}{3}n, n]$ is $p = 3$, with $3^2 = 9 > 2n$; for $n \ge 5$, $p^2 > \frac{4}{9}n^2 > 2n$). Hence $(2n)!$ receives exactly two factors of $p$. On the other hand, since $p \le n$, each factor of $n!$ in the denominator contributes a factor of $p$, giving two factors of $p$ in $n!\,n!$. These cancel completely, so $p \ndivides \binom{2n}{n}$.
+\end{proof}
+
+\subsection{Proof of Bertrand's Postulate} \label{ant:subsec:bertrand-proof}
+
+\begin{theorem}[Bertrand's Postulate] \label{ant:thm:bertrand}
+For every integer $n \ge 1$, there exists a prime number $p$ such that
+\[
+n < p \le 2n.
+\]
+(Equivalently, for every $n \ge 2$, there exists a prime $p$ with $n < p < 2n$.)
+\end{theorem}
+
+\begin{proof}
+First, we verify the claim directly for all $n \le 4000$ using the Landau chain of primes:
+\[
+2,\; 3,\; 5,\; 7,\; 13,\; 23,\; 43,\; 83,\; 163,\; 317,\; 631,\; 1259,\; 2503,\; 4001.
+\]
+Each prime in this list is strictly less than double the preceding prime, so for every integer $n$ with $1 \le n \le 4000$, at least one prime from this sequence lies in $(n, 2n]$.
+
+It remains to prove the theorem for $n \ge 4000$. Recall the standard lower bound for the central binomial coefficient: since $\binom{2n}{n}$ is the largest among the $2n - 1$ interior terms of $4^n = (1 + 1)^{2n} = 2 + \sum_{k=1}^{2n-1} \binom{2n}{k}$, we have
+\[
+\frac{4^n}{2n} \le \binom{2n}{n} \qquad (n \ge 1).
+\]
+On the other hand, by \cref{ant:cor:central-binom-vp}, every prime dividing $\binom{2n}{n}$ satisfies $p \le 2n$ and avoids the interval $(\frac{2}{3}n, n]$ (for $n \ge 3$). Grouping the prime-power factors into the three ranges $p \le \sqrt{2n}$, $\sqrt{2n} < p \le \frac{2}{3}n$, and $n < p \le 2n$, we obtain
+\[
+\frac{4^n}{2n} \le \binom{2n}{n} \le \left(\prod_{p \le \sqrt{2n}} 2n\right) \left(\prod_{\sqrt{2n} < p \le \frac{2}{3}n} p\right) \left(\prod_{n < p \le 2n} p\right).
+\]
+Since there are at most $\sqrt{2n}$ primes $p \le \sqrt{2n}$, the first product is bounded by $(2n)^{\sqrt{2n}}$. Multiplying both sides by $2n$ and applying \cref{ant:thm:primorial-bound} to the middle product,
+\[
+\prod_{\sqrt{2n} < p \le \frac{2}{3}n} p \le \prod_{p \le \frac{2}{3}n} p \le 4^{\frac{2}{3}n - 1} < 4^{\frac{2}{3}n},
+\]
+we deduce that
+\[
+4^n \le (2n)^{\sqrt{2n} + 1} \cdot 4^{\frac{2}{3}n} \cdot \prod_{n < p \le 2n} p.
+\]
+
+Now suppose for the sake of contradiction that no prime exists in $(n, 2n]$ for some $n \ge 50$ (in particular, for some $n \ge 4000$). Then the empty product $\prod_{n < p \le 2n} p$ equals $1$, so
+\[
+4^n \le (2n)^{\sqrt{2n} + 1} \cdot 4^{\frac{2}{3}n}
+\implies 4^{n/3} \le (2n)^{\sqrt{2n} + 1}.
+\]
+Cubing both sides gives
+\begin{equation} \label{ant:eq:bertrand-contradiction-start}
+2^{2n} = 4^n \le (2n)^{3(\sqrt{2n} + 1)}.
+\end{equation}
+We use the elementary inequality $a + 1 < 2^a$ for all $a \ge 2$ (for integers, $2 + 1 < 4$ and inductively $(a+1) + 1 < 2^a + 1 < 2^a + 2^a = 2^{a+1}$; for real $a \ge 2$, $2^a - a - 1$ is strictly increasing since $2^a \ln 2 > 1$). Taking $a = (2n)^{1/6} > 2$ (valid for $n > 32$, hence for all $n \ge 50$), we have
+\[
+2n = \bigl((2n)^{1/6}\bigr)^6 < \bigl((2n)^{1/6} + 1\bigr)^6 < 2^{6(2n)^{1/6}}.
+\]
+Moreover, for $n \ge 50$, we have $2\sqrt{2n} \ge 2\sqrt{100} = 20 > 18$. Substituting these two bounds into \eqref{ant:eq:bertrand-contradiction-start} gives
+\begin{align*}
+2^{2n}
+&\le (2n)^{3(\sqrt{2n} + 1)}
+< 2^{6(2n)^{1/6} \cdot 3(\sqrt{2n} + 1)}
+= 2^{(2n)^{1/6}(18 + 18\sqrt{2n})} \\
+&< 2^{(2n)^{1/6}(2\sqrt{2n} + 18\sqrt{2n})}
+= 2^{20(2n)^{2/3}}.
+\end{align*}
+Comparing exponents of $2$ yields
+\[
+2n < 20(2n)^{2/3} \implies (2n)^{1/3} < 20 \implies 2n < 8000 \implies n < 4000.
+\]
+This contradicts $n \ge 4000$. Thus a prime $p \in (n, 2n]$ must exist for every $n \ge 4000$, and combining with the verified range $1 \le n \le 4000$ completes the proof.
+\end{proof}
+
+% ============================================================================
+\section{Towards the Prime Number Theorem via \texorpdfstring{$\zeta(s)$}{zeta(s)}} \label{ant:sec:pnt-approach}
+% ============================================================================
+
+The Prime Number Theorem (PNT) states that
+\[
+\pi(N) \sim \frac{N}{\ln N} \qquad \text{as } N \to \infty.
+\]
+In this section we reformulate the PNT in terms of the von Mangoldt function $\Lambda(n)$ and relate its Dirichlet series directly to \extref{zf:sec:definition}{the Riemann Zeta Function} $\zeta(s)$.
+
+\subsection{The von Mangoldt Function and Reformulation of the PNT} \label{ant:subsec:von-mangoldt}
+
+\begin{definition}[The von Mangoldt Function] \label{ant:def:von-mangoldt}
+The \emph{von Mangoldt function} $\Lambda : \N \to \R$ is defined by
+\[
+\Lambda(n) \equiv
+\begin{cases}
+\ln(p) & \text{if } n = p^m \text{ for some prime } p \text{ and integer } m \ge 1, \\
+0 & \text{otherwise.}
+\end{cases}
+\]
+\end{definition}
+
+Consider the partial sum (the second Chebyshev function) $\psi(N) = \sum_{n=1}^{N} \Lambda(n)$:
+\[
+\sum_{n=1}^{N} \Lambda(n) = \Lambda(1) + \Lambda(2) + \Lambda(3) + \dots + \Lambda(N)
+= 0 + \ln(2) + \ln(3) + \ln(2) + \ln(5) + 0 + \ln(7) + \ln(2) + \ln(3) + 0 + \ln(11) + \dots
+\]
+In this sum, the term $\ln(2)$ appears once for each power of $2$ less than or equal to $N$; if $x$ is the highest power of $2$ with $2^x \le N$, then
+\[
+x \ln 2 \le \ln N \implies x \le \log_2 N \implies x = \lfloor \log_2 N \rfloor.
+\]
+In general, for each prime $p \le N$, the term $\ln(p)$ appears exactly $\lfloor \log_p N \rfloor$ times. Hence
+\begin{equation} \label{ant:eq:chebyshev-psi-exact}
+\sum_{n=1}^{N} \Lambda(n) = \sum_{p \le N} \ln(p) \lfloor \log_p N \rfloor.
+\end{equation}
+Observing that
+\[
+\ln(p) \lfloor \log_p N \rfloor \approx \ln(p) \log_p N = \ln(p)\,\frac{\ln N}{\ln p} = \ln N,
+\]
+summing over all primes $p \le N$ gives
+\[
+\sum_{p \le N} \ln N = \ln N \sum_{p \le N} 1 = \pi(N) \ln N,
+\]
+so heuristically (and rigorously via Chebyshev's estimates)
+\[
+\sum_{n=1}^{N} \Lambda(n) \sim \pi(N) \ln N \qquad \text{as } N \to \infty.
+\]
+Consequently, if one establishes that the average value of $\Lambda(n)$ tends to $1$,
+\[
+\lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \Lambda(n) = 1,
+\]
+then it follows that
+\[
+\lim_{N \to \infty} \frac{\pi(N) \ln N}{N} = 1 \implies \pi(N) \sim \frac{N}{\ln N} \quad \text{as } N \to \infty.
+\]
+
+\subsection{The Logarithmic Derivative of \texorpdfstring{$\zeta(s)$}{zeta(s)}} \label{ant:subsec:log-deriv-zeta}
+
+Because $\Lambda(n)$ is difficult to sum directly, we pass to its Dirichlet series and connect it to $\zeta(s)$.
+
+\begin{theorem}[Dirichlet Series of the von Mangoldt Function] \label{ant:thm:von-mangoldt-zeta}
+For $\operatorname{Re}(s) > 1$,
+\begin{equation} \label{ant:eq:von-mangoldt-zeta}
+\sum_{n=1}^{\infty} \frac{\Lambda(n)}{n^s} = -\frac{\zeta'(s)}{\zeta(s)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Grouping the non-zero terms of $\sum_{n=1}^{\infty} \frac{\Lambda(n)}{n^s}$ by prime powers $n = p^m$ ($m \ge 1$) and summing the resulting infinite geometric series for each prime $p$, we obtain
+\begin{align*}
+\sum_{n=1}^{\infty} \frac{\Lambda(n)}{n^s}
+&= \ln(p_1)\left[\frac{1}{p_1^s} + \frac{1}{p_1^{2s}} + \frac{1}{p_1^{3s}} + \dots\right]
+ + \ln(p_2)\left[\frac{1}{p_2^s} + \frac{1}{p_2^{2s}} + \dots\right] + \dots \\
+&= \ln(p_1)\left[\frac{1/p_1^s}{1 - 1/p_1^s}\right] + \ln(p_2)\left[\frac{1/p_2^s}{1 - 1/p_2^s}\right] + \dots
+= \sum_{p \in \PP} \ln(p)\,\frac{p^{-s}}{1 - p^{-s}}.
+\end{align*}
+Recall from \extref{zf:thm:euler-product}{the Euler Product Formula} that for $\operatorname{Re}(s) > 1$,
+\[
+\zeta(s) = \prod_{p \in \PP} \frac{1}{1 - p^{-s}}.
+\]
+For each prime $p$, set $y_p(s) = \ln\!\left(\frac{1}{1 - p^{-s}}\right) = -\ln(1 - p^{-s})$. Since $\frac{\dd}{\dd s} p^{-s} = \frac{\dd}{\dd s} e^{-s \ln p} = -(\ln p) p^{-s}$, differentiating gives
+\[
+y_p'(s) = \frac{-1}{1 - p^{-s}}\Bigl(0 - (-\ln p)p^{-s}\Bigr) = -\frac{(\ln p)\,p^{-s}}{1 - p^{-s}}.
+\]
+Taking the logarithm of the Euler product and differentiating term by term therefore yields
+\[
+\sum_{n=1}^{\infty} \frac{\Lambda(n)}{n^s} = -\frac{\dd}{\dd s} \ln\bigl(\zeta(s)\bigr) = -\frac{\zeta'(s)}{\zeta(s)}. \qedhere
+\]
+\end{proof}
+
+By \cref{ant:thm:von-mangoldt-zeta}, proving that $\frac{1}{N} \sum_{n=1}^{N} \Lambda(n) \to 1$ is equivalent to showing that the average of the first $N$ Dirichlet series coefficients of $-\frac{\zeta'(s)}{\zeta(s)}$ tends to $1$ as $N \to \infty$. Since all Dirichlet coefficients of $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ equal $1$, this is equivalent to showing that the average of the first $N$ coefficients of
+\begin{equation} \label{ant:eq:pnt-target-series}
+-\frac{\zeta'(s)}{\zeta(s)} - \zeta(s) = \frac{1}{\zeta(s)}\Bigl(-\zeta'(s) - \zeta^2(s)\Bigr)
+\end{equation}
+tends to $0$ as $N \to \infty$.
+
+\subsection{Arithmetic Functions and Zeta Identities} \label{ant:subsec:zeta-identities}
+
+To expand the right-hand side of \eqref{ant:eq:pnt-target-series}, we introduce two classical arithmetic functions and establish their Dirichlet series identities.
+
+\begin{definition}[M\"obius and Divisor Functions] \label{ant:def:mobius-divisor}
+\begin{enumerate}[label=(\roman*)]
+    \item The \emph{M\"obius function} $\mu : \N \to \{-1, 0, 1\}$ is defined by
+    \[
+    \mu(n) \equiv
+    \begin{cases}
+    1 & \text{if } n = 1, \\
+    0 & \text{if } p^2 \mid n \text{ for some prime } p, \\
+    (-1)^k & \text{if } n = p_1 p_2 \cdots p_k \text{ is a product of } k \text{ distinct primes.}
+    \end{cases}
+    \]
+    \item For $\alpha \in \C$, the \emph{divisor function} $\sigma_\alpha(n)$ is the sum of the $\alpha$-th powers of the positive divisors of $n$:
+    \[
+    \sigma_\alpha(n) = \sum_{m \mid n} m^\alpha.
+    \]
+    In particular, $\sigma_0(n) = d(n)$ counts the number of positive divisors of $n$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Fundamental Zeta Identities] \label{ant:prop:zeta-identities}
+For $\operatorname{Re}(s) > 1$:
+\begin{align}
+\frac{1}{\zeta(s)} &= \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s}, \label{ant:eq:inv-zeta-mobius} \\
+\zeta^2(s) &= \sum_{n=1}^{\infty} \frac{d(n)}{n^s} = \sum_{n=1}^{\infty} \frac{\sigma_0(n)}{n^s}, \label{ant:eq:zeta-sq-divisor} \\
+\zeta'(s) &= -\sum_{n=1}^{\infty} \frac{\ln n}{n^s}. \label{ant:eq:zeta-prime-log}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For \eqref{ant:eq:inv-zeta-mobius}, inverting \extref{zf:thm:euler-product}{the Euler Product Formula} gives
+\begin{align*}
+\frac{1}{\zeta(s)}
+&= \prod_{p \in \PP} (1 - p^{-s})
+= \left(1 - \frac{1}{2^s}\right)\left(1 - \frac{1}{3^s}\right)\left(1 - \frac{1}{5^s}\right)\left(1 - \frac{1}{7^s}\right)\left(1 - \frac{1}{11^s}\right)\cdots \\
+&= 1 + \underbrace{\sum_{p \in \PP} \frac{-1}{p^s}}_{\text{1 prime}}
+ + \underbrace{\sum_{p_1 < p_2} \frac{-1}{p_1^s}\,\frac{-1}{p_2^s}}_{\text{2 distinct primes}}
+ + \underbrace{\sum_{p_1 < p_2 < p_3} \frac{-1}{p_1^s}\,\frac{-1}{p_2^s}\,\frac{-1}{p_3^s}}_{\text{3 distinct primes}} + \dots
+= \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s},
+\end{align*}
+since each prime can be chosen at most once (so square-full numbers have coefficient $0$) and a product of $k$ distinct primes carries the sign $(-1)^k$.
+
+For \eqref{ant:eq:zeta-sq-divisor}, multiplying $\zeta(s)$ by itself term by term gives
+\begin{align*}
+\zeta^2(s) = \zeta(s)\,\zeta(s)
+&= \left(1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \dots\right)\left(1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \frac{1}{5^s} + \dots\right) \\
+&= \left(1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \dots\right)
+ + \left(\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \frac{1}{8^s} + \dots\right) \\
+&\quad + \left(\frac{1}{3^s} + \frac{1}{6^s} + \frac{1}{9^s} + \frac{1}{12^s} + \dots\right) + \dots \\
+&= 1 + \frac{2}{2^s} + \frac{2}{3^s} + \frac{3}{4^s} + \frac{2}{5^s} + \frac{4}{6^s} + \dots
+= \sum_{n=1}^{\infty} \frac{d(n)}{n^s} = \sum_{n=1}^{\infty} \frac{\sigma_0(n)}{n^s},
+\end{align*}
+where the numerator of $n^{-s}$ counts the number of ordered factorizations $n = a b$, i.e., the number of divisors $d(n)$.
+
+Finally, for \eqref{ant:eq:zeta-prime-log}, differentiating $\zeta(s) = \sum_{n=1}^{\infty} e^{-s \ln n}$ term by term gives
+\[
+\zeta'(s) = \sum_{n=1}^{\infty} \frac{\dd}{\dd s}\bigl(e^{-s \ln n}\bigr)
+= \sum_{n=1}^{\infty} \frac{-\ln n}{n^s} = -\sum_{n=2}^{\infty} \frac{\ln n}{n^s},
+\]
+where the $n = 1$ term vanishes since $\ln 1 = 0$.
+\end{proof}
+
+Substituting \eqref{ant:eq:inv-zeta-mobius}, \eqref{ant:eq:zeta-sq-divisor}, and \eqref{ant:eq:zeta-prime-log} back into \eqref{ant:eq:pnt-target-series}, we obtain
+\[
+\frac{1}{\zeta(s)}\Bigl(-\zeta'(s) - \zeta^2(s)\Bigr)
+= \left(\sum_{n=1}^{\infty} \frac{\mu(n)}{n^s}\right)\left(\sum_{n=1}^{\infty} \frac{\ln n}{n^s} - \sum_{n=1}^{\infty} \frac{d(n)}{n^s}\right)
+= \left(\sum_{n=1}^{\infty} \frac{\mu(n)}{n^s}\right)\left(\sum_{n=1}^{\infty} \frac{\ln n - d(n)}{n^s}\right).
+\]
+Setting $k(n) \coloneqq \ln n - d(n)$, the sum of the first $N$ Dirichlet coefficients of this product collects all products $\mu(a) k(b)$ with $ab \le N$:
+\[
+\mu(1)k(1) + \mu(1)k(2) + \dots + \mu(1)k(N) + \mu(2)k(1) + \dots + \mu(2)k(\lfloor N/2 \rfloor) + \dots
+= \sum_{ab \le N} \mu(a)\bigl(\ln b - d(b)\bigr).
+\]
+Hence the PNT reduces to showing that
+\begin{equation} \label{ant:eq:pnt-convolution-limit}
+\lim_{N \to \infty} \frac{1}{N} \sum_{ab \le N} \mu(a)\bigl(\ln b - d(b)\bigr) = 0.
+\end{equation}
+
+\begin{remark}[Continuation via Complex Analysis or Selberg's Identity] \label{ant:rem:pnt-pause}
+Proving \eqref{ant:eq:pnt-convolution-limit} directly by elementary estimates is subtle; indeed, there are more structured routes to the Prime Number Theorem---either via complex analysis (using the analytic continuation of $\zeta(s)$ and its non-vanishing on $\operatorname{Re}(s) = 1$) or via the elementary proof of Erd\H{o}s and Selberg, which rests on Selberg's identity proved in \cref{ant:sec:dirichlet-series}.
+\end{remark}
+
+% ============================================================================
+\section{Generating Functions, Dirichlet Series Convolution, and Selberg's Identity} \label{ant:sec:dirichlet-series}
+% ============================================================================
+
+\subsection{Products of Generating Functions and Dirichlet Series} \label{ant:subsec:series-products}
+
+Comparing ordinary power series (generating functions) with Dirichlet series highlights how multiplication of series corresponds to additive versus multiplicative convolution of their coefficients:
+
+\begin{itemize}
+    \item \textbf{Ordinary Generating Functions (Cauchy Product):}
+    Given $A(x) = a_0 + a_1 x + a_2 x^2 + \dots$ and $B(x) = b_0 + b_1 x + b_2 x^2 + \dots$, their product is
+    \[
+    (a_0 + a_1 x + a_2 x^2 + \dots)(b_0 + b_1 x + b_2 x^2 + \dots) = c_0 + c_1 x + c_2 x^2 + \dots,
+    \]
+    with coefficients given by the additive convolution
+    \[
+    c_n = \sum_{i=0}^{n} a_i b_{n-i}.
+    \]
+    \item \textbf{Dirichlet Series (Dirichlet Convolution):}
+    Given two Dirichlet series
+    \[
+    F(s) = \frac{f(1)}{1^s} + \frac{f(2)}{2^s} + \frac{f(3)}{3^s} + \dots, \qquad
+    G(s) = \frac{g(1)}{1^s} + \frac{g(2)}{2^s} + \frac{g(3)}{3^s} + \dots,
+    \]
+    their product (in any half-plane of absolute convergence) is
+    \[
+    F(s) G(s) = \frac{c_1}{1^s} + \frac{c_2}{2^s} + \frac{c_3}{3^s} + \dots,
+    \]
+    with coefficients given by the \emph{Dirichlet convolution} $(f * g)(n)$:
+    \begin{equation} \label{ant:eq:dirichlet-convolution}
+    c_n = \sum_{d \mid n} f(d)\, g(n/d).
+    \end{equation}
+\end{itemize}
+
+Furthermore, differentiating a Dirichlet series $F(s) = \sum_{n=1}^{\infty} \frac{f(n)}{n^s}$ term by term multiplies each coefficient by $-\log n$:
+\begin{equation} \label{ant:eq:dirichlet-deriv}
+-\frac{\dd}{\dd s} F(s) = \frac{\log(1)\,f(1)}{1^s} + \frac{\log(2)\,f(2)}{2^s} + \frac{\log(3)\,f(3)}{3^s} + \dots = \sum_{n=1}^{\infty} \frac{f(n) \log n}{n^s},
+\end{equation}
+and applying $-\frac{\dd}{\dd s}$ a second time yields $F''(s) = \sum_{n=1}^{\infty} \frac{f(n)(\log n)^2}{n^s}$.
+
+\subsection{Selberg's Identity} \label{ant:subsec:selberg}
+
+\begin{theorem}[Selberg's Identity] \label{ant:thm:selberg-identity}
+For every positive integer $n \ge 1$,
+\begin{equation} \label{ant:eq:selberg-identity}
+\Lambda(n)\log(n) + \sum_{d \mid n} \Lambda(d)\,\Lambda(n/d) = \sum_{d \mid n} \mu(d)\bigl(\log(n/d)\bigr)^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We identify the Dirichlet series corresponding to each of the three terms in \eqref{ant:eq:selberg-identity} for $\operatorname{Re}(s) > 1$:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{First term $\Lambda(n)\log(n)$:} By \cref{ant:thm:von-mangoldt-zeta}, $\sum_{n=1}^{\infty} \frac{\Lambda(n)}{n^s} = -\frac{\zeta'(s)}{\zeta(s)}$. Applying the differentiation rule \eqref{ant:eq:dirichlet-deriv} gives
+    \[
+    \sum_{n=1}^{\infty} \frac{\Lambda(n)\log(n)}{n^s}
+    = -\frac{\dd}{\dd s}\left(-\frac{\zeta'(s)}{\zeta(s)}\right)
+    = \left(\frac{\zeta'(s)}{\zeta(s)}\right)'
+    = \frac{\zeta''(s)\zeta(s) - \zeta'(s)^2}{\zeta(s)^2}
+    = -\frac{\zeta'(s)^2}{\zeta(s)^2} + \frac{\zeta''(s)}{\zeta(s)}.
+    \]
+    \item \textbf{Second term $\sum_{d \mid n} \Lambda(d)\,\Lambda(n/d)$:} By the Dirichlet convolution rule \eqref{ant:eq:dirichlet-convolution}, this is the $n$-th coefficient of the square of the Dirichlet series of $\Lambda$:
+    \[
+    \sum_{n=1}^{\infty} \frac{1}{n^s}\left(\sum_{d \mid n} \Lambda(d)\,\Lambda(n/d)\right)
+    = \left(-\frac{\zeta'(s)}{\zeta(s)}\right)\left(-\frac{\zeta'(s)}{\zeta(s)}\right)
+    = \frac{\zeta'(s)^2}{\zeta(s)^2}.
+    \]
+    \item \textbf{Right-hand side $\sum_{d \mid n} \mu(d)\bigl(\log(n/d)\bigr)^2$:} By \eqref{ant:eq:inv-zeta-mobius} we have $\frac{1}{\zeta(s)} = \sum_{n=1}^{\infty} \frac{\mu(n)}{n^s}$, and differentiating \eqref{ant:eq:zeta-prime-log} once more gives $\zeta''(s) = \sum_{n=1}^{\infty} \frac{(\log n)^2}{n^s}$. By \eqref{ant:eq:dirichlet-convolution}, the Dirichlet series of the right-hand side is therefore
+    \[
+    \sum_{n=1}^{\infty} \frac{1}{n^s}\left(\sum_{d \mid n} \mu(d)\bigl(\log(n/d)\bigr)^2\right)
+    = \frac{1}{\zeta(s)} \cdot \zeta''(s) = \frac{\zeta''(s)}{\zeta(s)}.
+    \]
+\end{enumerate}
+
+Adding the Dirichlet series from (i) and (ii) yields the algebraic identity
+\[
+\left(-\frac{\zeta'(s)^2}{\zeta(s)^2} + \frac{\zeta''(s)}{\zeta(s)}\right) + \frac{\zeta'(s)^2}{\zeta(s)^2} = \frac{\zeta''(s)}{\zeta(s)}.
+\]
+Equating the coefficients of $n^{-s}$ on both sides (by the uniqueness of Dirichlet series representations) proves Selberg's Identity \eqref{ant:eq:selberg-identity} for all $n \ge 1$.
+\end{proof}
+
+\end{document}

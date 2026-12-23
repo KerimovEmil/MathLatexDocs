@@ -1,0 +1,578 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+
+\title{\textbf{Vector Calculus and Cylindrical Coordinates}\\[4pt]\large Coordinate Transformations, Kinematics, Differential Operators, and Del Identities}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+\subfiletoc
+
+% ============================================================================
+\section{Cylindrical Coordinates} \label{vc:sec:cylindrical}
+% ============================================================================
+
+\subsection{Coordinate Transformations} \label{vc:subsec:transforms}
+
+A point $P \in \R^3$ with Cartesian coordinates $(x, y, z)$ can be represented in cylindrical coordinates $(r, \phi, z)$, where $r \ge 0$ is the perpendicular radial distance from the $z$-axis, $\phi \in [0, 2\pi)$ is the azimuthal angle measured counterclockwise from the positive $x$-axis in the $xy$-plane, and $z \in \R$ is the axial height.
+
+\begin{remark}[Notation] \label{vc:rem:radial-notation}
+Throughout this section we follow the convention of denoting the radial cylindrical coordinate by $r$ and the associated unit vector by $\hat{r}$ (often written $\rho$ and $\hat{\rho}$ in texts where $r$ is reserved for the spherical radius).
+\end{remark}
+
+The forward and inverse coordinate transformations between Cartesian and cylindrical coordinates are given by
+\begin{equation} \label{vc:eq:transforms}
+\begin{aligned}
+x &= r\cos\phi, & \qquad r &= \sqrt{x^2 + y^2}, \\
+y &= r\sin\phi, & \qquad \phi &= \arctan\!\left(\frac{y}{x}\right), \\
+z &= z, & \qquad z &= z,
+\end{aligned}
+\end{equation}
+where $\phi = \arctan(y/x)$ is understood with the appropriate quadrant adjustment.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % --- Left panel: 3D cylindrical coordinates ---
+  \begin{scope}[shift={(0,0)}]
+    % Axes
+    \draw[->, thick] (0,0) -- (-1.6,-1.1) node[below left] {$x$};
+    \draw[->, thick] (0,0) -- (2.8,0) node[right] {$y$};
+    \draw[->, thick] (0,0) -- (0,3.1) node[above] {$z$};
+
+    % Projection Q in xy-plane and point P in 3D
+    \coordinate (O) at (0,0);
+    \coordinate (Q) at (1.15,-0.55);
+    \coordinate (P) at (1.15,1.85);
+    \coordinate (Z) at (0,2.4);
+
+    % Dashed construction lines
+    \draw[dashed, gray] (O) -- (Q);
+    \draw[dashed, gray] (Q) -- (P) node[midway, right, black] {$z$};
+    \draw[->, thick, blue!75!black] (0,2.4) -- (P) node[midway, above right, blue!75!black] {$r$};
+    \draw[->, thick, black] (O) -- (P) node[midway, left] {$\vec{s}$};
+
+    % Radial projection vector in xy-plane
+    \draw[->, thick, blue!75!black] (O) -- (Q) node[midway, below right, blue!75!black] {$\vec{r}$};
+
+    % Angle phi arc from +x axis to OQ
+    \draw[->, thick, red!75!black] (-0.65,-0.45) arc[start angle=215, end angle=333, radius=0.78];
+    \node[red!75!black] at (-0.05,-0.92) {$\phi$};
+
+    % Point P and local basis vectors at P
+    \fill (P) circle (1.8pt) node[above right] {$P(r,\phi,z)$};
+    \draw[->, thick, blue!75!black] (P) -- ++(0.95,-0.45) node[right] {$\hat{r}$};
+    \draw[->, thick, green!55!black] (P) -- ++(0.65,0.45) node[right] {$\hat{\phi}$};
+    \draw[->, thick, purple!75!black] (P) -- ++(0,0.85) node[above] {$\hat{z}$};
+  \end{scope}
+
+  % --- Right panel: xy-plane projection showing unit vectors ---
+  \begin{scope}[shift={(5.4,0.5)}]
+    % Axes
+    \draw[->, thick] (-0.5,0) -- (2.6,0) node[right] {$x$};
+    \draw[->, thick] (0,-0.5) -- (0,2.4) node[above] {$y$};
+
+    % Point Q in xy-plane (angle ~35 deg)
+    \coordinate (O2) at (0,0);
+    \coordinate (Q2) at (1.55,1.08);
+    \draw[->, thick, blue!75!black] (O2) -- (Q2) node[midway, below right] {$\vec{r}$};
+    \fill (Q2) circle (1.8pt);
+
+    % Angle phi
+    \draw[->, thick, red!75!black] (0.75,0) arc[start angle=0, end angle=35, radius=0.75];
+    \node[red!75!black] at (1.0,0.3) {$\phi$};
+
+    % Unit vectors r-hat and phi-hat at Q2
+    \draw[->, thick, blue!75!black] (Q2) -- ++(0.82,0.57) node[above right] {$\hat{r}$};
+    \draw[->, thick, green!55!black] (Q2) -- ++(-0.57,0.82) node[above left] {$\hat{\phi}$};
+
+    % Right-angle mark between r-hat and phi-hat
+    \draw[gray] (1.75,1.22) -- ++(-0.14,0.20) -- ++(-0.20,-0.14);
+
+    % z-hat out of page symbol
+    \draw[thick, purple!75!black] (2.2,-0.25) circle (3.5pt);
+    \fill[purple!75!black] (2.2,-0.25) circle (1.2pt);
+    \node[right, purple!75!black] at (2.32,-0.25) {$\hat{z}$ (out)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Cylindrical coordinates $(r, \phi, z)$ in $\R^3$ (left) and the $xy$-plane projection of the position-dependent unit vectors $\hat{r}$ and $\hat{\phi}$ (right).}
+\label{vc:fig:cylindrical}
+\end{figure}
+
+\subsection{Unit Vectors} \label{vc:subsec:unit-vectors}
+
+Unlike the Cartesian basis $\{\hat{x}, \hat{y}, \hat{z}\}$, the cylindrical basis vectors $\hat{r}$ and $\hat{\phi}$ depend on position. Let $\vec{r} = x\hat{x} + y\hat{y}$ denote the radial projection vector in the $xy$-plane (moving in $\hat{x}$ and $\hat{y}$ by $x$ and $y$, respectively). Normalizing $\vec{r}$ gives the radial unit vector:
+\begin{equation} \label{vc:eq:r-hat}
+\hat{r} = \frac{\vec{r}}{r} = \frac{x\hat{x} + y\hat{y}}{r} = \frac{r\cos\phi}{r}\hat{x} + \frac{r\sin\phi}{r}\hat{y} = \cos\phi\,\hat{x} + \sin\phi\,\hat{y}.
+\end{equation}
+Since $\hat{\phi}$ is perpendicular to both $\hat{z}$ and $\hat{r}$ and completes a right-handed orthonormal triad $(\hat{r}, \hat{\phi}, \hat{z})$, we compute
+\begin{equation} \label{vc:eq:phi-hat}
+\begin{aligned}
+\hat{\phi} = \hat{z} \times \hat{r}
+&= \det\begin{bmatrix}
+\hat{x} & \hat{y} & \hat{z} \\
+0 & 0 & 1 \\
+\cos\phi & \sin\phi & 0
+\end{bmatrix} \\
+&= \hat{x}(-\sin\phi) - \hat{y}(-\cos\phi) + \hat{z}(0)
+= -\sin\phi\,\hat{x} + \cos\phi\,\hat{y}.
+\end{aligned}
+\end{equation}
+Finally, the axial unit vector coincides with the Cartesian unit vector:
+\begin{equation} \label{vc:eq:z-hat}
+\hat{z} = \hat{z}.
+\end{equation}
+
+\subsection{Variations of Unit Vectors with the Coordinates} \label{vc:subsec:unit-partials}
+
+Differentiating \eqref{vc:eq:r-hat}--\eqref{vc:eq:z-hat} with respect to each cylindrical coordinate $(r, \phi, z)$ yields all nine partial derivatives:
+\begin{equation} \label{vc:eq:unit-partials}
+\begin{aligned}
+\frac{\partial \hat{r}}{\partial r} &= \vec{0}, & \quad \frac{\partial \hat{\phi}}{\partial r} &= \vec{0}, & \quad \frac{\partial \hat{z}}{\partial r} &= \vec{0}, \\[4pt]
+\frac{\partial \hat{r}}{\partial \phi} &= -\sin\phi\,\hat{x} + \cos\phi\,\hat{y} = \hat{\phi}, & \quad \frac{\partial \hat{\phi}}{\partial \phi} &= -\cos\phi\,\hat{x} - \sin\phi\,\hat{y} = -\hat{r}, & \quad \frac{\partial \hat{z}}{\partial \phi} &= \vec{0}, \\[4pt]
+\frac{\partial \hat{r}}{\partial z} &= \vec{0}, & \quad \frac{\partial \hat{\phi}}{\partial z} &= \vec{0}, & \quad \frac{\partial \hat{z}}{\partial z} &= \vec{0}.
+\end{aligned}
+\end{equation}
+Thus only the azimuthal derivatives $\partial\hat{r}/\partial\phi = \hat{\phi}$ and $\partial\hat{\phi}/\partial\phi = -\hat{r}$ are nonzero.
+
+\subsection{Path Increment} \label{vc:subsec:path-increment}
+
+The position vector of a point in cylindrical coordinates is $\vec{s} = r\hat{r} + z\hat{z}$ (combining the radial displacement in $\vec{r}$ and the axial displacement in $\vec{z}$). Taking the total differential $\dd\vec{s}$ and applying the chain rule together with \eqref{vc:eq:unit-partials}:
+\begin{align*}
+\dd\vec{s} &= \dd(r\hat{r} + z\hat{z}) = r\dd\hat{r} + \hat{r}\dd r + \hat{z}\dd z + z\dd\hat{z} \\
+&= \hat{r}\dd r + r\left(\frac{\partial \hat{r}}{\partial r}\dd r + \frac{\partial \hat{r}}{\partial \phi}\dd\phi + \frac{\partial \hat{r}}{\partial z}\dd z\right) + \hat{z}\dd z + z\left(\frac{\partial \hat{z}}{\partial r}\dd r + \frac{\partial \hat{z}}{\partial \phi}\dd\phi + \frac{\partial \hat{z}}{\partial z}\dd z\right) \\
+&= \hat{r}\dd r + r\hat{\phi}\dd\phi + \hat{z}\dd z.
+\end{align*}
+Hence the infinitesimal path increment is
+\begin{equation} \label{vc:eq:path-increment}
+\dd\vec{s} = \hat{r}\dd r + r\hat{\phi}\dd\phi + \hat{z}\dd z.
+\end{equation}
+
+\subsection{Time Derivatives, Velocity, and Acceleration} \label{vc:subsec:kinematics}
+
+Suppose $r = r(t)$, $\phi = \phi(t)$, and $z = z(t)$ are differentiable functions of time $t$. By the multivariable chain rule and \eqref{vc:eq:unit-partials}, the time derivatives of the unit vectors are
+\begin{equation} \label{vc:eq:unit-time-derivs}
+\begin{aligned}
+\dot{\hat{r}} &= \frac{\partial \hat{r}}{\partial r}\dot{r} + \frac{\partial \hat{r}}{\partial \phi}\dot{\phi} + \frac{\partial \hat{r}}{\partial z}\dot{z} = 0 + \hat{\phi}\dot{\phi} + 0 = \dot{\phi}\hat{\phi}, \\[4pt]
+\dot{\hat{\phi}} &= \frac{\partial \hat{\phi}}{\partial r}\dot{r} + \frac{\partial \hat{\phi}}{\partial \phi}\dot{\phi} + \frac{\partial \hat{\phi}}{\partial z}\dot{z} = 0 - \hat{r}\dot{\phi} + 0 = -\dot{\phi}\hat{r}, \\[4pt]
+\dot{\hat{z}} &= \frac{\partial \hat{z}}{\partial r}\dot{r} + \frac{\partial \hat{z}}{\partial \phi}\dot{\phi} + \frac{\partial \hat{z}}{\partial z}\dot{z} = 0 + 0 + 0 = \vec{0}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}[Velocity and Acceleration in Cylindrical Coordinates] \label{vc:prop:kinematics}
+For a trajectory $\vec{s}(t) = r(t)\hat{r} + z(t)\hat{z}$, the velocity $\vec{v} = \dot{\vec{s}}$ and acceleration $\vec{a} = \dot{\vec{v}}$ are given by
+\begin{align}
+\vec{v} &= \dot{r}\hat{r} + r\dot{\phi}\hat{\phi} + \dot{z}\hat{z}, \label{vc:eq:velocity} \\
+\vec{a} &= (\ddot{r} - r\dot{\phi}^2)\hat{r} + (r\ddot{\phi} + 2\dot{r}\dot{\phi})\hat{\phi} + \ddot{z}\hat{z}. \label{vc:eq:acceleration}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Differentiating $\vec{s} = r\hat{r} + z\hat{z}$ with respect to time using the product rule and \eqref{vc:eq:unit-time-derivs}:
+\[
+\vec{v} = \dot{\vec{s}} = \frac{\dd}{\dd t}(r\hat{r} + z\hat{z}) = \dot{\hat{r}}\,r + \hat{r}\dot{r} + \dot{\hat{z}}\,z + \hat{z}\dot{z} = \dot{r}\hat{r} + r\dot{\phi}\hat{\phi} + \dot{z}\hat{z}.
+\]
+Differentiating $\vec{v}$ once more with respect to time:
+\begin{align*}
+\vec{a} = \dot{\vec{v}}
+&= \dot{\hat{r}}\dot{r} + \hat{r}\ddot{r} + \dot{\hat{\phi}}\,r\dot{\phi} + \hat{\phi}\dot{r}\dot{\phi} + \hat{\phi}r\ddot{\phi} + \dot{\hat{z}}\dot{z} + \hat{z}\ddot{z} \\
+&= \hat{\phi}\dot{\phi}\dot{r} + \hat{r}\ddot{r} - \hat{r}r\dot{\phi}^2 + \hat{\phi}\dot{r}\dot{\phi} + \hat{\phi}r\ddot{\phi} + \hat{z}\ddot{z} \\
+&= (\ddot{r} - r\dot{\phi}^2)\hat{r} + (r\ddot{\phi} + 2\dot{r}\dot{\phi})\hat{\phi} + \ddot{z}\hat{z}. \qedhere
+\end{align*}
+\end{proof}
+
+% ============================================================================
+\section{The Del Operator in Cylindrical Coordinates} \label{vc:sec:cyl-del}
+% ============================================================================
+
+\subsection{Gradient} \label{vc:subsec:cyl-grad}
+
+Let $u(r, \phi, z)$ be a differentiable scalar field. Equating the chain-rule expression for the total differential $\dd u$ with its directional-derivative definition $\dd u = \vec{\nabla} u \cdot \dd\vec{s}$:
+\[
+\dd u = \frac{\partial u}{\partial r}\dd r + \frac{\partial u}{\partial \phi}\dd\phi + \frac{\partial u}{\partial z}\dd z = \vec{\nabla} u \cdot \dd\vec{s}.
+\]
+Let $(\vec{\nabla} u)_a$ denote the $a$-th component of the vector $\vec{\nabla} u$ in the orthonormal basis $(\hat{r}, \hat{\phi}, \hat{z})$. Substituting the path increment $\dd\vec{s} = \hat{r}\dd r + r\hat{\phi}\dd\phi + \hat{z}\dd z$ from \eqref{vc:eq:path-increment} gives
+\[
+\frac{\partial u}{\partial r}\dd r + \frac{\partial u}{\partial \phi}\dd\phi + \frac{\partial u}{\partial z}\dd z
+= (\vec{\nabla} u)_r \dd r + (\vec{\nabla} u)_\phi\, r\dd\phi + (\vec{\nabla} u)_z \dd z.
+\]
+Comparing the coefficients of the independent differentials $\dd r$, $\dd\phi$, and $\dd z$ yields
+\[
+(\vec{\nabla} u)_r = \frac{\partial u}{\partial r}, \qquad
+(\vec{\nabla} u)_\phi = \frac{1}{r}\frac{\partial u}{\partial \phi}, \qquad
+(\vec{\nabla} u)_z = \frac{\partial u}{\partial z}.
+\]
+Therefore, the del operator and gradient in cylindrical coordinates are
+\begin{equation} \label{vc:eq:cyl-del}
+\vec{\nabla} = \hat{r}\frac{\partial}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial}{\partial \phi} + \hat{z}\frac{\partial}{\partial z}, \qquad
+\vec{\nabla} u = \frac{\partial u}{\partial r}\hat{r} + \frac{1}{r}\frac{\partial u}{\partial \phi}\hat{\phi} + \frac{\partial u}{\partial z}\hat{z}.
+\end{equation}
+
+\subsection{Divergence} \label{vc:subsec:cyl-div}
+
+Let $\vec{A} = A_r\hat{r} + A_\phi\hat{\phi} + A_z\hat{z}$ be a differentiable vector field. When computing $\vec{\nabla}\cdot\vec{A}$ in curvilinear coordinates, the partial derivatives must be applied to the entire vector $\vec{A}$ (including its position-dependent unit vectors) \emph{before} taking the dot products:
+\begin{align*}
+\vec{\nabla} \cdot \vec{A}
+&= \left(\hat{r}\frac{\partial}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial}{\partial \phi} + \hat{z}\frac{\partial}{\partial z}\right) \cdot \left(A_r\hat{r} + A_\phi\hat{\phi} + A_z\hat{z}\right) \\
+&= \hat{r}\cdot\frac{\partial \vec{A}}{\partial r} + \frac{\hat{\phi}}{r}\cdot\frac{\partial \vec{A}}{\partial \phi} + \hat{z}\cdot\frac{\partial \vec{A}}{\partial z} \\
+&= \hat{r}\cdot\left[\frac{\partial A_r}{\partial r}\hat{r} + A_r\frac{\partial \hat{r}}{\partial r} + \frac{\partial A_\phi}{\partial r}\hat{\phi} + A_\phi\frac{\partial \hat{\phi}}{\partial r} + \frac{\partial A_z}{\partial r}\hat{z} + A_z\frac{\partial \hat{z}}{\partial r}\right] \\
+&\quad + \frac{\hat{\phi}}{r}\cdot\left[\frac{\partial A_r}{\partial \phi}\hat{r} + A_r\frac{\partial \hat{r}}{\partial \phi} + \frac{\partial A_\phi}{\partial \phi}\hat{\phi} + A_\phi\frac{\partial \hat{\phi}}{\partial \phi} + \frac{\partial A_z}{\partial \phi}\hat{z} + A_z\frac{\partial \hat{z}}{\partial \phi}\right] \\
+&\quad + \hat{z}\cdot\left[\frac{\partial A_r}{\partial z}\hat{r} + A_r\frac{\partial \hat{r}}{\partial z} + \frac{\partial A_\phi}{\partial z}\hat{\phi} + A_\phi\frac{\partial \hat{\phi}}{\partial z} + \frac{\partial A_z}{\partial z}\hat{z} + A_z\frac{\partial \hat{z}}{\partial z}\right].
+\end{align*}
+Substituting the unit-vector partial derivatives \eqref{vc:eq:unit-partials} gives
+\begin{align*}
+\vec{\nabla} \cdot \vec{A}
+&= \hat{r}\cdot\left[\frac{\partial A_r}{\partial r}\hat{r} + 0 + \frac{\partial A_\phi}{\partial r}\hat{\phi} + 0 + \frac{\partial A_z}{\partial r}\hat{z} + 0\right] \\
+&\quad + \frac{\hat{\phi}}{r}\cdot\left[\frac{\partial A_r}{\partial \phi}\hat{r} + A_r\hat{\phi} + \frac{\partial A_\phi}{\partial \phi}\hat{\phi} - A_\phi\hat{r} + \frac{\partial A_z}{\partial \phi}\hat{z} + 0\right] \\
+&\quad + \hat{z}\cdot\left[\frac{\partial A_r}{\partial z}\hat{r} + 0 + \frac{\partial A_\phi}{\partial z}\hat{\phi} + 0 + \frac{\partial A_z}{\partial z}\hat{z} + 0\right] \\
+&= \frac{\partial A_r}{\partial r} + \left(\frac{1}{r}\frac{\partial A_\phi}{\partial \phi} + \frac{A_r}{r}\right) + \frac{\partial A_z}{\partial z}.
+\end{align*}
+Recognizing $\frac{\partial A_r}{\partial r} + \frac{A_r}{r} = \frac{1}{r}\frac{\partial(r A_r)}{\partial r}$, we obtain the cylindrical divergence:
+\begin{equation} \label{vc:eq:cyl-div}
+\vec{\nabla}\cdot\vec{A} = \frac{1}{r}\frac{\partial(r A_r)}{\partial r} + \frac{1}{r}\frac{\partial A_\phi}{\partial \phi} + \frac{\partial A_z}{\partial z}.
+\end{equation}
+
+\subsection{Curl} \label{vc:subsec:cyl-curl}
+
+Similarly, for the curl $\vec{\nabla}\times\vec{A}$, we differentiate $\vec{A}$ \emph{before} taking the cross products:
+\begin{align*}
+\vec{\nabla}\times\vec{A}
+&= \left(\hat{r}\frac{\partial}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial}{\partial \phi} + \hat{z}\frac{\partial}{\partial z}\right) \times \left(A_r\hat{r} + A_\phi\hat{\phi} + A_z\hat{z}\right) \\
+&= \hat{r}\times\frac{\partial \vec{A}}{\partial r} + \frac{\hat{\phi}}{r}\times\frac{\partial \vec{A}}{\partial \phi} + \hat{z}\times\frac{\partial \vec{A}}{\partial z} \\
+&= \hat{r}\times\left[\frac{\partial A_r}{\partial r}\hat{r} + \frac{\partial A_\phi}{\partial r}\hat{\phi} + \frac{\partial A_z}{\partial r}\hat{z} + A_r\frac{\partial \hat{r}}{\partial r} + A_\phi\frac{\partial \hat{\phi}}{\partial r} + A_z\frac{\partial \hat{z}}{\partial r}\right] \\
+&\quad + \frac{\hat{\phi}}{r}\times\left[\frac{\partial A_r}{\partial \phi}\hat{r} + \frac{\partial A_\phi}{\partial \phi}\hat{\phi} + \frac{\partial A_z}{\partial \phi}\hat{z} + A_r\frac{\partial \hat{r}}{\partial \phi} + A_\phi\frac{\partial \hat{\phi}}{\partial \phi} + A_z\frac{\partial \hat{z}}{\partial \phi}\right] \\
+&\quad + \hat{z}\times\left[\frac{\partial A_r}{\partial z}\hat{r} + \frac{\partial A_\phi}{\partial z}\hat{\phi} + \frac{\partial A_z}{\partial z}\hat{z} + A_r\frac{\partial \hat{r}}{\partial z} + A_\phi\frac{\partial \hat{\phi}}{\partial z} + A_z\frac{\partial \hat{z}}{\partial z}\right].
+\end{align*}
+Applying \eqref{vc:eq:unit-partials} simplifies this to
+\begin{align*}
+\vec{\nabla}\times\vec{A}
+&= \hat{r}\times\left[\frac{\partial A_r}{\partial r}\hat{r} + \frac{\partial A_\phi}{\partial r}\hat{\phi} + \frac{\partial A_z}{\partial r}\hat{z}\right] \\
+&\quad + \frac{\hat{\phi}}{r}\times\left[\frac{\partial A_r}{\partial \phi}\hat{r} + \frac{\partial A_\phi}{\partial \phi}\hat{\phi} + \frac{\partial A_z}{\partial \phi}\hat{z} + A_r\hat{\phi} - A_\phi\hat{r}\right] \\
+&\quad + \hat{z}\times\left[\frac{\partial A_r}{\partial z}\hat{r} + \frac{\partial A_\phi}{\partial z}\hat{\phi} + \frac{\partial A_z}{\partial z}\hat{z}\right].
+\end{align*}
+For any right-handed orthonormal triad $(\hat{a}, \hat{b}, \hat{c})$ and vector $A\hat{a} + B\hat{b} + C\hat{c}$, we have the elementary cross-product determinants
+\begin{gather*}
+\det\begin{bmatrix} \hat{a} & \hat{b} & \hat{c} \\ 1 & 0 & 0 \\ A & B & C \end{bmatrix} = -C\hat{b} + B\hat{c}, \qquad
+\det\begin{bmatrix} \hat{a} & \hat{b} & \hat{c} \\ 0 & 1 & 0 \\ A & B & C \end{bmatrix} = C\hat{a} - A\hat{c}, \\[4pt]
+\det\begin{bmatrix} \hat{a} & \hat{b} & \hat{c} \\ 0 & 0 & 1 \\ A & B & C \end{bmatrix} = -B\hat{a} + A\hat{b}.
+\end{gather*}
+Applying these rules to $(\hat{r}, \hat{\phi}, \hat{z})$ yields
+\begin{align*}
+\vec{\nabla}\times\vec{A}
+&= \left(\frac{\partial A_\phi}{\partial r}\hat{z} - \frac{\partial A_z}{\partial r}\hat{\phi}\right)
++ \left[\left(\frac{A_\phi}{r} - \frac{1}{r}\frac{\partial A_r}{\partial \phi}\right)\hat{z} + \frac{1}{r}\frac{\partial A_z}{\partial \phi}\hat{r}\right] \\
+&\quad + \left(\frac{\partial A_r}{\partial z}\hat{\phi} - \frac{\partial A_\phi}{\partial z}\hat{r}\right) \\
+&= \hat{r}\left[\frac{1}{r}\frac{\partial A_z}{\partial \phi} - \frac{\partial A_\phi}{\partial z}\right]
++ \hat{\phi}\left[\frac{\partial A_r}{\partial z} - \frac{\partial A_z}{\partial r}\right]
++ \hat{z}\left[\frac{\partial A_\phi}{\partial r} + \frac{A_\phi}{r} - \frac{1}{r}\frac{\partial A_r}{\partial \phi}\right].
+\end{align*}
+Combining $\frac{\partial A_\phi}{\partial r} + \frac{A_\phi}{r} = \frac{1}{r}\frac{\partial(r A_\phi)}{\partial r}$, we obtain the cylindrical curl:
+\begin{equation} \label{vc:eq:cyl-curl}
+\vec{\nabla}\times\vec{A}
+= \hat{r}\left[\frac{1}{r}\frac{\partial A_z}{\partial \phi} - \frac{\partial A_\phi}{\partial z}\right]
++ \hat{\phi}\left[\frac{\partial A_r}{\partial z} - \frac{\partial A_z}{\partial r}\right]
++ \hat{z}\left[\frac{1}{r}\frac{\partial(r A_\phi)}{\partial r} - \frac{1}{r}\frac{\partial A_r}{\partial \phi}\right].
+\end{equation}
+
+\subsection{Laplacian} \label{vc:subsec:cyl-laplacian}
+
+The Laplacian of a twice-differentiable scalar field $u$ is defined as $\nabla^2 u = \vec{\nabla}\cdot(\vec{\nabla} u)$. Using \eqref{vc:eq:cyl-del}:
+\begin{align*}
+\vec{\nabla}\cdot(\vec{\nabla} u)
+&= \left(\hat{r}\frac{\partial}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial}{\partial \phi} + \hat{z}\frac{\partial}{\partial z}\right) \cdot \left(\hat{r}\frac{\partial u}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial u}{\partial \phi} + \hat{z}\frac{\partial u}{\partial z}\right) \\
+&= \hat{r}\cdot\frac{\partial}{\partial r}\left[\hat{r}\frac{\partial u}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial u}{\partial \phi} + \hat{z}\frac{\partial u}{\partial z}\right]
++ \frac{\hat{\phi}}{r}\cdot\frac{\partial}{\partial \phi}\left[\hat{r}\frac{\partial u}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial u}{\partial \phi} + \hat{z}\frac{\partial u}{\partial z}\right] \\
+&\quad + \hat{z}\cdot\frac{\partial}{\partial z}\left[\hat{r}\frac{\partial u}{\partial r} + \frac{\hat{\phi}}{r}\frac{\partial u}{\partial \phi} + \hat{z}\frac{\partial u}{\partial z}\right].
+\end{align*}
+With the help of the unit-vector partial derivatives \eqref{vc:eq:unit-partials}, we expand each bracket:
+\begin{align*}
+\vec{\nabla}\cdot(\vec{\nabla} u)
+&= \hat{r}\cdot\left[\hat{r}\frac{\partial^2 u}{\partial r^2} - \frac{\hat{\phi}}{r^2}\frac{\partial u}{\partial \phi} + \frac{\hat{\phi}}{r}\frac{\partial^2 u}{\partial \phi\,\partial r} + \hat{z}\frac{\partial^2 u}{\partial z\,\partial r}\right] \\
+&\quad + \frac{\hat{\phi}}{r}\cdot\left[\hat{\phi}\frac{\partial u}{\partial r} + \hat{r}\frac{\partial^2 u}{\partial r\,\partial \phi} - \frac{\hat{r}}{r}\frac{\partial u}{\partial \phi} + \frac{\hat{\phi}}{r}\frac{\partial^2 u}{\partial \phi^2} + \hat{z}\frac{\partial^2 u}{\partial z\,\partial \phi}\right] \\
+&\quad + \hat{z}\cdot\left[\hat{r}\frac{\partial^2 u}{\partial r\,\partial z} + \frac{\hat{\phi}}{r}\frac{\partial^2 u}{\partial \phi\,\partial z} + \hat{z}\frac{\partial^2 u}{\partial z^2}\right] \\
+&= \frac{\partial^2 u}{\partial r^2} + \frac{1}{r}\frac{\partial u}{\partial r} + \frac{1}{r^2}\frac{\partial^2 u}{\partial \phi^2} + \frac{\partial^2 u}{\partial z^2}.
+\end{align*}
+Since $\frac{\partial^2 u}{\partial r^2} + \frac{1}{r}\frac{\partial u}{\partial r} = \frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial u}{\partial r}\right)$, the Laplacian operator in cylindrical coordinates is
+\begin{equation} \label{vc:eq:cyl-laplacian}
+\nabla^2 = \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2}{\partial \phi^2} + \frac{\partial^2}{\partial z^2}.
+\end{equation}
+
+% ============================================================================
+\section{The Del Operator in Cartesian Coordinates} \label{vc:sec:cart-del}
+% ============================================================================
+
+\begin{definition}[Cartesian Del Operator and Differential Operations] \label{vc:def:cart-del}
+In Cartesian coordinates $(x, y, z)$ with constant orthonormal basis $\{\hat{x}, \hat{y}, \hat{z}\}$, the \emph{del operator} is defined by
+\begin{equation} \label{vc:eq:cart-del}
+\vec{\nabla} = \frac{\partial}{\partial x}\hat{x} + \frac{\partial}{\partial y}\hat{y} + \frac{\partial}{\partial z}\hat{z}.
+\end{equation}
+For a differentiable scalar field $u(x, y, z)$ and a differentiable vector field $\vec{A} = A_x\hat{x} + A_y\hat{y} + A_z\hat{z}$:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Gradient:}
+  \begin{equation} \label{vc:eq:cart-grad}
+  \vec{\nabla} u = \frac{\partial u}{\partial x}\hat{x} + \frac{\partial u}{\partial y}\hat{y} + \frac{\partial u}{\partial z}\hat{z}.
+  \end{equation}
+  \item \textbf{Divergence:}
+  \begin{equation} \label{vc:eq:cart-div}
+  \operatorname{div}(\vec{A}) \equiv \vec{\nabla} \cdot \vec{A} = \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z}.
+  \end{equation}
+  \item \textbf{Curl:}
+  \begin{equation} \label{vc:eq:cart-curl}
+  \begin{aligned}
+  \operatorname{curl}(\vec{A}) \equiv \vec{\nabla} \times \vec{A}
+  &= \det\begin{bmatrix}
+  \hat{x} & \hat{y} & \hat{z} \\
+  \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\[6pt]
+  A_x & A_y & A_z
+  \end{bmatrix} \\
+  &= \hat{x}\left[\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right]
+  + \hat{y}\left[\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\right]
+  + \hat{z}\left[\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right].
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Laplacian:}
+  \begin{equation} \label{vc:eq:cart-laplacian}
+  \begin{aligned}
+  \nabla^2 u \equiv \vec{\nabla}\cdot(\vec{\nabla} u)
+  &= \left(\frac{\partial}{\partial x}\hat{x} + \frac{\partial}{\partial y}\hat{y} + \frac{\partial}{\partial z}\hat{z}\right)\cdot\left(\frac{\partial u}{\partial x}\hat{x} + \frac{\partial u}{\partial y}\hat{y} + \frac{\partial u}{\partial z}\hat{z}\right) \\
+  &= \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{definition}
+
+% ============================================================================
+\section{Vector Calculus Identities} \label{vc:sec:identities}
+% ============================================================================
+
+Throughout this section, let $a, b, f, u, G$ be sufficiently smooth scalar fields and $\vec{u}, \vec{v}$ be sufficiently smooth vector fields on an open subset of $\R^3$.
+
+\subsection{Gradient Identities} \label{vc:subsec:grad-id}
+
+\begin{proposition}[Identity 1: Gradient of a Product] \label{vc:prop:id1}
+\begin{equation} \label{vc:eq:id1}
+\vec{\nabla}(ab) = a\vec{\nabla} b + b\vec{\nabla} a.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expanding in Cartesian coordinates and applying the single-variable product rule to each component:
+\begin{align*}
+\vec{\nabla}(ab)
+&= \frac{\partial(ab)}{\partial x}\hat{x} + \frac{\partial(ab)}{\partial y}\hat{y} + \frac{\partial(ab)}{\partial z}\hat{z} \\
+&= \left(a\frac{\partial b}{\partial x} + b\frac{\partial a}{\partial x}\right)\hat{x}
+ + \left(a\frac{\partial b}{\partial y} + b\frac{\partial a}{\partial y}\right)\hat{y}
+ + \left(a\frac{\partial b}{\partial z} + b\frac{\partial a}{\partial z}\right)\hat{z} \\
+&= a\vec{\nabla} b + b\vec{\nabla} a. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Identity 2: Gradient of a Dot Product] \label{vc:prop:id2}
+\begin{equation} \label{vc:eq:id2}
+\vec{\nabla}(\vec{u}\cdot\vec{v}) = (\vec{u}\cdot\vec{\nabla})\vec{v} + (\vec{v}\cdot\vec{\nabla})\vec{u} + \vec{u}\times(\vec{\nabla}\times\vec{v}) + \vec{v}\times(\vec{\nabla}\times\vec{u}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We compare the $x$-components of both sides; the $y$- and $z$-components follow identically by cyclic permutation of $(x, y, z)$.
+
+On the left-hand side, the $x$-component is
+\begin{align*}
+\bigl[\vec{\nabla}(\vec{u}\cdot\vec{v})\bigr]_x
+&= \frac{\partial}{\partial x}(u_x v_x + u_y v_y + u_z v_z) \\
+&= u_x\frac{\partial v_x}{\partial x} + v_x\frac{\partial u_x}{\partial x} + u_y\frac{\partial v_y}{\partial x} + v_y\frac{\partial u_y}{\partial x} + u_z\frac{\partial v_z}{\partial x} + v_z\frac{\partial u_z}{\partial x}.
+\end{align*}
+On the right-hand side, we first expand $\vec{u}\times(\vec{\nabla}\times\vec{v})$ via the determinant:
+\begin{align*}
+\vec{u}\times(\vec{\nabla}\times\vec{v})
+&= \det\begin{bmatrix}
+\hat{x} & \hat{y} & \hat{z} \\
+u_x & u_y & u_z \\
+\dfrac{\partial v_z}{\partial y} - \dfrac{\partial v_y}{\partial z} & \dfrac{\partial v_x}{\partial z} - \dfrac{\partial v_z}{\partial x} & \dfrac{\partial v_y}{\partial x} - \dfrac{\partial v_x}{\partial y}
+\end{bmatrix} \\[4pt]
+&= \hat{x}\left[u_y\frac{\partial v_y}{\partial x} - u_y\frac{\partial v_x}{\partial y} - u_z\frac{\partial v_x}{\partial z} + u_z\frac{\partial v_z}{\partial x}\right] \\
+&\quad + \hat{y}\left[u_z\frac{\partial v_z}{\partial y} - u_z\frac{\partial v_y}{\partial z} - u_x\frac{\partial v_y}{\partial x} + u_x\frac{\partial v_x}{\partial y}\right] \\
+&\quad + \hat{z}\left[u_x\frac{\partial v_x}{\partial z} - u_x\frac{\partial v_z}{\partial x} - u_y\frac{\partial v_z}{\partial y} + u_y\frac{\partial v_y}{\partial z}\right].
+\end{align*}
+By symmetry (interchanging $\vec{u}$ and $\vec{v}$), the $x$-component of $\vec{u}\times(\vec{\nabla}\times\vec{v}) + \vec{v}\times(\vec{\nabla}\times\vec{u})$ is
+\[
+u_y\frac{\partial v_y}{\partial x} + u_z\frac{\partial v_z}{\partial x} + v_y\frac{\partial u_y}{\partial x} + v_z\frac{\partial u_z}{\partial x}
+- u_y\frac{\partial v_x}{\partial y} - u_z\frac{\partial v_x}{\partial z} - v_y\frac{\partial u_x}{\partial y} - v_z\frac{\partial u_x}{\partial z}.
+\]
+Meanwhile, the $x$-component of $(\vec{u}\cdot\vec{\nabla})\vec{v} + (\vec{v}\cdot\vec{\nabla})\vec{u}$ is
+\[
+u_x\frac{\partial v_x}{\partial x} + u_y\frac{\partial v_x}{\partial y} + u_z\frac{\partial v_x}{\partial z}
++ v_x\frac{\partial u_x}{\partial x} + v_y\frac{\partial u_x}{\partial y} + v_z\frac{\partial u_x}{\partial z}.
+\]
+Summing these two expressions, the four cross-derivative terms cancel in pairs, yielding
+\[
+u_x\frac{\partial v_x}{\partial x} + v_x\frac{\partial u_x}{\partial x} + u_y\frac{\partial v_y}{\partial x} + v_y\frac{\partial u_y}{\partial x} + u_z\frac{\partial v_z}{\partial x} + v_z\frac{\partial u_z}{\partial x}
+= \frac{\partial}{\partial x}(u_x v_x + u_y v_y + u_z v_z).
+\]
+Thus the $x$-components agree, and by cyclic symmetry $\mathrm{LHS} = \mathrm{RHS}$.
+\end{proof}
+
+\subsection{Divergence Identities} \label{vc:subsec:div-id}
+
+\begin{proposition}[Identity 3: Divergence of a Scalar-Vector Product] \label{vc:prop:id3}
+\begin{equation} \label{vc:eq:id3}
+\vec{\nabla}\cdot(f\vec{v}) = f(\vec{\nabla}\cdot\vec{v}) + \vec{v}\cdot(\vec{\nabla} f).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Applying the product rule to each Cartesian component:
+\begin{align*}
+\vec{\nabla}\cdot(f\vec{v})
+&= \frac{\partial(f v_x)}{\partial x} + \frac{\partial(f v_y)}{\partial y} + \frac{\partial(f v_z)}{\partial z} \\
+&= f\left(\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}\right) + v_x\frac{\partial f}{\partial x} + v_y\frac{\partial f}{\partial y} + v_z\frac{\partial f}{\partial z} \\
+&= f(\vec{\nabla}\cdot\vec{v}) + \vec{v}\cdot(\vec{\nabla} f). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Identity 4: Divergence of a Cross Product] \label{vc:prop:id4}
+\begin{equation} \label{vc:eq:id4}
+\vec{\nabla}\cdot(\vec{u}\times\vec{v}) = \vec{v}\cdot(\vec{\nabla}\times\vec{u}) - \vec{u}\cdot(\vec{\nabla}\times\vec{v}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First expand the cross product:
+\[
+\vec{u}\times\vec{v}
+= \det\begin{bmatrix}
+\hat{x} & \hat{y} & \hat{z} \\
+u_x & u_y & u_z \\
+v_x & v_y & v_z
+\end{bmatrix}
+= (u_y v_z - u_z v_y)\hat{x} + (u_z v_x - u_x v_z)\hat{y} + (u_x v_y - u_y v_x)\hat{z}.
+\]
+Hence the left-hand side is
+\[
+\vec{\nabla}\cdot(\vec{u}\times\vec{v})
+= \frac{\partial}{\partial x}(u_y v_z - u_z v_y) + \frac{\partial}{\partial y}(u_z v_x - u_x v_z) + \frac{\partial}{\partial z}(u_x v_y - u_y v_x).
+\]
+Expanding the right-hand side directly:
+\begin{align*}
+\mathrm{RHS}
+&= v_x\left(\frac{\partial u_z}{\partial y} - \frac{\partial u_y}{\partial z}\right)
+ + v_y\left(\frac{\partial u_x}{\partial z} - \frac{\partial u_z}{\partial x}\right)
+ + v_z\left(\frac{\partial u_y}{\partial x} - \frac{\partial u_x}{\partial y}\right) \\
+&\quad - u_x\left(\frac{\partial v_z}{\partial y} - \frac{\partial v_y}{\partial z}\right)
+ - u_y\left(\frac{\partial v_x}{\partial z} - \frac{\partial v_z}{\partial x}\right)
+ - u_z\left(\frac{\partial v_y}{\partial x} - \frac{\partial v_x}{\partial y}\right) \\
+&= \left(u_y\frac{\partial v_z}{\partial x} + v_z\frac{\partial u_y}{\partial x} - u_z\frac{\partial v_y}{\partial x} - v_y\frac{\partial u_z}{\partial x}\right) \\
+&\quad + \left(u_z\frac{\partial v_x}{\partial y} + v_x\frac{\partial u_z}{\partial y} - u_x\frac{\partial v_z}{\partial y} - v_z\frac{\partial u_x}{\partial y}\right) \\
+&\quad + \left(u_x\frac{\partial v_y}{\partial z} + v_y\frac{\partial u_x}{\partial z} - u_y\frac{\partial v_x}{\partial z} - v_x\frac{\partial u_y}{\partial z}\right) \\
+&= \frac{\partial}{\partial x}(u_y v_z - u_z v_y) + \frac{\partial}{\partial y}(u_z v_x - u_x v_z) + \frac{\partial}{\partial z}(u_x v_y - u_y v_x)
+= \mathrm{LHS}. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Curl Identities and the Curl of a Curl} \label{vc:subsec:curl-id}
+
+\begin{proposition}[Identity 5: Curl of a Scalar-Vector Product] \label{vc:prop:id5}
+\begin{equation} \label{vc:eq:id5}
+\vec{\nabla}\times(f\vec{v}) = (\vec{\nabla} f)\times\vec{v} + f(\vec{\nabla}\times\vec{v}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For the $x$-component, applying the product rule gives
+\begin{align*}
+\bigl[\vec{\nabla}\times(f\vec{v})\bigr]_x
+&= \frac{\partial(f v_z)}{\partial y} - \frac{\partial(f v_y)}{\partial z}
+= \left(\frac{\partial f}{\partial y}v_z - \frac{\partial f}{\partial z}v_y\right) + f\left(\frac{\partial v_z}{\partial y} - \frac{\partial v_y}{\partial z}\right) \\
+&= \bigl[(\vec{\nabla} f)\times\vec{v}\bigr]_x + f(\vec{\nabla}\times\vec{v})_x.
+\end{align*}
+The $y$- and $z$-components follow identically by cyclic permutation of $(x, y, z)$.
+\end{proof}
+
+\begin{proposition}[Identity 6: Curl of a Cross Product] \label{vc:prop:id6}
+\begin{equation} \label{vc:eq:id6}
+\vec{\nabla}\times(\vec{u}\times\vec{v}) = \vec{u}(\vec{\nabla}\cdot\vec{v}) - \vec{v}(\vec{\nabla}\cdot\vec{u}) + (\vec{v}\cdot\vec{\nabla})\vec{u} - (\vec{u}\cdot\vec{\nabla})\vec{v}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expanding the $x$-component of the left-hand side via the product rule:
+\begin{align*}
+\bigl[\vec{\nabla}\times(\vec{u}\times\vec{v})\bigr]_x
+&= \frac{\partial}{\partial y}(u_x v_y - u_y v_x) - \frac{\partial}{\partial z}(u_z v_x - u_x v_z) \\
+&= u_x\frac{\partial v_y}{\partial y} + v_y\frac{\partial u_x}{\partial y} - u_y\frac{\partial v_x}{\partial y} - v_x\frac{\partial u_y}{\partial y} \\
+&\quad - u_z\frac{\partial v_x}{\partial z} - v_x\frac{\partial u_z}{\partial z} + u_x\frac{\partial v_z}{\partial z} + v_z\frac{\partial u_x}{\partial z}.
+\end{align*}
+Adding and subtracting both $u_x\frac{\partial v_x}{\partial x}$ and $v_x\frac{\partial u_x}{\partial x}$ allows us to regroup into four terms:
+\begin{align*}
+\bigl[\vec{\nabla}\times(\vec{u}\times\vec{v})\bigr]_x
+&= u_x\left(\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}\right)
+ - v_x\left(\frac{\partial u_x}{\partial x} + \frac{\partial u_y}{\partial y} + \frac{\partial u_z}{\partial z}\right) \\
+&\quad + \left(v_x\frac{\partial u_x}{\partial x} + v_y\frac{\partial u_x}{\partial y} + v_z\frac{\partial u_x}{\partial z}\right) \\
+&\quad - \left(u_x\frac{\partial v_x}{\partial x} + u_y\frac{\partial v_x}{\partial y} + u_z\frac{\partial v_x}{\partial z}\right) \\
+&= u_x(\vec{\nabla}\cdot\vec{v}) - v_x(\vec{\nabla}\cdot\vec{u}) + \bigl[(\vec{v}\cdot\vec{\nabla})\vec{u}\bigr]_x - \bigl[(\vec{u}\cdot\vec{\nabla})\vec{v}\bigr]_x.
+\end{align*}
+By cyclic symmetry of $(x, y, z)$, the $y$- and $z$-components match as well.
+\end{proof}
+
+\begin{corollary}[Curl of a Curl] \label{vc:cor:curl-of-curl}
+For any twice-differentiable vector field $\vec{v}$,
+\begin{equation} \label{vc:eq:curl-of-curl}
+\vec{\nabla}\times(\vec{\nabla}\times\vec{v}) = \vec{\nabla}(\vec{\nabla}\cdot\vec{v}) - \nabla^2\vec{v}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Formally replacing $\vec{u}$ by $\vec{\nabla}$ in Identity~6 \eqref{vc:eq:id6} gives the mnemonic
+\[
+\vec{\nabla}\times(\vec{\nabla}\times\vec{v})
+= \vec{\nabla}(\vec{\nabla}\cdot\vec{v}) - \vec{v}(\vec{\nabla}\cdot\vec{\nabla}) + (\vec{v}\cdot\vec{\nabla})\vec{\nabla} - (\vec{\nabla}\cdot\vec{\nabla})\vec{v},
+\]
+in which the two middle terms formally cancel, leaving $\vec{\nabla}(\vec{\nabla}\cdot\vec{v}) - \nabla^2\vec{v}$.
+
+To verify \eqref{vc:eq:curl-of-curl} rigorously in Cartesian coordinates (where $\vec{\nabla}$ acts to the right), compute the $x$-component directly and add and subtract $\frac{\partial^2 v_x}{\partial x^2}$:
+\begin{align*}
+\bigl[\vec{\nabla}\times(\vec{\nabla}\times\vec{v})\bigr]_x
+&= \frac{\partial}{\partial y}\left(\frac{\partial v_y}{\partial x} - \frac{\partial v_x}{\partial y}\right)
+ - \frac{\partial}{\partial z}\left(\frac{\partial v_x}{\partial z} - \frac{\partial v_z}{\partial x}\right) \\
+&= \frac{\partial}{\partial x}\left(\frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}\right)
+ - \left(\frac{\partial^2 v_x}{\partial x^2} + \frac{\partial^2 v_x}{\partial y^2} + \frac{\partial^2 v_x}{\partial z^2}\right) \\
+&= \bigl[\vec{\nabla}(\vec{\nabla}\cdot\vec{v}) - \nabla^2\vec{v}\bigr]_x,
+\end{align*}
+where we used equality of mixed partial derivatives. Cyclic permutation of $(x, y, z)$ completes the proof.
+\end{proof}
+
+% ============================================================================
+\section{An Interesting Del Identity (Green's Second Identity Integrand)} \label{vc:sec:greens-integrand}
+% ============================================================================
+
+Combining the divergence product rule (Identity~3, \eqref{vc:eq:id3}) with the definition of the Laplacian $\nabla^2 u = \vec{\nabla}\cdot(\vec{\nabla} u)$ yields a symmetric differential identity central to potential theory and partial differential equations.
+
+\begin{proposition}[Pointwise Form of Green's Second Identity] \label{vc:prop:greens-integrand}
+For any two twice-differentiable scalar fields $u$ and $G$,
+\begin{equation} \label{vc:eq:greens-integrand}
+\vec{\nabla}\cdot(u\vec{\nabla} G - G\vec{\nabla} u) = u\nabla^2 G - G\nabla^2 u.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Using linearity of the divergence and applying Identity~3 \eqref{vc:eq:id3} to each term:
+\begin{align*}
+\vec{\nabla}\cdot(u\vec{\nabla} G - G\vec{\nabla} u)
+&= \vec{\nabla}\cdot(u\vec{\nabla} G) - \vec{\nabla}\cdot(G\vec{\nabla} u) \\
+&= u\bigl(\vec{\nabla}\cdot(\vec{\nabla} G)\bigr) + (\vec{\nabla} G)\cdot(\vec{\nabla} u)
+ - G\bigl(\vec{\nabla}\cdot(\vec{\nabla} u)\bigr) - (\vec{\nabla} u)\cdot(\vec{\nabla} G) \\
+&= u\nabla^2 G - G\nabla^2 u,
+\end{align*}
+since the dot product is commutative so $(\vec{\nabla} G)\cdot(\vec{\nabla} u) - (\vec{\nabla} u)\cdot(\vec{\nabla} G) = 0$.
+\end{proof}
+
+\begin{remark}[Connection to Green's Second Identity] \label{vc:rem:greens-second}
+Integrating \eqref{vc:eq:greens-integrand} over a bounded region $\Omega \subset \R^3$ with piecewise-smooth boundary $\partial\Omega$ and outward unit normal $\hat{n}$, and applying the divergence theorem, immediately recovers Green's second identity:
+\[
+\iiint_\Omega \bigl(u\nabla^2 G - G\nabla^2 u\bigr)\dd V
+= \iint_{\partial\Omega} \bigl(u\vec{\nabla} G - G\vec{\nabla} u\bigr)\cdot\hat{n}\dd S.
+\]
+\end{remark}
+
+\end{document}

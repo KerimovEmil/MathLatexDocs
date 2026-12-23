@@ -1,0 +1,561 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{Series Convergence Tests and the Generalized Binomial Series}\\[4pt]\large Harmonic Series, Condensation Tests, Ratio and Raabe's Tests, and Binomial Expansions}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\subfiletoc
+
+% ====================================================================
+\section{Divergence of the Harmonic Series}\label{sct:sec:harmonic}
+% ====================================================================
+
+Let $H_n = \sum_{k=1}^{n} \frac{1}{k}$ denote the $n$-th harmonic number. We record six elementary proofs of the divergence of the harmonic series $\sum_{k=1}^{\infty} \frac{1}{k}$ (Proofs 1--3 are the classical grouping, integral, and logarithmic proofs; Proofs 4--6 follow the screenshot notes from Honsberger and Kifowit--Stamps).
+
+\begin{theorem}[Divergence of the Harmonic Series]\label{sct:thm:harmonic-divergence}
+The harmonic series $\sum_{k=1}^{\infty} \frac{1}{k}$ diverges, i.e., $\lim_{n \to \infty} H_n = \infty$.
+\end{theorem}
+
+\subsection{Proof 1 (Nicole Oresme's Dyadic Grouping)}\label{sct:subsec:harmonic-proof1}
+
+\begin{proof}[Proof 1]
+Group the terms of the harmonic series in blocks whose lengths are successive powers of $2$:
+\begin{align*}
+  \sum_{k=1}^{\infty} \frac{1}{k}
+  &= 1 + \frac{1}{2} + \left(\frac{1}{3} + \frac{1}{4}\right) + \left(\frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8}\right) + \cdots \\
+  &\ge 1 + \frac{1}{2} + \left(\frac{1}{4} + \frac{1}{4}\right) + \left(\frac{1}{8} + \frac{1}{8} + \frac{1}{8} + \frac{1}{8}\right) + \cdots \\
+  &= 1 + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} + \cdots.
+\end{align*}
+More precisely, for every integer $m \ge 1$, the partial sum $H_{2^m}$ satisfies $H_{2^m} \ge 1 + \frac{m}{2}$, which grows without bound as $m \to \infty$. Hence the harmonic series diverges.
+\end{proof}
+
+\subsection{Proof 2 (Integral Test Comparison)}\label{sct:subsec:harmonic-proof2}
+
+\begin{proof}[Proof 2]
+Since $f(x) = \frac{1}{x}$ is positive and strictly decreasing on $[1, \infty)$, on each unit interval $[k, k+1]$ we have $\frac{1}{k} > \frac{1}{x}$ for all $x \in (k, k+1]$, and therefore
+\[
+  \frac{1}{k} = \int_{k}^{k+1} \frac{1}{k}\dd x > \int_{k}^{k+1} \frac{1}{x}\dd x.
+\]
+Summing from $k = 1$ to $n$ gives
+\[
+  H_n = \sum_{k=1}^{n} \frac{1}{k} > \sum_{k=1}^{n} \int_{k}^{k+1} \frac{1}{x}\dd x = \int_{1}^{n+1} \frac{1}{x}\dd x = \ln(n+1).
+\]
+Since $\lim_{n \to \infty} \ln(n+1) = \infty$, it follows that $\lim_{n \to \infty} H_n = \infty$.
+\end{proof}
+
+\subsection{Proof 3 (Logarithmic Telescoping Inequality)}\label{sct:subsec:harmonic-proof3}
+
+\begin{proof}[Proof 3]
+Using the elementary inequality $\ln(1 + x) \le x$ for all $x > -1$ (equivalent to $e^x \ge 1 + x$), setting $x = \frac{1}{k}$ yields
+\[
+  \frac{1}{k} \ge \ln\!\left(1 + \frac{1}{k}\right) = \ln\!\left(\frac{k+1}{k}\right) = \ln(k+1) - \ln(k).
+\]
+Summing from $k = 1$ to $n$, the right-hand side telescopes:
+\[
+  H_n = \sum_{k=1}^{n} \frac{1}{k} \ge \sum_{k=1}^{n} \bigl(\ln(k+1) - \ln(k)\bigr) = \ln(n+1) - \ln(1) = \ln(n+1).
+\]
+Since $\ln(n+1) \to \infty$ as $n \to \infty$, the harmonic series diverges.
+\end{proof}
+
+\subsection{Proof 4 (via the Monotone Sequence \texorpdfstring{$S_n = H_{2n} - H_n$}{Sn = H2n - Hn})}\label{sct:subsec:harmonic-proof4}
+
+\begin{proof}[Proof 4]
+For each $n \ge 1$, define
+\[
+  S_n = H_{2n} - H_n = \sum_{k=n+1}^{2n} \frac{1}{k}.
+\]
+Since
+\[
+  S_{n+1} - S_n = \frac{1}{2n+1} + \frac{1}{2n+2} - \frac{1}{n+1} = \frac{1}{2n+1} - \frac{1}{2n+2} > 0,
+\]
+the sequence $\{S_n\}$ is strictly increasing. Also,
+\[
+  \frac{1}{2} = S_1 \le S_n = \sum_{k=n+1}^{2n} \frac{1}{k} \le \sum_{k=n+1}^{2n} \frac{1}{n+1} = \frac{n}{n+1} < 1,
+\]
+and therefore the sequence $\{S_n\}$ is positive and bounded above. By the Monotone Convergence Theorem (\cref{sct:thm:mct}), $\{S_n\}$ converges to a positive limit $L \in [1/2, 1]$. Since $S_n = H_{2n} - H_n$, if $\{H_n\}$ converged to a finite limit $H$, then we would have $\lim_{n\to\infty} S_n = H - H = 0$, a contradiction. Thus $\{H_n\}$ must diverge.
+\end{proof}
+
+\begin{remark}\label{sct:rem:harmonic-cauchy}
+Notice that the lower bound $S_n = H_{2n} - H_n \ge \frac{1}{2}$ is already enough to show that the sequence of partial sums $\{H_n\}$ is not a Cauchy sequence, and is therefore divergent.
+\end{remark}
+
+\subsection{Proof 5 (Honsberger, 1976, p.~178)}\label{sct:subsec:harmonic-proof5}
+
+In addition to the familiar law of exponents, this proof makes use of the inequality $e^x > 1 + x$, which holds for every nonzero $x \in \R$.
+
+\begin{proof}[Proof 5]
+Consider the sequence $\{e^{H_n}\}_{n=1}^{\infty}$. Applying $e^x > 1 + x$ to each term $x = 1/k$ yields
+\begin{align*}
+  e^{H_n}
+  &= \exp\!\left(1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \cdots + \frac{1}{n}\right) \\
+  &= e^1 \cdot e^{1/2} \cdot e^{1/3} \cdot e^{1/4} \cdots e^{1/n} \\
+  &> (1 + 1) \cdot \left(1 + \frac{1}{2}\right) \cdot \left(1 + \frac{1}{3}\right) \cdot \left(1 + \frac{1}{4}\right) \cdots \left(1 + \frac{1}{n}\right) \\
+  &= \left(\frac{2}{1}\right) \cdot \left(\frac{3}{2}\right) \cdot \left(\frac{4}{3}\right) \cdot \left(\frac{5}{4}\right) \cdots \left(\frac{n+1}{n}\right) \\
+  &= n + 1.
+\end{align*}
+Since $\{e^{H_n}\}$ is unbounded, $\{H_n\}$ is unbounded, and hence the harmonic series diverges.
+\end{proof}
+
+\subsection{Proof 6 (Leonard Gillman; Honsberger, 1976, p.~102)}\label{sct:subsec:harmonic-proof6}
+
+\begin{proof}[Proof 6]
+Suppose that the harmonic series converges with sum $S$. Grouping consecutive pairs of terms, we have
+\begin{align*}
+  S
+  &= \left(1 + \frac{1}{2}\right) + \left(\frac{1}{3} + \frac{1}{4}\right) + \left(\frac{1}{5} + \frac{1}{6}\right) + \cdots \\
+  &> \left(\frac{1}{2} + \frac{1}{2}\right) + \left(\frac{1}{4} + \frac{1}{4}\right) + \left(\frac{1}{6} + \frac{1}{6}\right) + \cdots \\
+  &= 1 + \frac{1}{2} + \frac{1}{3} + \cdots = S,
+\end{align*}
+which gives the contradiction $S > S$. Therefore, the harmonic series diverges.
+\end{proof}
+
+% ====================================================================
+\section{Definition and Limit Characterization of \texorpdfstring{$e$}{e} and \texorpdfstring{$e^x$}{e\textasciicircum x}}\label{sct:sec:exponential}
+% ====================================================================
+
+\subsection{What is \texorpdfstring{$e$}{e}?}\label{sct:subsec:what-is-e}
+
+Consider an exponential function $y = a^x$ ($a > 0$). Differentiating from first principles gives
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = \lim_{h \to 0} \frac{a^{x+h} - a^x}{h} = a^x \lim_{h \to 0} \frac{a^h - 1}{h}.
+\]
+
+\begin{definition}[The Number $e$]\label{sct:def:e}
+We define $e$ as the unique positive constant such that
+\[
+  \lim_{h \to 0} \frac{e^h - 1}{h} = 1,
+\]
+which equivalently characterizes $e^x$ by the differential equation
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}(e^x) = e^x, \qquad e^0 = 1.
+\]
+\end{definition}
+
+Because $f(x) = e^x$ satisfies $f(0) = f'(0) = f''(0) = \dots = f^{(n)}(0) = 1$ for all $n \ge 0$, its Maclaurin (Taylor) series is
+\begin{equation}\label{sct:eq:exp-taylor}
+  e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots = \sum_{k=0}^{\infty} \frac{x^k}{k!}.
+\end{equation}
+
+\subsection{Limit Characterization of \texorpdfstring{$e^x$}{e\textasciicircum x}}\label{sct:subsec:exp-limit}
+
+\begin{proposition}[Limit Formula for $e^x$]\label{sct:prop:exp-limit}
+For every $x \in \R$,
+\[
+  \lim_{n \to \infty} \left(1 + \frac{x}{n}\right)^n = e^x.
+\]
+\end{proposition}
+
+\begin{proof}
+Recall the binomial expansion of $(a + b)^n$:
+\[
+  (a + b)^n = \binom{n}{0} a^n b^0 + \binom{n}{1} a^{n-1} b^1 + \binom{n}{2} a^{n-2} b^2 + \cdots + \binom{n}{n} a^0 b^n.
+\]
+Substituting $a = 1$ and $b = x/n$ gives
+\begin{align*}
+  \left(1 + \frac{x}{n}\right)^n
+  &= \binom{n}{0} + \binom{n}{1}\frac{x}{n} + \binom{n}{2}\left(\frac{x}{n}\right)^2 + \cdots + \binom{n}{n}\left(\frac{x}{n}\right)^n \\
+  &= 1 + x\left(\frac{n}{n}\right) + \frac{x^2}{2!}\left(\frac{n(n-1)}{n^2}\right) + \frac{x^3}{3!}\left(\frac{n(n-1)(n-2)}{n^3}\right) + \cdots.
+\end{align*}
+For each fixed $k \ge 0$, the coefficient factor $\frac{n(n-1)\cdots(n-k+1)}{n^k} = \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right)$ satisfies $0 \le \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right) \le 1$ and converges to $1$ as $n \to \infty$. Taking $\lim_{n \to \infty}$ term by term (justified by domination by the convergent series $\sum_{k=0}^{\infty} \frac{|x|^k}{k!}$), we obtain
+\[
+  \lim_{n \to \infty} \left(1 + \frac{x}{n}\right)^n = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots = e^x. \qedhere
+\]
+\end{proof}
+
+% ====================================================================
+\section{The Monotone Convergence Theorem}\label{sct:sec:mct}
+% ====================================================================
+
+Recall the \extref{ra:sec:completeness}{Least Upper Bound Principle} (completeness axiom) for $\R$: if a nonempty set $S \subseteq \R$ is bounded from above, then $\sup S$ exists in $\R$. Since $\inf(S) = -\sup(-S)$, it follows that $\inf S$ exists in $\R$ whenever $S$ is nonempty and bounded from below.
+
+\begin{theorem}[Monotone Convergence Theorem]\label{sct:thm:mct}
+If a monotone sequence $\{x_n\}_{n=1}^{\infty}$ of real numbers is bounded, then it converges. Specifically:
+\begin{itemize}
+  \item if $\{x_n\}$ is nondecreasing and bounded above, then $\lim_{n \to \infty} x_n = \sup\{x_n : n \ge 1\}$;
+  \item if $\{x_n\}$ is nonincreasing and bounded below, then $\lim_{n \to \infty} x_n = \inf\{x_n : n \ge 1\}$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Suppose $\{x_n\}$ is nondecreasing and bounded above. Let
+\[
+  L = \sup\{x_1, x_2, \dots\},
+\]
+which exists in $\R$ by the Least Upper Bound Principle.
+\begin{itemize}
+  \item Since $L$ is an upper bound of $\{x_n\}$, we have $x_n \le L$ for all $n \ge 1$.
+  \item Since $L$ is the \emph{least} upper bound, for every $\varepsilon > 0$ there exists an index $N$ such that $x_N > L - \varepsilon$.
+\end{itemize}
+By the monotone (nondecreasing) nature of $\{x_n\}$, for all $n \ge N$ we have $x_n \ge x_N > L - \varepsilon$. Combining this with $x_n \le L$ gives
+\[
+  L - \varepsilon < x_n \le L \implies |x_n - L| < \varepsilon \qquad \text{for all } n \ge N.
+\]
+Hence $\lim_{n \to \infty} x_n = L$.
+
+If $\{x_n\}$ is nonincreasing and bounded below, then $\{-x_n\}$ is nondecreasing and bounded above, so $\{-x_n\}$ converges to $\sup\{-x_n\} = -\inf\{x_n\}$, and thus $\{x_n\}$ converges to $\inf\{x_n\}$.
+\end{proof}
+
+% ====================================================================
+\section{Condensation Tests for Series}\label{sct:sec:condensation}
+% ====================================================================
+
+\subsection{The Cauchy Condensation Test}\label{sct:subsec:cauchy-condensation}
+
+\begin{theorem}[Cauchy Condensation Test]\label{sct:thm:cauchy-condensation}
+Assume that $a_n \ge a_{n+1} \ge 0$ for all $n \ge 1$. Then
+\[
+  \sum_{n=1}^{\infty} a_n < \infty \iff \sum_{n=1}^{\infty} 2^n a_{2^n} < \infty.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{Proof of $(\Rightarrow)$:} Assume $\sum_{n=1}^{\infty} a_n < \infty$. Grouping the terms into dyadic blocks gives
+\[
+  a_1 + a_2 + (a_3 + a_4) + (a_5 + a_6 + a_7 + a_8) + (a_9 + \cdots + a_{16}) + \cdots < \infty.
+\]
+Since $a_{n+1} \le a_n$, replacing each term in a block by the last term of that block can only decrease the sum:
+\begin{align*}
+  a_1 + a_2 + (a_4 + a_4) + (a_8 + a_8 + a_8 + a_8) + 8 a_{16} + \cdots &< \infty \\
+  \implies a_1 + a_2 + 2 a_4 + 4 a_8 + 8 a_{16} + 16 a_{32} + \cdots &< \infty.
+\end{align*}
+Doubling each term in a convergent series still yields a convergent series:
+\begin{align*}
+  2 a_1 + 2 a_2 + 4 a_4 + 8 a_8 + 16 a_{16} + \cdots &< \infty \\
+  \implies 2 a_1 + \sum_{n=1}^{\infty} 2^n a_{2^n} &< \infty \\
+  \implies \sum_{n=1}^{\infty} 2^n a_{2^n} &< \infty.
+\end{align*}
+
+\textbf{Proof of $(\Leftarrow)$:} We prove the contrapositive:
+\[
+  \sum_{n=1}^{\infty} a_n = \infty \implies \sum_{n=1}^{\infty} 2^n a_{2^n} = \infty.
+\]
+(Indeed, as summarized in the truth table below, $P \Rightarrow Q$ and $\neg Q \Rightarrow \neg P$ are logically equivalent.)
+
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$P$ & $Q$ & $\neg Q$ & $\neg P$ & $P \Rightarrow Q$ & $\neg Q \Rightarrow \neg P$ \\
+\midrule
+T & T & F & F & T & T \\
+T & F & T & F & F & F \\
+F & T & F & T & T & T \\
+F & F & T & T & T & T \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Assume $\sum_{n=1}^{\infty} a_n = \infty$. Grouping terms as
+\[
+  a_1 + (a_2 + a_3) + (a_4 + a_5 + a_6 + a_7) + \cdots = \infty
+\]
+and using $a_n \ge a_{n+1}$ to replace each term in a block by the first term of that block, we get
+\begin{align*}
+  a_1 + (a_2 + a_2) + (a_4 + a_4 + a_4 + a_4) + \cdots &= \infty \\
+  \implies a_1 + 2 a_2 + 4 a_4 + \cdots &= \infty \\
+  \implies a_1 + \sum_{n=1}^{\infty} 2^n a_{2^n} &= \infty \\
+  \implies \sum_{n=1}^{\infty} 2^n a_{2^n} &= \infty.
+\end{align*}
+Combining both directions completes the proof.
+\end{proof}
+
+\subsection{Applications of the Cauchy Condensation Test}\label{sct:subsec:cauchy-examples}
+
+\begin{example}[Convergence of $p$-Series]\label{sct:ex:p-series}
+Consider $\sum_{n=1}^{\infty} \frac{1}{n^p}$. If $p \le 0$, the terms do not tend to $0$, so the series diverges. For $p > 0$, the terms $a_n = 1/n^p$ satisfy $a_n \ge a_{n+1} \ge 0$, and \cref{sct:thm:cauchy-condensation} compares $\sum_{n=1}^{\infty} \frac{1}{n^p}$ with
+\[
+  \sum_{n=1}^{\infty} 2^n \cdot \frac{1}{2^{np}} = \sum_{n=1}^{\infty} 2^{n(1-p)},
+\]
+which is a geometric series with common ratio $r = 2^{1-p}$. Therefore:
+\begin{itemize}
+  \item if $p > 1$, then $r = 2^{1-p} < 1$, so $\sum_{n=1}^{\infty} \frac{1}{n^p}$ converges;
+  \item if $p \le 1$, then $r = 2^{1-p} \ge 1$, so $\sum_{n=1}^{\infty} \frac{1}{n^p}$ diverges.
+\end{itemize}
+\end{example}
+
+\begin{example}[Bertrand / Logarithmic $p$-Series]\label{sct:ex:bertrand-series}
+Consider $\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^p}$. For $p \ge 0$, the terms $a_n = \frac{1}{n(\ln n)^p}$ are positive and decreasing for $n \ge 2$ (and for $p < 0$, $\frac{1}{n(\ln n)^p} \ge \frac{1}{n}$ for $n \ge 3$, so the series diverges by comparison with the harmonic series). Applying \cref{sct:thm:cauchy-condensation} gives
+\[
+  \sum_{n=2}^{\infty} 2^n \cdot \frac{1}{2^n (n \ln 2)^p} = \frac{1}{(\ln 2)^p} \sum_{n=2}^{\infty} \frac{1}{n^p}.
+\]
+By \cref{sct:ex:p-series}:
+\begin{itemize}
+  \item if $p > 1$, then $\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^p}$ converges;
+  \item if $p \le 1$, then $\sum_{n=2}^{\infty} \frac{1}{n(\ln n)^p}$ diverges.
+\end{itemize}
+\end{example}
+
+\subsection{Schl\"omilch's Condensation Test}\label{sct:subsec:schlomilch}
+
+\begin{theorem}[Schl\"omilch's Condensation Test]\label{sct:thm:schlomilch-condensation}
+Let $\{s(k)\}_{k=1}^{\infty}$ be a strictly increasing sequence of positive integers,
+\[
+  0 < s(1) < s(2) < s(3) < \cdots,
+\]
+and set $\Delta s(k) \coloneqq s(k+1) - s(k)$. Suppose there exists a constant $C > 0$ such that
+\[
+  \frac{\Delta s(k+1)}{\Delta s(k)} \le C \qquad \text{for all } k \ge 1
+\]
+(i.e., $s(k)$ does not increase ``too fast''). If $a_n \ge a_{n+1} \ge 0$ for all $n \ge s(1)$, then
+\[
+  \sum_{n=s(1)}^{\infty} a_n < \infty \iff \sum_{k=1}^{\infty} a_{s(k)}\, \Delta s(k) < \infty.
+\]
+\end{theorem}
+
+\begin{proof}
+For each $k \ge 1$, since $s(k+1) > s(k)$ and $a_{n+1} \le a_n$, we have $a_{s(k)} \ge a_{s(k)+1} \ge \cdots \ge a_{s(k+1)-1} \ge a_{s(k+1)}$. Because the block $a_{s(k)} + \cdots + a_{s(k+1)-1}$ contains exactly $\Delta s(k) = s(k+1) - s(k)$ terms (for instance, when $\Delta s(k) = 3$, so $s(k+1) = s(k) + 3$, we have $3 a_{s(k+1)} \le a_{s(k)} + a_{s(k)+1} + a_{s(k)+2} \le 3 a_{s(k)}$), we obtain
+\[
+  a_{s(k+1)}\, \Delta s(k) \le a_{s(k)} + a_{s(k)+1} + \cdots + a_{s(k+1)-1} \le a_{s(k)}\, \Delta s(k).
+\]
+Using the growth bound $\frac{\Delta s(k+1)}{\Delta s(k)} \le C$, or equivalently $\Delta s(k) \ge \frac{1}{C} \Delta s(k+1)$ for all $k \ge 1$, this yields
+\[
+  \frac{1}{C} \Delta s(k+1)\, a_{s(k+1)} \le a_{s(k)} + \cdots + a_{s(k+1)-1} \le a_{s(k)}\, \Delta s(k).
+\]
+Summing over all $k \ge 1$, we get
+\[
+  \frac{1}{C} \sum_{k=1}^{\infty} \Delta s(k+1)\, a_{s(k+1)} \le \sum_{k=1}^{\infty} \bigl(a_{s(k)} + \cdots + a_{s(k+1)-1}\bigr) \le \sum_{k=1}^{\infty} a_{s(k)}\, \Delta s(k),
+\]
+which simplifies to
+\[
+  \frac{1}{C} \sum_{k=2}^{\infty} \Delta s(k)\, a_{s(k)} \le \sum_{n=s(1)}^{\infty} a_n \le \sum_{k=1}^{\infty} a_{s(k)}\, \Delta s(k).
+\]
+Since the left- and right-hand series differ only by a constant factor $1/C$ and the single term $a_{s(1)} \Delta s(1)$, it follows that
+\[
+  \sum_{n=s(1)}^{\infty} a_n < \infty \iff \sum_{k=1}^{\infty} a_{s(k)}\, \Delta s(k) < \infty. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Recovering Cauchy's Condensation Test]\label{sct:rem:schlomilch-to-cauchy}
+Choosing $s(k) = 2^{k-1}$ gives $s(1) = 1$,
+\[
+  \Delta s(k) = 2^{(k-1)+1} - 2^{k-1} = 2^{k-1}(2 - 1) = 2^{k-1},
+\]
+and $\frac{\Delta s(k+1)}{\Delta s(k)} = 2 \in \R$. Thus \cref{sct:thm:cauchy-condensation} is obtained directly as a special case of \cref{sct:thm:schlomilch-condensation}.
+\end{remark}
+
+% ====================================================================
+\section{The Ratio Test and Raabe's Test}\label{sct:sec:ratio-raabe}
+% ====================================================================
+
+\subsection{The Ratio Test}\label{sct:subsec:ratio-test}
+
+\begin{theorem}[Ratio Test]\label{sct:thm:ratio-test}
+Let $\sum_{n=1}^{\infty} a_n$ be a series with $a_n \neq 0$ for all sufficiently large $n$, and suppose the limit
+\[
+  L = \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|
+\]
+exists in $[0, \infty]$.
+\begin{enumerate}
+  \item If $L < 1$, then $\sum_{n=1}^{\infty} a_n$ converges absolutely.
+  \item If $L > 1$, then $\sum_{n=1}^{\infty} a_n$ diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Case $L < 1$:} Choose $r$ such that $L < r < 1$. By definition of the limit, there exists $N$ such that for all $n \ge N$,
+\[
+  \left|\frac{a_{n+1}}{a_n}\right| < r.
+\]
+Iterating this inequality gives
+\begin{align*}
+  |a_{N+1}| &< |a_N| r, \\
+  |a_{N+2}| &< |a_{N+1}| r < |a_N| r^2, \\
+  &\;\;\vdots \\
+  |a_{N+k}| &< |a_N| r^k \qquad (k \ge 1).
+\end{align*}
+Now consider
+\[
+  \sum_{n=1}^{\infty} |a_n|
+  = \sum_{n=1}^{N} |a_n| + \sum_{n=N+1}^{\infty} |a_n|
+  < \sum_{n=1}^{N} |a_n| + \left(\sum_{k=1}^{\infty} r^k\right) |a_N|.
+\]
+Recall that for $|r| < 1$,
+\[
+  \sum_{k=0}^{M} r^k = \frac{1 - r^{M+1}}{1 - r} \implies \lim_{M \to \infty} \sum_{k=0}^{M} r^k = \frac{\lim_{M \to \infty}(1 - r^{M+1})}{1 - r} = \frac{1}{1 - r} < \infty.
+\]
+Since $\sum_{n=1}^{N} |a_n|$ is finite and $\sum_{k=1}^{\infty} r^k$ converges for $|r| < 1$, it follows that $\sum_{n=1}^{\infty} a_n$ converges absolutely.
+
+\textbf{Case $L > 1$:} Since $L > 1$, there exists $N$ such that $\left|\frac{a_{n+1}}{a_n}\right| > 1$, i.e., $|a_{n+1}| > |a_n|$, for all $n \ge N$ (with $|a_N| > 0$). Thus $\lim_{n \to \infty} a_n \neq 0$, and the series does not converge.
+\end{proof}
+
+\subsection{Raabe's Test}\label{sct:subsec:raabe-test}
+
+When $\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| = 1$, the Ratio Test is inconclusive, and Raabe's test can be employed to further test the series.
+
+\begin{theorem}[Raabe's Test]\label{sct:thm:raabe-test}
+Let $\sum_{n=1}^{\infty} a_n$ be a series of positive terms (or replace $a_n$ by $|a_n|$ to test for absolute convergence), and suppose
+\[
+  L = \lim_{n \to \infty} n\left(\frac{a_n}{a_{n+1}} - 1\right)
+\]
+exists in $[-\infty, \infty]$.
+\begin{enumerate}
+  \item If $L > 1$, then $\sum_{n=1}^{\infty} a_n$ converges.
+  \item If $L < 1$, then $\sum_{n=1}^{\infty} a_n$ diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Case $L > 1$:} Choose $p$ such that $L > p > 1$, and compare $\sum a_n$ to the convergent $p$-series $\sum u_n$ with $u_n = \frac{1}{n^p}$ (\cref{sct:ex:p-series}), which itself has ratio limit $1$. Note that $\sum a_n$ converges if there exists $N$ such that for all $n \ge N$,
+\[
+  \frac{a_{n+1}}{a_n} < \frac{u_{n+1}}{u_n} \iff \frac{a_n}{a_{n+1}} > \frac{u_n}{u_{n+1}},
+\]
+since this implies $\frac{a_{n+1}}{u_{n+1}} < \frac{a_n}{u_n} \le \cdots \le \frac{a_N}{u_N}$, i.e., $a_n \le \frac{a_N}{u_N} u_n$ for all $n \ge N$.
+
+Expanding $\frac{u_n}{u_{n+1}}$ gives
+\[
+  \frac{u_n}{u_{n+1}} = \left(\frac{n+1}{n}\right)^p = \left(1 + \frac{1}{n}\right)^p = 1 + \frac{p}{n} + \frac{p(p-1)}{2!\,n^2} + \frac{p(p-1)(p-2)}{3!\,n^3} + \cdots,
+\]
+so the inequality $\frac{a_n}{a_{n+1}} > \frac{u_n}{u_{n+1}}$ is equivalent to
+\[
+  n\left(\frac{a_n}{a_{n+1}} - 1\right) > p + \frac{p(p-1)}{2!\,n} + \frac{p(p-1)(p-2)}{3!\,n^2} + \cdots.
+\]
+As $n \to \infty$, the right-hand side converges to $p$, whereas the left-hand side converges to $L > p$. Therefore there exists $N$ such that $\frac{a_n}{a_{n+1}} > \frac{u_n}{u_{n+1}}$ for all $n \ge N$, which implies that $\sum a_n$ converges.
+
+\textbf{Case $L < 1$:} Following the same comparison with $p = 1$ (so $u_n = \frac{1}{n}$ and $\frac{u_n}{u_{n+1}} = 1 + \frac{1}{n}$), since $\lim_{n \to \infty} n\left(\frac{a_n}{a_{n+1}} - 1\right) = L < 1$, there exists $N$ such that for all $n \ge N$,
+\[
+  n\left(\frac{a_n}{a_{n+1}} - 1\right) < 1 \iff \frac{a_n}{a_{n+1}} < \frac{n+1}{n} = \frac{u_n}{u_{n+1}}.
+\]
+Hence $a_n \ge \frac{N a_N}{n}$ for all $n \ge N$. Since the harmonic series $\sum \frac{1}{n}$ diverges (\cref{sct:thm:harmonic-divergence}), $\sum a_n$ diverges.
+\end{proof}
+
+% ====================================================================
+\section{The Generalized Binomial Series}\label{sct:sec:binomial-series}
+% ====================================================================
+
+For any $\alpha \in \R$ and integer $n \ge 0$, define the generalized binomial coefficient by $\binom{\alpha}{0} = 1$ and
+\[
+  \binom{\alpha}{n} = \frac{\alpha(\alpha - 1)(\alpha - 2)\cdots(\alpha - n + 1)}{n!} \qquad (n \ge 1).
+\]
+Consider the power series
+\[
+  f(x) = \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n.
+\]
+If $\alpha \in \Z_{\ge 0}$, then $\binom{\alpha}{n} = 0$ for all $n > \alpha$, so the series reduces to the finite polynomial $(1 + x)^\alpha$ and converges for all $x \in \R$. For general $\alpha \in \R \setminus \Z_{\ge 0}$, we establish both the exact interval of convergence and the value of the sum.
+
+\begin{theorem}[Generalized Binomial Series]\label{sct:thm:binomial-series}
+For every $\alpha \in \R \setminus \Z_{\ge 0}$, the binomial series satisfies
+\[
+  (1 + x)^\alpha = \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n,
+\]
+where the series converges:
+\begin{itemize}
+  \item on $[-1, 1]$ (absolutely) if $\alpha > 0$;
+  \item on $(-1, 1]$ (absolutely on $(-1, 1)$, conditionally at $x = 1$) if $-1 < \alpha < 0$;
+  \item on $(-1, 1)$ if $\alpha \le -1$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+We divide the proof into three parts: radius of convergence, boundary behavior at $x = \pm 1$, and identification of the sum via a differential equation.
+
+\medskip
+\noindent\textbf{Step 1: Radius of convergence.}
+Set $a_n = \binom{\alpha}{n} x^n$. For $\alpha \notin \Z_{\ge 0}$, we have $a_n \neq 0$ for all $n \ge 0$ and
+\[
+  \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|
+  = \lim_{n \to \infty} \left|\frac{\binom{\alpha}{n+1} x^{n+1}}{\binom{\alpha}{n} x^n}\right|
+  = \lim_{n \to \infty} \left|\frac{\alpha - n}{n + 1}\right| |x|
+  = |-1|\,|x|
+  = |x|.
+\]
+By the Ratio Test (\cref{sct:thm:ratio-test}):
+\begin{itemize}
+  \item if $|x| < 1$, the series converges absolutely;
+  \item if $|x| > 1$, the series diverges.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 2: Checking the boundaries $x = -1$ and $x = 1$.}
+
+\emph{Boundary $x = -1$:} Here $a_n = \binom{\alpha}{n}(-1)^n$, so
+\[
+  \frac{a_{n+1}}{a_n} = \frac{\alpha - n}{n + 1}(-1) = \frac{n - \alpha}{n + 1} > 0 \qquad \text{for all } n > \alpha.
+\]
+Thus the terms eventually have constant sign, and $\frac{|a_n|}{|a_{n+1}|} = \frac{n + 1}{n - \alpha}$ for $n > \alpha$. Applying Raabe's test (\cref{sct:thm:raabe-test}):
+\begin{align*}
+  \lim_{n \to \infty} n\left(\frac{|a_n|}{|a_{n+1}|} - 1\right)
+  &= \lim_{n \to \infty} n\left(\frac{n + 1}{n - \alpha} - 1\right)
+   = \lim_{n \to \infty} n\left(\frac{n + 1 - n + \alpha}{n - \alpha}\right) \\
+  &= \lim_{n \to \infty} \frac{n(\alpha + 1)}{n - \alpha}
+   = \alpha + 1.
+\end{align*}
+Hence:
+\begin{itemize}
+  \item if $\alpha > 0$, then $\alpha + 1 > 1$, so the series converges absolutely at $x = -1$;
+  \item if $\alpha < 0$, then $\alpha + 1 < 1$, so the series diverges at $x = -1$ (as the terms eventually have constant sign).
+\end{itemize}
+
+\emph{Boundary $x = 1$:} Here $a_n = \binom{\alpha}{n}$, so $\frac{a_{n+1}}{a_n} = \frac{\alpha - n}{n + 1} < 0$ for $n > \alpha$; the series is eventually alternating.
+\begin{itemize}
+  \item \emph{If $\alpha > 0$:} Since $\left|\frac{a_n}{a_{n+1}}\right| = \frac{n + 1}{n - \alpha}$ for $n > \alpha$, the same Raabe's test computation yields $\lim_{n \to \infty} n\left(\frac{|a_n|}{|a_{n+1}|} - 1\right) = \alpha + 1 > 1$, so the series converges absolutely at $x = 1$.
+  \item \emph{If $\alpha \le -1$:} For all $n \ge 0$, we have $|n - \alpha| = n - \alpha \ge n + 1$, hence
+  \[
+    \left|\frac{a_{n+1}}{a_n}\right| = \frac{|\alpha - n|}{n + 1} = \frac{n - \alpha}{n + 1} \ge 1 \implies |a_{n+1}| \ge |a_n|.
+  \]
+  Since $|a_0| = 1$, it follows that $\lim_{n \to \infty} a_n \neq 0$, so the series diverges at $x = 1$.
+  \item \emph{If $-1 < \alpha < 0$:} The series alternates in sign for all $n \ge 0$ and satisfies $|a_{n+1}| < |a_n|$ since $n - \alpha < n + 1$. Set $u = 1 + \alpha > 0$. Then
+  \[
+    \frac{|a_{n+1}|}{|a_n|} = \frac{n - \alpha}{n + 1} = 1 - \frac{1 + \alpha}{n + 1} = 1 - \frac{u}{n + 1},
+  \]
+  and iterating from $|a_0| = 1$ gives $|a_n| = \prod_{k=1}^{n} \left(1 - \frac{u}{k}\right)$. Taking logarithms and using $\ln(1 - t) < -t$ for $0 < t < 1$, we obtain
+  \[
+    \ln |a_n| = \sum_{k=1}^{n} \ln\!\left(1 - \frac{u}{k}\right) < -u \sum_{k=1}^{n} \frac{1}{k} \longrightarrow -\infty \qquad \text{as } n \to \infty,
+  \]
+  by the divergence of the harmonic series (\cref{sct:thm:harmonic-divergence}). Thus $|a_n| \to 0$, and by the Alternating Series Test the series converges at $x = 1$.
+\end{itemize}
+Collecting these cases establishes the stated intervals of convergence.
+
+\medskip
+\noindent\textbf{Step 3: Identifying $f(x) = (1 + x)^\alpha$ via an ODE.}
+On $(-1, 1)$, we differentiate $f(x) = \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n$ term by term:
+\[
+  f'(x) = \sum_{n=0}^{\infty} \binom{\alpha}{n} n x^{n-1} = \sum_{n=1}^{\infty} \binom{\alpha}{n} n x^{n-1}.
+\]
+Using the binomial identity
+\[
+  n \binom{\alpha}{n}
+  = n \cdot \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}
+  = \alpha \cdot \frac{(\alpha - 1)\cdots(\alpha - n + 1)}{(n - 1)!}
+  = \alpha \binom{\alpha - 1}{n - 1},
+\]
+we obtain $f'(x) = \alpha \sum_{n=1}^{\infty} \binom{\alpha - 1}{n - 1} x^{n-1}$. Multiplying both sides by $(1 + x)$ yields
+\begin{align*}
+  f'(x)(1 + x)
+  &= \alpha \left[ \sum_{n=1}^{\infty} \binom{\alpha - 1}{n - 1} x^{n-1} + \sum_{n=1}^{\infty} \binom{\alpha - 1}{n - 1} x^n \right] \\
+  &= \alpha \left[ 1 + \sum_{n=2}^{\infty} \binom{\alpha - 1}{n - 1} x^{n-1} + \sum_{n=1}^{\infty} \binom{\alpha - 1}{n - 1} x^n \right] \\
+  &= \alpha \left[ 1 + \sum_{n=1}^{\infty} \binom{\alpha - 1}{n} x^n + \sum_{n=1}^{\infty} \binom{\alpha - 1}{n - 1} x^n \right] \\
+  &= \alpha \left[ 1 + \sum_{n=1}^{\infty} \left(\binom{\alpha - 1}{n} + \binom{\alpha - 1}{n - 1}\right) x^n \right].
+\end{align*}
+Applying Pascal's identity, $\binom{\alpha - 1}{n} + \binom{\alpha - 1}{n - 1} = \binom{\alpha}{n}$, we find
+\[
+  f'(x)(1 + x) = \alpha \left[ 1 + \sum_{n=1}^{\infty} \binom{\alpha}{n} x^n \right] = \alpha \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n = \alpha f(x),
+\]
+with initial condition $f(0) = 1$.
+
+To show that this differential equation has a unique solution on $(-1, 1)$, suppose $f_0$ and $f_1$ are two solutions with $f_0(x) \neq 0$ on $(-1, 1)$ and $f_0(0) = f_1(0) = 1$. Setting $g = f_1 / f_0$, we compute
+\[
+  g'(x)
+  = \frac{f_1'(x) f_0(x) - f_1(x) f_0'(x)}{f_0(x)^2}
+  = \frac{1}{f_0(x)^2} \left( \frac{\alpha f_1(x) f_0(x)}{1 + x} - \frac{f_1(x) \alpha f_0(x)}{1 + x} \right)
+  = 0.
+\]
+Thus $g(x) = C$ is constant on $(-1, 1)$. Since $g(0) = 1/1 = 1$, we get $f_1(x) = f_0(x)$, proving uniqueness.
+
+Solving the differential equation directly by separation of variables gives
+\begin{align*}
+  \frac{f'(x)}{f(x)} = \frac{\mathrm{d}}{\mathrm{d}x}\bigl(\ln f(x)\bigr) = \frac{\alpha}{1 + x}
+  &\implies \ln f(x) = \alpha \ln(1 + x) + c \\
+  &\implies f(x) = C (1 + x)^\alpha.
+\end{align*}
+Using $f(0) = 1$ gives $C = 1$, so $f_0(x) = (1 + x)^\alpha$ is the unique solution on $(-1, 1)$. Hence
+\[
+  (1 + x)^\alpha = \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n \qquad \text{for all } x \in (-1, 1).
+\]
+Finally, at any boundary point $x \in \{-1, 1\}$ where the series converges, Abel's theorem ensures that the sum equals $\lim_{t \to x} (1 + t)^\alpha = (1 + x)^\alpha$.
+\end{proof}
+
+\end{document}

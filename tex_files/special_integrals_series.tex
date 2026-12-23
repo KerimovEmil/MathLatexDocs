@@ -1,0 +1,798 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{\textbf{Special Integrals, Series, and Products}\\[4pt]\large Dirichlet $L$-Functions, the Dirichlet Integral, Elementary and Complex Integration Tricks, Arithmetico-Geometric Series, Euler's $q$-Identities, and Sine Products}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\subfiletoc
+
+% ==============================================================================
+\section{Complex Series, Complex Logarithms, and Dirichlet Functions}\label{sis:sec:dirichlet-series}
+% ==============================================================================
+
+In this section we evaluate the complex harmonic series $\sum_{n=1}^{\infty} i^n / n$ and connect it to complex logarithms, geometric series, and the family of Dirichlet functions $\eta(s)$, $\lambda(s)$, and $\beta(s)$.
+
+\subsection{The Complex Harmonic Series and Complex Logarithms}\label{sis:subsec:complex-harmonic}
+
+Recall the Gregory--Leibniz series for $\pi/4$ and the alternating harmonic series for $\ln 2$:
+\begin{align}
+  \frac{\pi}{4} &= 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \frac{1}{9} - \cdots, \label{sis:eq:leibniz-pi}\\
+  \ln 2 &= 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \frac{1}{6} + \cdots. \label{sis:eq:alt-harmonic}
+\end{align}
+Multiplying \eqref{sis:eq:leibniz-pi} by $i$ and dividing \eqref{sis:eq:alt-harmonic} by $2$ yield
+\begin{align*}
+  \frac{\pi i}{4} &= i - \frac{i}{3} + \frac{i}{5} - \frac{i}{7} + \frac{i}{9} - \cdots, \\
+  \frac{\ln 2}{2} &= \frac{1}{2} - \frac{1}{4} + \frac{1}{6} - \frac{1}{8} + \frac{1}{10} - \frac{1}{12} + \cdots.
+\end{align*}
+Expanding the complex harmonic series term by term gives
+\[
+  Q \equiv \sum_{n=1}^{\infty} \frac{i^n}{n}
+  = \frac{i}{1} - \frac{1}{2} - \frac{i}{3} + \frac{1}{4} + \frac{i}{5} - \frac{1}{6} - \frac{i}{7} + \frac{1}{8} + \frac{i}{9} - \cdots.
+\]
+Separating into imaginary and real parts immediately yields:
+
+\begin{proposition}[Complex Harmonic Series]\label{sis:prop:complex-harmonic}
+  \begin{equation}\label{sis:eq:complex-harmonic}
+    Q = \sum_{n=1}^{\infty} \frac{i^n}{n} = \frac{\pi i}{4} - \frac{\ln 2}{2}.
+  \end{equation}
+\end{proposition}
+
+Exponentiating both sides of \eqref{sis:eq:complex-harmonic}, we obtain
+\begin{align*}
+  e^{Q}
+  = e^{\frac{\pi i}{4} - \frac{\ln 2}{2}}
+  = e^{\frac{\pi i}{4}} e^{\ln(2^{-1/2})}
+  = \left(\frac{1}{\sqrt{2}} + \frac{i}{\sqrt{2}}\right)\frac{1}{\sqrt{2}}
+  = \frac{1}{2} + \frac{i}{2}
+  = \frac{1}{2}(1+i).
+\end{align*}
+Taking the principal logarithm of both sides gives
+\[
+  \ln\!\left(\frac{1}{2}\right) + \ln(1+i) = \sum_{n=1}^{\infty} \frac{i^n}{n} = \frac{\pi i}{4} - \frac{\ln 2}{2},
+\]
+and equivalently, since $\ln(1/2) = -\ln 2 = -2\ln\sqrt{2}$,
+\[
+  \ln\!\left(\frac{1}{\sqrt{2}}\right) + \ln(1+i) = \frac{\pi i}{4}
+  \implies
+  \ln(1+i) = \frac{\ln 2}{2} + \frac{\pi i}{4}.
+\]
+Similarly, setting $-Q = \frac{\ln 2}{2} - \frac{\pi i}{4}$ and exponentiating gives
+\[
+  e^{-Q}
+  = e^{\ln(2^{1/2})} e^{-\frac{\pi i}{4}}
+  = \sqrt{2}\left(\frac{1}{\sqrt{2}} - \frac{i}{\sqrt{2}}\right)
+  = 1 - i,
+\]
+so that
+\begin{equation}\label{sis:eq:ln-1-minus-i}
+  \ln(1-i) = \frac{\ln 2}{2} - \frac{\pi i}{4} = -Q.
+\end{equation}
+We can verify consistency directly: from \eqref{sis:eq:complex-harmonic} we have $\ln 2 = \frac{\pi i}{2} - 2Q$, while $\ln(1+i) + \ln(1-i) = \ln\bigl((1+i)(1-i)\bigr) = \ln 2$. Thus
+\[
+  -Q = \ln(1-i) = \ln 2 - \ln(1+i) = \frac{\pi i}{2} - 2Q - \ln(1+i)
+  \implies
+  \ln(1+i) = \frac{\pi i}{2} - Q.
+\]
+Finally, this matches the Mercator power series $\ln(1-x) = -\sum_{n=1}^{\infty} \frac{x^n}{n}$ evaluated at $x = i$ (justified on the boundary of the unit disk by Abel's theorem since the series converges):
+\[
+  \ln(1-i) = -\sum_{n=1}^{\infty} \frac{i^n}{n},
+\]
+and therefore
+\[
+  \sum_{n=1}^{\infty} \frac{i^n}{n}
+  = -\ln(1-i)
+  = \ln\!\left(\frac{1}{1-i}\right)
+  = \ln\!\left(\frac{1+i}{2}\right)
+  = \ln(1+i) - \ln 2.
+\]
+
+\subsection{Complex Geometric Series}\label{sis:subsec:complex-geometric}
+
+For any complex number $z = a + bi$ ($a,b \in \R$) with $|z| = \sqrt{a^2 + b^2} < 1$, the geometric series converges to
+\begin{align}
+  \sum_{n=0}^{\infty} (a+bi)^n
+  &= \frac{1}{1 - a - bi}
+  = \frac{1 - a + bi}{(1-a)^2 + b^2}
+  = \frac{1 - a + bi}{1 - 2a + a^2 + b^2} \nonumber\\
+  &= \frac{1 - a}{1 - 2a + a^2 + b^2} + i\,\frac{b}{1 - 2a + a^2 + b^2}. \label{sis:eq:complex-geom}
+\end{align}
+
+\begin{example}\label{sis:ex:complex-geom}
+  Take $z = \frac{1}{2} + \frac{i}{2}$. Then $|z| = \frac{1}{2}|1+i| = \frac{\sqrt{2}}{2} = \frac{1}{\sqrt{2}} < 1$, so the series converges and
+  \[
+    \sum_{n=0}^{\infty} \left(\frac{1}{2} + \frac{i}{2}\right)^n
+    = \frac{1}{1 - \left(\frac{1}{2}+\frac{i}{2}\right)}
+    = \frac{1}{\frac{1}{2} - \frac{i}{2}}
+    = \frac{2}{1-i}
+    = \frac{2(1+i)}{(1-i)(1+i)}
+    = 1 + i.
+  \]
+\end{example}
+
+We also record Euler's exponential series for complex arguments:
+\[
+  \sum_{n=0}^{\infty} \frac{(ix)^n}{n!} = e^{ix} = \cos x + i\sin x.
+\]
+
+\subsection{The Series $q(x) = \sum_{n=1}^{\infty} i^n/n^x$ and the Dirichlet $\eta$, $\lambda$, and $\beta$ Functions}\label{sis:subsec:dirichlet-functions}
+
+To generalize Proposition~\ref{sis:prop:complex-harmonic}, define the complex Dirichlet series
+\begin{equation}\label{sis:eq:q-def}
+  q(x) \equiv \sum_{n=1}^{\infty} \frac{i^n}{n^x}.
+\end{equation}
+From \eqref{sis:eq:complex-harmonic}, we already have $q(1) = -\frac{\ln 2}{2} + i\frac{\pi}{4}$. At $x = 2$, expanding term by term gives
+\begin{align*}
+  q(2)
+  &= \sum_{n=1}^{\infty} \frac{i^n}{n^2}
+  = i - \frac{1}{2^2} - \frac{i}{3^2} + \frac{1}{4^2} + \frac{i}{5^2} - \frac{1}{6^2} - \frac{i}{7^2} + \cdots \\
+  &= i\left(1 - \frac{1}{3^2} + \frac{1}{5^2} - \frac{1}{7^2} + \frac{1}{9^2} - \frac{1}{11^2} + \cdots\right)
+     - \left(\frac{1}{2^2} - \frac{1}{4^2} + \frac{1}{6^2} - \frac{1}{8^2} + \frac{1}{10^2} - \frac{1}{12^2} + \cdots\right).
+\end{align*}
+The imaginary part is \emph{Catalan's constant}:
+\[
+  C \equiv \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{(2n-1)^2}
+  = 1 - \frac{1}{3^2} + \frac{1}{5^2} - \frac{1}{7^2} + \frac{1}{9^2} - \frac{1}{11^2} + \cdots.
+\]
+Using the alternating Basel sum $\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2} = \frac{\pi^2}{12}$, the real part evaluates to
+\[
+  -\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{(2n)^2}
+  = -\frac{1}{4}\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2}
+  = -\frac{1}{4}\cdot\frac{\pi^2}{12}
+  = -\frac{\pi^2}{48}.
+\]
+Hence
+\begin{equation}\label{sis:eq:q2}
+  q(2) = -\frac{\pi^2}{48} + i C.
+\end{equation}
+Notice also how the alternating and even-index Basel sums combine to yield the odd-index Basel sum:
+\[
+  \frac{\pi^2}{12} + \frac{\pi^2}{24}
+  = \left(1 - \frac{1}{2^2} + \frac{1}{3^2} - \frac{1}{4^2} + \cdots\right)
+  + \left(\frac{1}{2^2} + \frac{1}{4^2} + \frac{1}{6^2} + \cdots\right)
+  = 1 + \frac{1}{3^2} + \frac{1}{5^2} + \frac{1}{7^2} + \cdots
+  = \frac{\pi^2}{8}.
+\]
+
+To analyze $q(x)$ for general $x$, we introduce three classical Dirichlet functions.
+
+\begin{definition}[Dirichlet Eta, Lambda, and Beta Functions]\label{sis:def:dirichlet-functions}
+  For $s > 1$ (and by conditional convergence for $s > 0$ in the alternating cases):
+  \begin{enumerate}
+    \item The \emph{Dirichlet eta function} (alternating zeta function) is
+    \[
+      \eta(s) \equiv \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{k^s}.
+    \]
+    \item The \emph{Dirichlet lambda function} is
+    \[
+      \lambda(s) \equiv \sum_{n=0}^{\infty} \frac{1}{(2n+1)^s}.
+    \]
+    \item The \emph{Dirichlet beta function} (alternating Dirichlet lambda function, denoted $A(s)$ in the derivation below) is
+    \[
+      \beta(s) \equiv A(s) \equiv \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)^s}
+      = \sum_{n=0}^{\infty} \frac{1}{(4n+1)^s} - \sum_{n=0}^{\infty} \frac{1}{(4n+3)^s}.
+    \]
+  \end{enumerate}
+\end{definition}
+
+\begin{proposition}[Identities Relating $\zeta$, $\eta$, $\lambda$, and $\beta$]\label{sis:prop:dirichlet-identities}
+  For $s > 1$, the following identities hold:
+  \begin{align}
+    \eta(s) &= \left(1 - 2^{1-s}\right)\zeta(s), \label{sis:eq:eta-zeta}\\
+    \lambda(s) &= \left(1 - 2^{-s}\right)\zeta(s), \label{sis:eq:lambda-zeta}\\
+    \zeta(s) + \eta(s) &= 2\lambda(s), \label{sis:eq:zeta-plus-eta}\\
+    \frac{\eta(s)}{\lambda(s)} &= \frac{1 - 2/2^s}{1 - 1/2^s} = \frac{2^s - 2}{2^s - 1}. \label{sis:eq:eta-over-lambda}
+  \end{align}
+  Moreover, for $x > 0$,
+  \begin{equation}\label{sis:eq:q-decomposition}
+    q(x) = \sum_{n=1}^{\infty} \frac{i^n}{n^x} = -\frac{1}{2^x}\eta(x) + i\beta(x).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  For $\eta(s)$, subtract twice the even-index terms from $\zeta(s)$:
+  \[
+    \eta(s)
+    = \sum_{n=1}^{\infty} \frac{1}{n^s} - 2\sum_{n=1}^{\infty} \frac{1}{(2n)^s}
+    = \zeta(s) - \frac{2}{2^s}\zeta(s)
+    = \left(1 - 2^{1-s}\right)\zeta(s).
+  \]
+  For $\lambda(s)$, subtract the even-index terms once from $\zeta(s)$:
+  \[
+    \lambda(s)
+    = 1 + \frac{1}{3^s} + \frac{1}{5^s} + \frac{1}{7^s} + \cdots
+    = \zeta(s) - \sum_{n=1}^{\infty} \frac{1}{(2n)^s}
+    = \left(1 - 2^{-s}\right)\zeta(s).
+  \]
+  Adding \eqref{sis:eq:eta-zeta} and $\zeta(s)$ gives $\zeta(s) + \eta(s) = (2 - 2^{1-s})\zeta(s) = 2(1 - 2^{-s})\zeta(s) = 2\lambda(s)$. Dividing \eqref{sis:eq:eta-zeta} by \eqref{sis:eq:lambda-zeta} gives \eqref{sis:eq:eta-over-lambda}.
+
+  Finally, separating $q(x)$ into odd and even indices:
+  \begin{align*}
+    q(x)
+    &= \sum_{n=1}^{\infty} \frac{i^n}{n^x}
+    = i - \frac{1}{2^x} - \frac{i}{3^x} + \frac{1}{4^x} + \frac{i}{5^x} - \frac{1}{6^x} - \frac{i}{7^x} + \cdots \\
+    &= \sum_{n=1}^{\infty} \frac{(-1)^n}{(2n)^x} + i\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)^x} \\
+    &= -\frac{1}{2^x}\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^x} + i\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)^x}
+    = -\frac{1}{2^x}\eta(x) + i\beta(x). \qedhere
+  \end{align*}
+\end{proof}
+
+Notable special values include:
+\[
+  \eta(1) = \ln 2, \qquad \eta(2) = \frac{\pi^2}{12}, \qquad \lambda(2) = \frac{\pi^2}{8}, \qquad \beta(1) = \frac{\pi}{4}, \qquad \beta(2) = C.
+\]
+In particular, \eqref{sis:eq:q-decomposition} reproduces $q(1) = -\frac{1}{2}\eta(1) + i\beta(1) = -\frac{\ln 2}{2} + i\frac{\pi}{4}$ and $q(2) = -\frac{1}{4}\eta(2) + i\beta(2) = -\frac{\pi^2}{48} + iC$. Observe that if $\beta(x)$ could be written purely as a function of $\zeta(x)$, then $q(x)$ would likewise be expressible in terms of $\zeta(x)$.
+
+Combining $\zeta(2)$, $\eta(2)$, and $C$ term by term yields an identity for the sums over odd squares modulo $4$:
+\begin{align*}
+  \frac{\pi^2}{6}  &= 1 + \frac{1}{2^2} + \frac{1}{3^2} + \frac{1}{4^2} + \frac{1}{5^2} + \frac{1}{6^2} + \frac{1}{7^2} + \frac{1}{8^2} + \frac{1}{9^2} + \cdots = \zeta(2), \\
+  \frac{\pi^2}{12} &= 1 - \frac{1}{2^2} + \frac{1}{3^2} - \frac{1}{4^2} + \frac{1}{5^2} - \frac{1}{6^2} + \frac{1}{7^2} - \frac{1}{8^2} + \frac{1}{9^2} - \cdots = \eta(2), \\
+  C                &= 1 \phantom{{}+\frac{1}{2^2}} - \frac{1}{3^2} \phantom{{}+\frac{1}{4^2}} + \frac{1}{5^2} \phantom{{}+\frac{1}{6^2}} - \frac{1}{7^2} \phantom{{}+\frac{1}{8^2}} + \frac{1}{9^2} - \cdots = \beta(2).
+\end{align*}
+Adding all three series cancels every even-index term, triples every $(4n+1)^{-2}$ term, and leaves coefficient $1+1-1 = 1$ on every $(4n-1)^{-2}$ term:
+\[
+  \frac{\pi^2}{6} + \frac{\pi^2}{12} + C
+  = 3 + \frac{1}{3^2} + \frac{3}{5^2} + \frac{1}{7^2} + \frac{3}{9^2} + \cdots,
+\]
+that is,
+\begin{equation}\label{sis:eq:catalan-mod4}
+  \frac{\pi^2}{4} + C = 3\sum_{n=0}^{\infty} \frac{1}{(4n+1)^2} + \sum_{n=1}^{\infty} \frac{1}{(4n-1)^2}.
+\end{equation}
+
+% ==============================================================================
+\section{The Dirichlet Integral and Generalizations}\label{sis:sec:dirichlet-integral}
+% ==============================================================================
+
+The classical Dirichlet integral $\int_0^{\infty} \frac{\sin t}{t}\dd t = \frac{\pi}{2}$ admits many distinct evaluations across analysis. Elsewhere in this collection it is established via \extref{ft:thm:dirichlet-integral}{the Fourier-integral proof}, \extref{ca:thm:dirichlet-integral}{the contour-integration proof}, and \extref{gf:sec:using-the-gamma-function-for-euler-integrals}{the Gamma-function evaluation}. Below we present two additional real-analytic proofs---Feynman's trick and a Fubini double-integral argument---followed by two generalizations.
+
+\begin{theorem}[Dirichlet Integral]\label{sis:thm:dirichlet-integral}
+  \begin{equation}\label{sis:eq:dirichlet-integral}
+    \int_0^{\infty} \frac{\sin t}{t}\dd t = \frac{\pi}{2}.
+  \end{equation}
+\end{theorem}
+
+\subsection{Proof 1: Feynman's Trick (Differentiation Under the Integral Sign)}\label{sis:subsec:dirichlet-feynman}
+
+We first compute the Laplace transform of $\sin t$ for $x > 0$ using two integrations by parts:
+\begin{align*}
+  \int_0^{\infty} e^{-xt}\sin t\dd t
+  &= \left[-\frac{1}{x}e^{-xt}\sin t\right]_0^{\infty} + \frac{1}{x}\int_0^{\infty} e^{-xt}\cos t\dd t \\
+  &= \lim_{t\to\infty}\left(-\frac{1}{x}e^{-xt}\sin t\right) + \lim_{t\to 0}\left(\frac{1}{x}e^{-xt}\sin t\right) + \frac{1}{x}\int_0^{\infty} e^{-xt}\cos t\dd t \\
+  &= 0 + 0 + \frac{1}{x}\left(\left[-\frac{1}{x}e^{-xt}\cos t\right]_0^{\infty} - \int_0^{\infty} \left(-\frac{1}{x}e^{-xt}\right)(-\sin t)\dd t\right) \\
+  &= -\frac{1}{x^2}\left(\lim_{t\to\infty} e^{-xt}\cos t - \lim_{t\to 0} e^{-xt}\cos t\right) - \frac{1}{x^2}\int_0^{\infty} e^{-xt}\sin t\dd t.
+\end{align*}
+Moving the integral term to the left-hand side gives
+\[
+  \left(1 + \frac{1}{x^2}\right)\int_0^{\infty} e^{-xt}\sin t\dd t
+  = \left(\frac{x^2 + 1}{x^2}\right)\int_0^{\infty} e^{-xt}\sin t\dd t
+  = -\frac{1}{x^2}(0 - 1) = \frac{1}{x^2},
+\]
+and therefore
+\begin{equation}\label{sis:eq:laplace-sin}
+  \int_0^{\infty} e^{-xt}\sin t\dd t = \frac{1}{x^2 + 1}, \qquad x > 0.
+\end{equation}
+
+Now define the parametric integral
+\[
+  F(x) \equiv \int_0^{\infty} e^{-xt}\frac{\sin t}{t}\dd t, \qquad x \ge 0.
+\]
+For $x > 0$, differentiating under the integral sign yields
+\[
+  F'(x)
+  = \int_0^{\infty} (-t)\,\frac{e^{-xt}\sin t}{t}\dd t
+  = -\int_0^{\infty} e^{-xt}\sin t\dd t
+  = -\frac{1}{x^2 + 1}.
+\]
+Integrating with respect to $x$ gives
+\[
+  F(x) = -\arctan(x) + C.
+\]
+Since $e^{-xt}$ decays exponentially as $x \to \infty$, we have $\lim_{x\to\infty} F(x) = 0$. Combining this with $\lim_{x\to\infty} \arctan(x) = \frac{\pi}{2}$ yields $0 = -\frac{\pi}{2} + C$, so $C = \frac{\pi}{2}$ and
+\[
+  F(x) = \int_0^{\infty} e^{-xt}\frac{\sin t}{t}\dd t = \frac{\pi}{2} - \arctan(x).
+\]
+Evaluating at $x = 0$ (by continuity of $F$ as $x \to 0^+$) gives
+\[
+  F(0) = \int_0^{\infty} \frac{\sin t}{t}\dd t = -\arctan(0) + \frac{\pi}{2} = \frac{\pi}{2}.
+\]
+
+\subsection{Proof 2: Double-Integral (Fubini) Method}\label{sis:subsec:dirichlet-fubini}
+
+Consider the iterated integral
+\[
+  \int_0^{\infty} \left(\int_0^{\infty} e^{-xy}\sin x\dd y\right)\dd x
+  = \int_0^{\infty} \left(\int_0^{\infty} e^{-xy}\sin x\dd x\right)\dd y.
+\]
+On the left-hand side, the inner $y$-integral evaluates for $x > 0$ to
+\[
+  \int_0^{\infty} e^{-xy}\sin x\dd y
+  = \sin x \left[-\frac{1}{x}e^{-xy}\right]_{y=0}^{\infty}
+  = 0 - \sin x\left(-\frac{1}{x}\right)
+  = \frac{\sin x}{x},
+\]
+so the left-hand side is $\int_0^{\infty} \frac{\sin x}{x}\dd x$.
+
+On the right-hand side, set $I(y) \equiv \int_0^{\infty} e^{-xy}\sin x\dd x$ ($y > 0$). Integrating by parts twice:
+\begin{align*}
+  I(y)
+  &= \left[-\cos x\,e^{-xy}\right]_{x=0}^{\infty} + \int_0^{\infty} \cos x\,(-y)e^{-xy}\dd x
+  = \left[-\cos x\,e^{-xy}\right]_{0}^{\infty} - y\int_0^{\infty} \cos x\,e^{-xy}\dd x,
+\end{align*}
+where
+\[
+  \int_0^{\infty} \cos x\,e^{-xy}\dd x
+  = \left[\sin x\,e^{-xy}\right]_{0}^{\infty} - \int_0^{\infty} \sin x\,(-y)e^{-xy}\dd x
+  = \left[\sin x\,e^{-xy}\right]_{0}^{\infty} + y\,I(y).
+\]
+Substituting back,
+\[
+  I(y) = \left[-\cos x\,e^{-xy}\right]_{0}^{\infty} - y\left[\sin x\,e^{-xy}\right]_{0}^{\infty} - y^2 I(y).
+\]
+Since $\left[-\cos x\,e^{-xy}\right]_0^{\infty} = 0 + 1 = 1$ and $\left[y\sin x\,e^{-xy}\right]_0^{\infty} = 0 - 0 = 0$, we get
+\[
+  I(y) = 1 - y^2 I(y)
+  \implies
+  I(y) = \frac{1}{1 + y^2}.
+\]
+Integrating over $y \in (0,\infty)$ (using the substitution $y = \tan\alpha$) yields
+\[
+  \int_0^{\infty} \frac{\sin x}{x}\dd x = \int_0^{\infty} \frac{1}{1 + y^2}\dd y = \frac{\pi}{2}.
+\]
+
+\subsection{Generalizations: $\int_0^{\infty} \frac{\sin(x^n)}{x}\dd x$ and $\int_0^{\infty} \frac{\sin(x^2)}{x^2}\dd x$}\label{sis:subsec:dirichlet-generalizations}
+
+\begin{corollary}\label{sis:cor:sin-xn-over-x}
+  For every $n > 0$,
+  \begin{equation}\label{sis:eq:sin-xn-over-x}
+    \int_0^{\infty} \frac{\sin(x^n)}{x}\dd x = \frac{\pi}{2n}.
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  In Theorem~\ref{sis:thm:dirichlet-integral}, substitute $x = u^n$, so that $\dd x = n u^{n-1}\dd u = \frac{n u^n}{u}\dd u$:
+  \[
+    \frac{\pi}{2}
+    = \int_0^{\infty} \frac{\sin x}{x}\dd x
+    = \int_0^{\infty} \frac{\sin(u^n)}{u^n}\cdot\frac{n u^n}{u}\dd u
+    = n\int_0^{\infty} \frac{\sin(u^n)}{u}\dd u,
+  \]
+  which divides through by $n$ to give \eqref{sis:eq:sin-xn-over-x}.
+\end{proof}
+
+\begin{proposition}\label{sis:prop:sin-x2-over-x2}
+  \begin{equation}\label{sis:eq:sin-x2-over-x2}
+    \int_0^{\infty} \frac{\sin(x^2)}{x^2}\dd x = \sqrt{\frac{\pi}{2}}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Recall from \extref{gf:sec:using-the-gamma-function-for-euler-integrals}{the Gamma-function evaluation} the general Euler--Gamma integral relation
+  \[
+    \int_0^{\infty} u^{ns-1} e^{-x u^n}\sin(y u^n)\dd u = \frac{\Gamma(s)\sin(\alpha s)}{n|p|^s},
+  \]
+  where $p = x + iy$ and $\alpha = \arctan(y/x)$ (with $\alpha = \pi/2$ in the limit $x \to 0^+$, $y > 0$). To match $\int_0^{\infty} \frac{\sin(u^2)}{u^2}\dd u$, choose $x = 0$, $y = 1$, and $n = 2$, so $|p| = 1$, $\alpha = \frac{\pi}{2}$, and $2s - 1 = -2 \implies s = -\frac{1}{2}$. By analytic continuation of the relation to $s = -\frac{1}{2}$,
+  \[
+    \int_0^{\infty} \frac{\sin(x^2)}{x^2}\dd x
+    = \frac{\Gamma(-1/2)\sin(-\pi/4)}{2}
+    = -\frac{\Gamma(-1/2)}{2\sqrt{2}}.
+  \]
+  By Euler's reflection formula $\Gamma(s) = \frac{\pi}{\Gamma(1-s)\sin(\pi s)}$ at $s = -\frac{1}{2}$,
+  \[
+    \Gamma\!\left(-\frac{1}{2}\right)
+    = \frac{\pi}{\Gamma(3/2)\sin(-\pi/2)}
+    = -\frac{\pi}{\frac{1}{2}\Gamma(1/2)}
+    = -\frac{\pi}{\sqrt{\pi}/2}
+    = -2\sqrt{\pi}.
+  \]
+  Therefore
+  \[
+    \int_0^{\infty} \frac{\sin(x^2)}{x^2}\dd x = -\frac{-2\sqrt{\pi}}{2\sqrt{2}} = \sqrt{\frac{\pi}{2}}. \qedhere
+  \]
+\end{proof}
+
+% ==============================================================================
+\section{Special Integrals and Integration Techniques}\label{sis:sec:special-integrals}
+% ==============================================================================
+
+\subsection{Frullani's Double Integral for $\ln n$}\label{sis:subsec:frullani}
+
+\begin{proposition}[Frullani Exponential Integral]\label{sis:prop:frullani}
+  For any $n > 0$,
+  \begin{equation}\label{sis:eq:frullani-ln-n}
+    \int_0^{\infty} \frac{e^{-x} - e^{-nx}}{x}\dd x = \ln n.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  First consider the case $n = 2$ via the double integral $\int_{x=0}^{\infty}\int_{y=1}^{2} e^{-xy}\dd y\dd x$. Integrating with respect to $y$ first gives
+  \begin{align*}
+    \int_{x=0}^{\infty}\int_{y=1}^{2} e^{-xy}\dd y\dd x
+    &= \int_{0}^{\infty} \left[-\frac{1}{x}e^{-xy}\right]_{y=1}^{2}\dd x \\
+    &= \int_{0}^{\infty} \left(-\frac{1}{x}e^{-2x} + \frac{1}{x}e^{-x}\right)\dd x
+    = \int_{0}^{\infty} \frac{e^{-x} - e^{-2x}}{x}\dd x.
+  \end{align*}
+  Interchanging the order of integration (justified by Tonelli's theorem since $e^{-xy} \ge 0$) and integrating with respect to $x$ first gives
+  \begin{align*}
+    \int_{y=1}^{2}\int_{x=0}^{\infty} e^{-xy}\dd x\dd y
+    &= \int_{1}^{2} \left[-\frac{1}{y}e^{-xy}\right]_{x=0}^{\infty}\dd y
+    = \int_{1}^{2} \left(0 - \left(-\frac{1}{y}\right)\right)\dd y \\
+    &= \int_{1}^{2} \frac{1}{y}\dd y
+    = \bigl[\ln y\bigr]_{1}^{2} = \ln 2 - \ln 1 = \ln 2.
+  \end{align*}
+  Thus $\int_0^{\infty} \frac{e^{-x} - e^{-2x}}{x}\dd x = \ln 2$. Replacing the upper limit $2$ by any $n > 0$ in the same double integral yields $\int_0^{\infty} \frac{e^{-x} - e^{-nx}}{x}\dd x = \int_1^n \frac{1}{y}\dd y = \ln n$.
+\end{proof}
+
+\subsection{King's Property of Definite Integrals}\label{sis:subsec:kings-property}
+
+\begin{proposition}[King's Property]\label{sis:prop:kings-property}
+  For any integrable function $f$ on $[a,b]$,
+  \begin{equation}\label{sis:eq:kings-property}
+    \int_a^b f(x)\dd x = \int_a^b f(a + b - x)\dd x.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Let $x = a + b - y$, so $\dd x = -\dd y$. As $x$ runs from $a$ to $b$, $y$ runs from $b$ to $a$. Hence
+  \[
+    \int_a^b f(x)\dd x
+    = \int_b^a f(a + b - y)(-\dd y)
+    = \int_a^b f(a + b - y)\dd y
+    = \int_a^b f(a + b - x)\dd x. \qedhere
+  \]
+\end{proof}
+
+\subsection{Exponential--Trigonometric Integrals via Complex Exponentials}\label{sis:subsec:exp-trig}
+
+For real constants $a,b$ not both zero, combine $\int \cos(bx)e^{ax}\dd x$ and $\int \sin(bx)e^{ax}\dd x$ into a single complex integral:
+\begin{align*}
+  \int \cos(bx)e^{ax}\dd x + i\int \sin(bx)e^{ax}\dd x
+  &= \int e^{ax} e^{bxi}\dd x
+  = \int e^{x(a+bi)}\dd x \\
+  &= \frac{1}{a+bi}e^{x(a+bi)} + C \\
+  &= \frac{a-bi}{a^2+b^2}e^{ax}\bigl(\cos(bx) + i\sin(bx)\bigr) + C \\
+  &= \frac{e^{ax}}{a^2+b^2}\Bigl(\bigl[a\cos(bx) + b\sin(bx)\bigr] \\
+  &\qquad\qquad\quad + i\bigl[a\sin(bx) - b\cos(bx)\bigr]\Bigr) + C.
+\end{align*}
+Equating real and imaginary parts yields both antiderivatives simultaneously:
+\begin{align}
+  \int \cos(bx)e^{ax}\dd x &= \frac{e^{ax}}{a^2+b^2}\bigl(a\cos(bx) + b\sin(bx)\bigr) + C, \label{sis:eq:int-exp-cos}\\
+  \int \sin(bx)e^{ax}\dd x &= \frac{e^{ax}}{a^2+b^2}\bigl(a\sin(bx) - b\cos(bx)\bigr) + C. \label{sis:eq:int-exp-sin}
+\end{align}
+
+\subsection{Coupled Trigonometric Integrals $I_1$ and $I_2$}\label{sis:subsec:coupled-trig}
+
+For real constants $a,b$ not both zero, consider the coupled integrals
+\[
+  I_1 \equiv \int \frac{\cos x}{a\cos x + b\sin x}\dd x,
+  \qquad
+  I_2 \equiv \int \frac{\sin x}{a\cos x + b\sin x}\dd x.
+\]
+Two linear combinations integrate immediately:
+\begin{align}
+  aI_1 + bI_2 &= \int 1\dd x = x + C_1, \label{sis:eq:coupled-1}\\
+  bI_1 - aI_2 &= \int \frac{b\cos x - a\sin x}{a\cos x + b\sin x}\dd x = \ln|a\cos x + b\sin x| + C_2, \label{sis:eq:coupled-2}
+\end{align}
+since $\frac{\mathrm{d}}{\mathrm{d}x}(a\cos x + b\sin x) = b\cos x - a\sin x$. Assuming $b \neq 0$, multiply \eqref{sis:eq:coupled-1} by $a/b$:
+\[
+  \frac{a^2}{b}I_1 + aI_2 = \frac{a}{b}x + C'.
+\]
+Adding \eqref{sis:eq:coupled-2} eliminates $I_2$:
+\[
+  I_1\left(\frac{a^2}{b} + b\right) = I_1\left(\frac{a^2+b^2}{b}\right) = \frac{a}{b}x + \ln|a\cos x + b\sin x| + \tilde{C},
+\]
+whence
+\begin{equation}\label{sis:eq:coupled-I1}
+  I_1 = \int \frac{\cos x}{a\cos x + b\sin x}\dd x
+  = \frac{ax}{a^2+b^2} + \frac{b\ln|a\cos x + b\sin x|}{a^2+b^2} + C.
+\end{equation}
+Solving \eqref{sis:eq:coupled-1} for $I_2 = \frac{x}{b} - \frac{a}{b}I_1 + C$ and substituting \eqref{sis:eq:coupled-I1} gives
+\begin{align}
+  I_2 = \int \frac{\sin x}{a\cos x + b\sin x}\dd x
+  &= \frac{x}{b} - \frac{a^2 x}{b(a^2+b^2)} - \frac{a\ln|a\cos x + b\sin x|}{a^2+b^2} + C \nonumber\\
+  &= \frac{bx}{a^2+b^2} - \frac{a\ln|a\cos x + b\sin x|}{a^2+b^2} + C. \label{sis:eq:coupled-I2}
+\end{align}
+(Direct differentiation verifies that \eqref{sis:eq:coupled-I1} and \eqref{sis:eq:coupled-I2} remain valid when $b = 0$ and $a \neq 0$ as well.)
+
+\subsection{Product Integral $\int \cos(ax)\sin(bx)\dd x$ via Complex Exponentials}\label{sis:subsec:cos-sin-product}
+
+For real numbers $a \neq \pm b$, using Euler's formulas $\cos(ax) = \frac{e^{axi}+e^{-axi}}{2}$ and $\sin(bx) = \frac{e^{bxi}-e^{-bxi}}{2i}$, we compute:
+\begin{align*}
+  \int \cos(ax)\sin(bx)\dd x
+  &= \int \frac{e^{axi} + e^{-axi}}{2}\cdot\frac{e^{bxi} - e^{-bxi}}{2i}\dd x \\
+  &= \frac{1}{4i}\int \left(e^{(a+b)xi} - e^{(a-b)xi} + e^{(b-a)xi} - e^{-(a+b)xi}\right)\dd x \\
+  &= \frac{1}{4i}\left[\frac{e^{(a+b)xi}}{(a+b)i} - \frac{e^{(a-b)xi}}{(a-b)i} + \frac{e^{(b-a)xi}}{(b-a)i} + \frac{e^{-(a+b)xi}}{(a+b)i}\right] + C \\
+  &= -\frac{1}{2}\left[\frac{e^{(a+b)xi} + e^{-(a+b)xi}}{2(a+b)} + \frac{e^{(a-b)xi} + e^{-(a-b)xi}}{2(b-a)}\right] + C \\
+  &= -\frac{1}{2}\left[\frac{\cos\bigl((a+b)x\bigr)}{a+b} + \frac{\cos\bigl((a-b)x\bigr)}{b-a}\right] + C,
+\end{align*}
+which simplifies to
+\begin{equation}\label{sis:eq:int-cos-sin}
+  \int \cos(ax)\sin(bx)\dd x
+  = \frac{\cos\bigl((a-b)x\bigr)}{2(a-b)} - \frac{\cos\bigl((a+b)x\bigr)}{2(a+b)} + C.
+\end{equation}
+
+\subsection{Sophomore's Dream}\label{sis:subsec:sophomores-dream}
+
+\begin{theorem}[Sophomore's Dream]\label{sis:thm:sophomores-dream}
+  \begin{equation}\label{sis:eq:sophomores-dream}
+    \int_0^1 x^{-x}\dd x = \sum_{n=1}^{\infty} n^{-n}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Rewrite the integrand using the exponential series:
+  \[
+    x^{-x} = e^{-x\ln x} = \sum_{n=0}^{\infty} \frac{(-x)^n (\ln x)^n}{n!}.
+  \]
+  Since $|x\ln x| \le e^{-1}$ on $(0,1]$, the series converges uniformly on $[0,1]$, permitting term-by-term integration:
+  \[
+    \int_0^1 x^{-x}\dd x
+    = \int_0^1 \sum_{n=0}^{\infty} \frac{(-x)^n (\ln x)^n}{n!}\dd x
+    = \sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\int_0^1 x^n (\ln x)^n\dd x.
+  \]
+  For each integer $n \ge 0$, make the substitution $x = e^{-u/(n+1)}$, so that $\ln x = -\frac{u}{n+1}$ and $\dd x = -\frac{1}{n+1}e^{-u/(n+1)}\dd u$. As $x$ goes from $0$ to $1$, $u$ goes from $\infty$ to $0$. Therefore
+  \begin{align*}
+    \int_0^1 x^n (\ln x)^n\dd x
+    &= \int_{\infty}^{0} e^{-u\frac{n}{n+1}} \left(\frac{-u}{n+1}\right)^n \left(\frac{-1}{n+1}\right) e^{-\frac{u}{n+1}}\dd u \\
+    &= \frac{(-1)^n}{(n+1)^{n+1}} \int_0^{\infty} u^n e^{-u}\dd u
+    = \frac{(-1)^n}{(n+1)^{n+1}}\Gamma(n+1)
+    = \frac{(-1)^n n!}{(n+1)^{n+1}}.
+  \end{align*}
+  Substituting this back into the sum cancels $(-1)^n/n!$ and yields
+  \[
+    \int_0^1 x^{-x}\dd x
+    = \sum_{n=0}^{\infty} \frac{1}{(n+1)^{n+1}}
+    = \sum_{n=1}^{\infty} n^{-n}. \qedhere
+  \]
+\end{proof}
+
+% ==============================================================================
+\section{Arithmetico-Geometric Series and First-Order Recurrences}\label{sis:sec:agp-recurrences}
+% ==============================================================================
+
+\subsection{Finite and Infinite Arithmetico-Geometric Series}\label{sis:subsec:agp-series}
+
+\begin{proposition}[Arithmetico-Geometric Series]\label{sis:prop:agp-series}
+  For $b \neq 0, 1$ and $n \ge 1$, the finite arithmetico-geometric sum
+  \[
+    X \equiv \frac{a}{b} + \frac{a+d}{b^2} + \frac{a+2d}{b^3} + \frac{a+3d}{b^4} + \cdots + \frac{a+(n-1)d}{b^n}
+  \]
+  is given by
+  \begin{equation}\label{sis:eq:agp-finite}
+    X = \frac{a}{b-1} - \frac{a+(n-1)d}{(b-1)b^n} + d\left[\frac{1 - 1/b^{n-1}}{(b-1)^2}\right].
+  \end{equation}
+  If $|b| > 1$ (in particular, $b > 1$), letting $n \to \infty$ gives the infinite sum
+  \begin{equation}\label{sis:eq:agp-infinite}
+    \sum_{k=1}^{\infty} \frac{a+(k-1)d}{b^k} = \frac{a}{b-1} + \frac{d}{(b-1)^2} = \frac{a(b-1) + d}{(b-1)^2}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Multiply $X$ by $1/b$:
+  \[
+    \frac{1}{b}X = \frac{a}{b^2} + \frac{a+d}{b^3} + \frac{a+2d}{b^4} + \cdots + \frac{a+(n-2)d}{b^n} + \frac{a+(n-1)d}{b^{n+1}}.
+  \]
+  Subtracting this from $X$ yields
+  \begin{align*}
+    X\left(1 - \frac{1}{b}\right)
+    &= \frac{a}{b} + \frac{d}{b^2} + \frac{d}{b^3} + \frac{d}{b^4} + \cdots + \frac{d}{b^n} - \frac{a+(n-1)d}{b^{n+1}}, \\
+    X\left(\frac{b-1}{b}\right)
+    &= \frac{a}{b} - \frac{a+(n-1)d}{b^{n+1}} + d\left(\frac{1}{b^2} + \frac{1}{b^3} + \frac{1}{b^4} + \cdots + \frac{1}{b^n}\right).
+  \end{align*}
+  To evaluate the geometric sum $y \equiv \frac{1}{b^2} + \frac{1}{b^3} + \cdots + \frac{1}{b^n}$, note that $\frac{1}{b}y = \frac{1}{b^3} + \frac{1}{b^4} + \cdots + \frac{1}{b^{n+1}}$, so
+  \[
+    y\left(1 - \frac{1}{b}\right) = \frac{1}{b^2} - \frac{1}{b^{n+1}}
+    \implies
+    y(b-1) = \frac{1}{b} - \frac{1}{b^n}
+    \implies
+    y = \frac{1 - 1/b^{n-1}}{b(b-1)}.
+  \]
+  Substituting $y$ into the expression for $X\left(\frac{b-1}{b}\right)$ gives
+  \[
+    X\left(\frac{b-1}{b}\right) = \frac{a}{b} - \frac{a+(n-1)d}{b\cdot b^n} + d\left[\frac{1 - 1/b^{n-1}}{b(b-1)}\right].
+  \]
+  Canceling $1/b$ and dividing by $b-1$ produces \eqref{sis:eq:agp-finite}. When $|b| > 1$, both $\frac{a+(n-1)d}{b^n} \to 0$ and $1/b^{n-1} \to 0$ as $n \to \infty$, giving \eqref{sis:eq:agp-infinite}.
+\end{proof}
+
+\begin{example}\label{sis:ex:agp-10}
+  For $\frac{1}{10} + \frac{2}{10^2} + \frac{3}{10^3} + \frac{4}{10^4} + \cdots$, we have $b = 10$, $a = 1$, $d = 1$, so \eqref{sis:eq:agp-infinite} gives
+  \[
+    \sum_{n=1}^{\infty} \frac{n}{10^n} = \frac{1\cdot 9 + 1}{9^2} = \frac{10}{81}.
+  \]
+\end{example}
+
+\subsection{The Series $\sum_{n=1}^{\infty} n/b^n$}\label{sis:subsec:n-over-bn}
+
+Setting $a = 1$ and $d = 1$ in \eqref{sis:eq:agp-infinite} gives, for any $b > 1$,
+\begin{equation}\label{sis:eq:sum-n-over-bn}
+  \sum_{n=1}^{\infty} \frac{n}{b^n} = \frac{1(b-1) + 1}{(b-1)^2} = \frac{b}{(b-1)^2}.
+\end{equation}
+Since the ordinary geometric series satisfies
+\[
+  \sum_{n=1}^{\infty} \frac{1}{b^n} = \frac{1/b}{1 - 1/b} = \frac{1}{b-1},
+\]
+we immediately obtain the proportional relation
+\begin{equation}\label{sis:eq:n-over-bn-ratio}
+  \sum_{n=1}^{\infty} \frac{n}{b^n} = \frac{b}{b-1}\sum_{n=1}^{\infty} \frac{1}{b^n}, \qquad b > 1.
+\end{equation}
+In particular:
+\begin{itemize}
+  \item For $b = 2$: $\frac{1}{2} + \frac{2}{2^2} + \frac{3}{2^3} + \frac{4}{2^4} + \frac{5}{2^5} + \cdots = 2$, whereas $\sum_{n=1}^{\infty} \frac{1}{2^n} = 1$, so $\sum_{n=1}^{\infty} \frac{n}{2^n} = 2\sum_{n=1}^{\infty} \frac{1}{2^n}$.
+  \item For $b = 3$: $\sum_{n=1}^{\infty} \frac{n}{3^n} = \frac{3}{2^2} = \frac{3}{2}\sum_{n=1}^{\infty} \frac{1}{3^n}$.
+\end{itemize}
+
+\subsection{First-Order Multiplicative Recurrences}\label{sis:subsec:first-order-recurrences}
+
+Consider first the constant-coefficient recurrence
+\[
+  t(n+1) = a\,t(n), \qquad t(1) = t_0.
+\]
+Iterating gives $t(2) = a t_0$, $t(3) = a^2 t_0$, $t(4) = a^3 t_0$, and in general
+\begin{equation}\label{sis:eq:const-mult-recurrence}
+  t(n) = a^{n-1} t_0, \qquad n \ge 1.
+\end{equation}
+
+More generally, consider a variable-coefficient multiplicative recurrence
+\[
+  t_{n+1} = f(n)\,t_n
+\]
+with initial term $t_0$. Unrolling the recurrence yields $t_n = t_0 \prod_{k=0}^{n-1} f(k)$. For example, if $f(n) = (n+c)^x$, then
+\[
+  t_1 = c^x t_0, \qquad t_2 = \bigl((c+1)c\bigr)^x t_0, \qquad \dots,
+\]
+and in general, for $c \in \Z^+$,
+\begin{equation}\label{sis:eq:var-mult-recurrence}
+  t_n = \left(\prod_{k=0}^{n-1}(c+k)\right)^x t_0 = \left(\frac{(c+n-1)!}{(c-1)!}\right)^x t_0.
+\end{equation}
+
+% ==============================================================================
+\section{Euler's Infinite Product-to-Series $q$-Identities}\label{sis:sec:euler-q-identities}
+% ==============================================================================
+
+\begin{theorem}[Euler's Product-to-Series $q$-Identities]\label{sis:thm:euler-q}
+  For $|x| < 1$ and $z \in \C$,
+  \begin{align}
+    \prod_{j=0}^{\infty} \left(1 + z x^{2j+1}\right)
+    &= (1+zx)(1+zx^3)(1+zx^5)\cdots \nonumber\\
+    &= \sum_{n=0}^{\infty} \frac{x^{n^2}}{(1-x^2)(1-x^4)\cdots(1-x^{2n})} z^n, \label{sis:eq:euler-q-odd}\\
+    \prod_{j=0}^{\infty} \left(1 + z x^{2j}\right)
+    &= (1+z)(1+zx^2)(1+zx^4)\cdots \nonumber\\
+    &= \sum_{n=0}^{\infty} \frac{x^{n(n-1)}}{(1-x^2)(1-x^4)\cdots(1-x^{2n})} z^n, \label{sis:eq:euler-q-even}
+  \end{align}
+  where the empty product in the denominator for $n = 0$ is understood to be $1$.
+\end{theorem}
+
+\begin{proof}
+  For \eqref{sis:eq:euler-q-odd}, examine
+  \[
+    F(x,z) \equiv \prod_{j=0}^{\infty} \left(1 + z x^{2j+1}\right) = (1+zx)(1+zx^3)(1+zx^5)\cdots.
+  \]
+  Replacing $z$ by $zx^2$ shifts every factor by one index:
+  \[
+    F(x, zx^2) = (1+zx^3)(1+zx^5)(1+zx^7)\cdots,
+  \]
+  which yields the functional equation
+  \[
+    F(x,z) = (1+zx)F(x, zx^2).
+  \]
+  Expand $F(x,z)$ as a power series in $z$:
+  \[
+    F(x,z) = \sum_{n=0}^{\infty} A_n(x) z^n,
+  \]
+  where $A_0(x) = F(x,0) = 1$ directly from the product definition. Substituting into the functional equation gives
+  \[
+    \sum_{n=0}^{\infty} A_n(x)(zx^2)^n + \sum_{n=0}^{\infty} A_n(x) xz(zx^2)^n = \sum_{n=0}^{\infty} A_n(x) z^n.
+  \]
+  Re-indexing the second sum via $n \mapsto n-1$ and separating the $n = 0$ terms (which cancel $A_0(x) - A_0(x) = 0$) yields
+  \[
+    \sum_{n=1}^{\infty} A_n(x) x^{2n} z^n + \sum_{n=1}^{\infty} A_{n-1}(x) x^{2n-1} z^n - \sum_{n=1}^{\infty} A_n(x) z^n = 0.
+  \]
+  Equating the coefficient of $z^n$ to zero for each $n \ge 1$ gives
+  \[
+    A_n(x) x^{2n} + A_{n-1}(x) x^{2n-1} - A_n(x) = 0
+    \implies
+    A_n(x) = \frac{A_{n-1}(x)\,x^{2n-1}}{1 - x^{2n}}.
+  \]
+  Iterating from $A_0(x) = 1$:
+  \begin{align*}
+    A_1(x) &= \frac{x}{1-x^2}, &
+    A_2(x) &= \frac{x\cdot x^3}{(1-x^2)(1-x^4)}, \\
+    A_3(x) &= \frac{x\cdot x^3\cdot x^5}{(1-x^2)(1-x^4)(1-x^6)}, &
+    &\dots
+  \end{align*}
+  In general, the exponent of $x$ in the numerator of $A_n(x)$ is the sum of the first $n$ odd integers:
+  \begin{align*}
+    (2n-1) + (2n-3) + (2n-5) + \cdots + 1
+    &= (2n)n - \bigl(1 + 3 + 5 + \cdots + (2n-1)\bigr) \\
+    &= 2n^2 - \frac{n}{2}\bigl(1 + (2n-1)\bigr)
+    = 2n^2 - n^2 = n^2.
+  \end{align*}
+  Hence
+  \[
+    A_n(x) = \frac{x^{n^2}}{(1-x^2)(1-x^4)\cdots(1-x^{2n})},
+  \]
+  proving \eqref{sis:eq:euler-q-odd}.
+
+  For \eqref{sis:eq:euler-q-even}, let $F(x,z) = (1+z)(1+zx^2)(1+zx^4)\cdots = \sum_{n=0}^{\infty} A_n(x) z^n$. The exact same argument applies with $A_0(x) = 1$, except that the functional equation becomes
+  \[
+    F(x,z) = (1+z)F(x, zx^2),
+  \]
+  which gives the recurrence
+  \[
+    A_n(x) = \frac{A_{n-1}(x)\,x^{2n-2}}{1 - x^{2n}}.
+  \]
+  The exponent of $x$ in the numerator of $A_n(x)$ is now
+  \begin{align*}
+    (2n-2) + (2n-4) + (2n-6) + \cdots + 0
+    &= (2n)n - (2 + 4 + 6 + \cdots + 2n) \\
+    &= 2n^2 - \frac{n}{2}(2 + 2n) \\
+    &= n(2n) - n(n+1) = n(n-1),
+  \end{align*}
+  giving $A_n(x) = \frac{x^{n(n-1)}}{(1-x^2)(1-x^4)\cdots(1-x^{2n})}$ and hence \eqref{sis:eq:euler-q-even}.
+\end{proof}
+
+% ==============================================================================
+\section{Roots-of-Unity Sine Product Identity}\label{sis:sec:sine-product}
+% ==============================================================================
+
+\begin{theorem}[Finite Sine Product Identity]\label{sis:thm:sine-product}
+  For every integer $m \ge 2$,
+  \begin{equation}\label{sis:eq:sine-product}
+    \prod_{n=1}^{m-1} \sin\!\left(\frac{n\pi}{m}\right) = \frac{m}{2^{m-1}}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  The roots of the cyclotomic-type polynomial $1 + z + z^2 + \cdots + z^{m-1} = \frac{z^m - 1}{z - 1}$ are the non-trivial $m$-th roots of unity $e^{2\pi i n/m}$ ($1 \le n \le m-1$), so
+  \[
+    1 + z + z^2 + \cdots + z^{m-1}
+    = \left(z - e^{2\pi i/m}\right)\left(z - e^{4\pi i/m}\right)\cdots\left(z - e^{2(m-1)\pi i/m}\right).
+  \]
+  Setting $z = 1$ gives
+  \[
+    m = \left(1 - e^{2\pi i/m}\right)\left(1 - e^{4\pi i/m}\right)\cdots\left(1 - e^{2(m-1)\pi i/m}\right).
+  \]
+  Taking the complex conjugate of both sides gives
+  \[
+    m = \left(1 - e^{-2\pi i/m}\right)\left(1 - e^{-4\pi i/m}\right)\cdots\left(1 - e^{-2(m-1)\pi i/m}\right).
+  \]
+  Multiplying the two equations together yields
+  \[
+    m^2 = \prod_{n=1}^{m-1} \left(1 - e^{2\pi i n/m}\right)\left(1 - e^{-2\pi i n/m}\right).
+  \]
+  For any real $k$,
+  \[
+    \left(1 - e^{ki}\right)\left(1 - e^{-ki}\right)
+    = 1 - e^{ki} - e^{-ki} + 1
+    = 2 - \left(e^{ki} + e^{-ki}\right)
+    = 2 - 2\cos k.
+  \]
+  Applying this to each factor with $k = 2n\pi/m$, we obtain
+  \begin{align*}
+    m^2
+    &= \left(2 - 2\cos\!\left(\frac{2\pi}{m}\right)\right)\left(2 - 2\cos\!\left(\frac{4\pi}{m}\right)\right)\cdots\left(2 - 2\cos\!\left(\frac{2(m-1)\pi}{m}\right)\right) \\
+    &= 2^{m-1}\left(1 - \cos\!\left(\frac{2\pi}{m}\right)\right)\left(1 - \cos\!\left(\frac{4\pi}{m}\right)\right)\cdots\left(1 - \cos\!\left(\frac{2(m-1)\pi}{m}\right)\right).
+  \end{align*}
+  Using the half-angle identity $\cos(2x) = \cos^2 x - \sin^2 x = 1 - 2\sin^2 x$, so that $1 - \cos(2x) = 2\sin^2 x$, each factor contributes another factor of $2$:
+  \[
+    m^2 = 2^{m-1}\cdot 2^{m-1}\sin^2\!\left(\frac{\pi}{m}\right)\sin^2\!\left(\frac{2\pi}{m}\right)\cdots\sin^2\!\left(\frac{(m-1)\pi}{m}\right).
+  \]
+  Since $\sin(n\pi/m) > 0$ for all $1 \le n \le m-1$, taking the positive square root of both sides gives
+  \[
+    m = 2^{m-1}\sin\!\left(\frac{\pi}{m}\right)\sin\!\left(\frac{2\pi}{m}\right)\cdots\sin\!\left(\frac{(m-1)\pi}{m}\right),
+  \]
+  which rearranges to \eqref{sis:eq:sine-product}.
+\end{proof}
+
+\begin{example}\label{sis:ex:sine-product}
+  \leavevmode
+  \begin{itemize}
+    \item For $m = 3$: $\sin\!\left(\frac{\pi}{3}\right)\sin\!\left(\frac{2\pi}{3}\right) = \frac{3}{2^2} = \frac{3}{4}$.
+    \item For $m = 4$: $\sin\!\left(\frac{\pi}{4}\right)\sin\!\left(\frac{2\pi}{4}\right)\sin\!\left(\frac{3\pi}{4}\right) = \frac{4}{2^3} = \frac{1}{2}$.
+  \end{itemize}
+\end{example}
+
+\end{document}

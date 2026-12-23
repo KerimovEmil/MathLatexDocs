@@ -1,0 +1,330 @@
+\documentclass[a4paper]{article}
+
+\input{preamble}
+
+\title{Properties of Fourier Series}
+\author{Emil Kerimov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Properties of Fourier Series}\label{fs:fourier}
+A function $f(x)$ can be written as the series shown in~\cref{fs:fourier_series}, known as a Fourier Series. The following provides derivation of the properties of Fourier Series.
+
+\begin{equation}\label{fs:fourier_series}
+f(x) = a_0 + \sum\limits_{n=1}^{\infty} a_n cos(n x) + b_n sin(n x)
+\end{equation}
+
+
+\subsection{Trigonometric Addition Identities}\label{fs:trig_identities_addittion}
+Recall equations~\cref{fs:cos_a_plus_b,fs:cos_a_minus_b,fs:sin_a_plus_b,fs:sin_a_minus_b}
+
+\begin{equation}\label{fs:cos_a_plus_b}
+cos(a+b) = cos(a) cos(b) - sin(a) sin(b)
+\end{equation}
+\begin{equation}\label{fs:cos_a_minus_b}
+cos(a-b) = cos(a) cos(b) + sin(a) sin(b)
+\end{equation}
+\begin{equation}\label{fs:sin_a_plus_b}
+sin(a+b) = sin(a) cos(b) + sin(b) cos(a)
+\end{equation}
+\begin{equation}\label{fs:sin_a_minus_b}
+sin(a-b) = sin(a) cos(b) - sin(b) cos(b)
+\end{equation}
+
+From equations~\cref{fs:cos_a_plus_b,fs:cos_a_minus_b,fs:sin_a_plus_b,fs:sin_a_minus_b} we obtain ~\cref{fs:cos_a_times_cos_b,fs:sin_a_times_cos_b,fs:sin_a_times_sin_b}
+
+\begin{equation}\label{fs:cos_a_times_cos_b}
+cos(a) cos(b) = \frac{1}{2} (cos(a+b) + cos(a-b))
+\end{equation}
+\begin{equation}\label{fs:sin_a_times_cos_b}
+sin(a) cos(b)  = \frac{1}{2}(sin(a+b) + sin(a-b))
+\end{equation}
+\begin{equation}\label{fs:sin_a_times_sin_b}
+sin(a) sin(b)  = \frac{1}{2}(cos(a-b) - cos(a+b))
+\end{equation}
+
+\subsection{Orthogonality Integrals}\label{fs:integrals}
+Since $sin(n x)$ is an odd function, its integral  over a symmetric region is zero.
+\begin{equation}\label{fs:int_sin_nx}
+\int \limits_{-\pi}^{\pi} sin(n x) dx = 0
+\end{equation}
+
+Since $n$ is an integer, and assuming $n>0$, we obtain the following.
+\begin{equation}\label{fs:int_cos_nx}
+\int \limits_{-\pi}^{\pi} cos(n x) dx = \frac{2 sin(\pi n)}{n}=0
+\end{equation}
+
+Since $sin(m x) cos(n x)$ is an odd function, its integral  over a symmetric region is zero.
+\begin{equation}\label{fs:int_sin_mx_cos_nx}
+\int \limits_{-\pi}^{\pi} sin(m x) cos(n x) dx = 0
+\end{equation}
+
+Use~\cref{fs:cos_a_times_cos_b} to write the following.
+\begin{multline}\label{fs:int_cos_mx_cos_nx}
+\int \limits_{-\pi}^{\pi} cos(m x) cos(n x) dx = 
+\frac{1}{2} \int \limits_{-\pi}^{\pi} cos((n+m) x) dx + \frac{1}{2} \int \limits_{-\pi}^{\pi}
+cos((n-m) x) dx \\
+=\begin{cases} 0, & m \neq n \\ \pi, &m=n \end{cases}
+\end{multline}
+
+Using~\cref{fs:sin_a_times_sin_b} we obtain the following.
+\begin{multline}\label{fs:int_sin_mx_sin_nx}
+\int \limits_{-\pi}^{\pi} sin(m x) sin(n x) dx
+=\frac{1}{2} \int \limits_{-\pi}^{\pi} cos((n-m) x) dx - \frac{1}{2} \int \limits_{-\pi}^{\pi}
+cos((n+m) x) dx \\
+=\begin{cases} 0, & m \neq n \\ \pi, &m=n \end{cases}
+\end{multline}
+
+
+\subsection{$a_0$ Coefficient}\label{fs:a0_coefficient}
+Integrate both sides of~\cref{fs:fourier_series} to obtain:
+\[\int \limits_{-\pi}^{\pi} f(x) dx = \int \limits_{-\pi}^{\pi} a_0 dx + \sum \limits_{n=1}^{\infty} (a_n \int \limits_{-\pi}^{\pi} cos(n x) dx + b_n \int \limits_{-\pi}^{\pi} sin(n x) dx)\]
+Using \cref{fs:int_sin_nx,fs:int_cos_nx} the sum terms become zero.
+\[=\int \limits_{-\pi}^{\pi} a_0 +0+0=a_0 x|_{-\pi}^{\pi}=a_0 \pi + a_0 \pi = 2\pi a_0\]
+And thus we obtain
+\begin{equation}\label{fs:a0}
+a_0 = \frac{\int \limits_{-\pi}^{\pi} f(x) dx}{2\pi}
+\end{equation}
+
+\subsection{$a_n$ Coefficients}\label{fs:an_coefficient}
+Multiply both sides of~\cref{fs:fourier_series} by $cos(m x)$ to obtain:
+\[f(x) cos(m x)= a_0 cos(m x) + \sum\limits_{n=1}^{\infty} a_n cos(n x) cos(m x) + b_n sin(n x) cos(m x)\]
+Integrate both sides.
+\[\int \limits_{-\pi}^{\pi}f(x) cos(m x) dx= a_0 \int \limits_{-\pi}^{\pi} cos(m x) dx 
++ \sum\limits_{n=1}^{\infty} (
+a_n \int \limits_{-\pi}^{\pi}cos(n x) cos(m x) dx
++ b_n \int \limits_{-\pi}^{\pi} sin(n x) cos(m x) dx
+)\]
+$\rightarrow \int \limits_{-\pi}^{\pi} cos(m x) dx=0$ (from~\cref{fs:int_cos_nx})\\
+$\rightarrow \sum\limits_{n=1}^{\infty} (
+a_n \int \limits_{-\pi}^{\pi}cos(n x) cos(m x) dx = \int \limits_{-\pi}^{\pi} a_m cos(m x) cos (m x) + \sum \limits_{n=1, n\neq m}^{\infty} \int \limits_{-\pi}^{\pi} cos(n x) cos(m x)$, which (from~\cref{fs:int_cos_mx_cos_nx}) is equal to $a_m \pi + \sum \limits_{n=1, n\neq m}^{\infty} 0 = a_m \pi$.\\
+$\rightarrow \int \limits_{-\pi}^{\pi} sin(n x) cos(m x) dx = 0$ (from~\cref{fs:int_sin_mx_sin_nx}).
+Thus we obtain:
+\[\int \limits_{-\pi}^{\pi}f(x) cos(m x) dx = 0+a_m \pi + 0\]
+And thus:
+\[a_m = \frac{\int \limits_{-\pi}^{\pi} f(x) cos(m x) dx}{\pi}\]
+Which, by changing the index from $m$ to $n$ gives:
+\begin{equation}\label{fs:an}
+a_n = \frac{\int \limits_{-\pi}^{\pi} f(x) cos(n x) dx}{\pi}
+\end{equation}
+
+\subsection{$b_n$ Coefficients}\label{fs:bn_coefficient}
+Using similar arguments to~\cref{fs:an_coefficient} we obtain:
+\begin{equation}\label{fs:bn}
+b_n = \frac{\int \limits_{-\pi}^{\pi} f(x) sin(n x) dx}{\pi}
+\end{equation}
+
+\section{Fourier Series on $[-L, L]$ and Classical Examples}\label{fs:sec:general_interval}
+
+Assume $f(x)$ is defined and integrable on $[-L, L]$ (with $L > 0$) and extended $2L$-periodically so that $f(x + 2L) = f(x)$. Applying the change of variables $t = \frac{\pi x}{L}$ (so that $t \in [-\pi, \pi]$) to the derivation on $[-\pi, \pi]$ in~\cref{fs:a0,fs:an,fs:bn}, we obtain the Fourier series expansion on $[-L, L]$:
+\begin{equation}\label{fs:general_series}
+f(x) = a_0 + \sum_{n=1}^{\infty} \left[ a_n \cos\!\left(\frac{n\pi x}{L}\right) + b_n \sin\!\left(\frac{n\pi x}{L}\right) \right],
+\end{equation}
+where the Fourier coefficients are given by
+\begin{equation}\label{fs:general_coeffs}
+\begin{aligned}
+a_0 &= \frac{1}{2L} \int_{-L}^{L} f(x) \dd x, \\
+a_n &= \frac{1}{L} \int_{-L}^{L} f(x) \cos\!\left(\frac{n\pi x}{L}\right) \dd x, \\
+b_n &= \frac{1}{L} \int_{-L}^{L} f(x) \sin\!\left(\frac{n\pi x}{L}\right) \dd x.
+\end{aligned}
+\end{equation}
+
+\subsection{Square Wave and the Leibniz Series for $\pi/4$}\label{fs:subsec:square_wave}
+
+Consider the $2L$-periodic square wave defined on $[-L, L)$ by
+\begin{equation}\label{fs:square_wave_def}
+f(x) = \begin{cases}
+0, & -L \le x < 0, \\
+1, & 0 \le x < L,
+\end{cases}
+\qquad f(x + 2L) = f(x).
+\end{equation}
+Computing the Fourier coefficients from~\cref{fs:general_coeffs}:
+\begin{align*}
+a_0 &= \frac{1}{2L} \int_{0}^{L} 1 \dd x = \frac{1}{2}, \\
+a_n &= \frac{1}{L} \int_{0}^{L} \cos\!\left(\frac{n\pi x}{L}\right) \dd x = \frac{1}{L} \cdot \frac{L}{n\pi} \sin\!\left(\frac{n\pi x}{L}\right)\Bigg|_{0}^{L} = \frac{\sin(n\pi)}{n\pi} = 0, \\
+b_n &= \frac{1}{L} \int_{0}^{L} \sin\!\left(\frac{n\pi x}{L}\right) \dd x = \frac{1}{L} \cdot \frac{L}{n\pi} \left[-\cos\!\left(\frac{n\pi x}{L}\right)\right]_{0}^{L} = \frac{1 - \cos(n\pi)}{n\pi} =
+\begin{cases}
+0, & n \text{ even}, \\
+\dfrac{2}{n\pi}, & n \text{ odd}.
+\end{cases}
+\end{align*}
+Hence, for all $x$ not equal to an integer multiple of $L$ (the jump discontinuities of $f$),
+\begin{equation}\label{fs:square_wave_series}
+f(x) = \frac{1}{2} + \frac{2}{\pi}\sin\!\left(\frac{\pi x}{L}\right) + \frac{2}{3\pi}\sin\!\left(\frac{3\pi x}{L}\right) + \frac{2}{5\pi}\sin\!\left(\frac{5\pi x}{L}\right) + \cdots = \frac{1}{2} + \sum_{k=1}^{\infty} \frac{2}{(2k-1)\pi} \sin\!\left(\frac{(2k-1)\pi x}{L}\right).
+\end{equation}
+Evaluating~\cref{fs:square_wave_series} at $x = L/2$ (for example $x = \pi/2$ when $L = \pi$), where $f(L/2) = 1$ and $\sin\!\left(\frac{(2k-1)\pi}{2}\right) = (-1)^{k+1}$, gives
+\[
+1 = \frac{1}{2} + \frac{2}{\pi} \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{2k-1}
+\implies \frac{1}{2} = \frac{2}{\pi} \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{2k-1},
+\]
+which yields the Leibniz formula for $\pi/4$:
+\begin{equation}\label{fs:leibniz_pi4}
+\boxed{\frac{\pi}{4} = \sum_{k=1}^{\infty} \frac{(-1)^{k+1}}{2k-1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots}
+\end{equation}
+
+\subsection{Triangle Wave and the Sum of Odd Reciprocal Squares}\label{fs:subsec:triangle_wave}
+
+Consider the $2$-periodic triangle wave ($L = 1$) defined on $[-1, 1]$ by
+\begin{equation}\label{fs:triangle_wave_def}
+f(x) = |x| \quad \text{for } -1 \le x \le 1, \qquad f(x + 2) = f(x) \quad \forall x \in \R.
+\end{equation}
+Computing the Fourier coefficients with $L = 1$:
+\begin{align*}
+a_0 &= \frac{1}{2} \int_{-1}^{1} |x| \dd x = \frac{1}{2} \left( \int_{-1}^{0} (-x) \dd x + \int_{0}^{1} x \dd x \right) = \frac{1}{2} \left( \left[-\frac{x^2}{2}\right]_{-1}^{0} + \left[\frac{x^2}{2}\right]_{0}^{1} \right) = \frac{1}{2}\left(\frac{1}{2} + \frac{1}{2}\right) = \frac{1}{2}.
+\end{align*}
+Since $|x|\cos(n\pi x)$ is even, integrating by parts yields
+\begin{align*}
+a_n &= \int_{-1}^{0} (-x)\cos(n\pi x)\dd x + \int_{0}^{1} x\cos(n\pi x)\dd x = 2 \int_{0}^{1} x\cos(n\pi x)\dd x \\
+    &= 2 \left[\frac{x}{n\pi}\sin(n\pi x)\right]_{0}^{1} - \frac{2}{n\pi} \int_{0}^{1} \sin(n\pi x)\dd x \\
+    &= 0 + \frac{2}{(n\pi)^2} \Big[\cos(n\pi x)\Big]_{0}^{1} = \frac{2}{(n\pi)^2}\bigl(\cos(n\pi) - 1\bigr) =
+    \begin{cases}
+    0, & n \text{ even}, \\
+    -\dfrac{4}{(n\pi)^2}, & n \text{ odd}.
+    \end{cases}
+\end{align*}
+Since $|x|\sin(n\pi x)$ is an odd function, $b_n = \int_{-1}^{1} |x|\sin(n\pi x)\dd x = 0$. Therefore, because $f$ is continuous everywhere,
+\begin{equation}\label{fs:triangle_wave_series}
+f(x) = \frac{1}{2} - \frac{4}{\pi^2}\cos(\pi x) - \frac{4}{9\pi^2}\cos(3\pi x) - \frac{4}{25\pi^2}\cos(5\pi x) - \cdots = \frac{1}{2} - \sum_{k=1}^{\infty} \frac{4}{(2k-1)^2 \pi^2} \cos\bigl((2k-1)\pi x\bigr)
+\end{equation}
+for all $x \in \R$. Setting $x = 0$ (where $f(0) = 0$ and $\cos(0) = 1$) gives
+\[
+0 = \frac{1}{2} - \frac{4}{\pi^2} \sum_{k=1}^{\infty} \frac{1}{(2k-1)^2}
+\implies \frac{4}{\pi^2} \sum_{k=1}^{\infty} \frac{1}{(2k-1)^2} = \frac{1}{2},
+\]
+and hence
+\begin{equation}\label{fs:odd_reciprocal_squares}
+\boxed{\frac{\pi^2}{8} = \sum_{k=1}^{\infty} \frac{1}{(2k-1)^2} = 1 + \frac{1}{3^2} + \frac{1}{5^2} + \frac{1}{7^2} + \frac{1}{9^2} + \cdots}
+\end{equation}
+
+\subsection{Fourier Series of $x^2$ on $[-1, 1]$ and Basel-Type Sums}\label{fs:subsec:x_squared}
+
+Consider $f(x) = x^2$ on $-1 \le x \le 1$, extended $2$-periodically ($L = 1$). We compute the Fourier coefficients:
+\[
+a_0 = \frac{1}{2} \int_{-1}^{1} x^2 \dd x = \frac{1}{2} \left[\frac{x^3}{3}\right]_{-1}^{1} = \frac{1}{6} + \frac{1}{6} = \frac{1}{3}.
+\]
+For $a_n$, we integrate by parts twice:
+\begin{align*}
+a_n &= \int_{-1}^{1} x^2 \cos(n\pi x) \dd x \\
+    &= \left[\frac{x^2}{n\pi}\sin(n\pi x)\right]_{-1}^{1} - \frac{2}{n\pi} \int_{-1}^{1} x\sin(n\pi x)\dd x \\
+    &= -\frac{2}{n\pi} \left( \left[-\frac{x}{n\pi}\cos(n\pi x)\right]_{-1}^{1} + \frac{1}{n\pi} \int_{-1}^{1} \cos(n\pi x)\dd x \right) \\
+    &= -\frac{2}{n\pi} \left( -\frac{1}{n\pi}\bigl(\cos(n\pi) + \cos(n\pi)\bigr) + \frac{1}{(n\pi)^2}\bigl(\sin(n\pi) + \sin(n\pi)\bigr) \right) \\
+    &= \frac{4\cos(n\pi)}{n^2\pi^2} = \frac{4(-1)^n}{n^2\pi^2}.
+\end{align*}
+Since $x^2\sin(n\pi x)$ is odd, $b_n = \int_{-1}^{1} x^2 \sin(n\pi x)\dd x = 0$. Consequently, for $-1 \le x \le 1$,
+\begin{equation}\label{fs:x_squared_series}
+x^2 = \frac{1}{3} + \frac{4}{\pi^2} \sum_{n=1}^{\infty} \frac{(-1)^n}{n^2} \cos(n\pi x).
+\end{equation}
+
+Evaluating~\cref{fs:x_squared_series} at special points produces several classical series identities:
+\begin{enumerate}
+  \item \textbf{Setting $x = 1$ (Basel problem):} Since $\cos(n\pi) = (-1)^n$, we have $(-1)^n \cos(n\pi) = 1$, so
+  \[
+  1 = \frac{1}{3} + \frac{4}{\pi^2} \sum_{n=1}^{\infty} \frac{1}{n^2}
+  \implies \frac{2}{3} = \frac{4}{\pi^2} \sum_{n=1}^{\infty} \frac{1}{n^2}
+  \implies \boxed{\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}}.
+  \]
+  \item \textbf{Setting $x = 0$ (Alternating Basel sum):} Since $\cos(0) = 1$,
+  \[
+  0 = \frac{1}{3} + \frac{4}{\pi^2} \sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}
+  \implies -\frac{1}{3} = \frac{4}{\pi^2} \sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}
+  \implies \boxed{\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2} = \frac{\pi^2}{12}}.
+  \]
+  \item \textbf{Even reciprocal squares:} Subtracting~\cref{fs:odd_reciprocal_squares} from the Basel sum above yields
+  \begin{equation}\label{fs:even_reciprocal_squares}
+  \frac{1}{2^2} + \frac{1}{4^2} + \frac{1}{6^2} + \cdots = \frac{\pi^2}{6} - \frac{\pi^2}{8} = \frac{(4-3)\pi^2}{24} = \boxed{\frac{\pi^2}{24}}.
+  \end{equation}
+\end{enumerate}
+
+\section{Another Proof of $\zeta(2) = \pi^2/6$ via $\ln(1 - e^{ix})$ and Extension to $\zeta(4)$}\label{fs:sec:zeta_log_proof}
+
+Beyond Euler's product expansion of $\sin x$ and the Fourier series of $f(x) = x^2$ in~\cref{fs:subsec:x_squared}, we can obtain $\zeta(2) = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$---and, by repeated integration, $\zeta(2m)$ such as $\zeta(4) = \frac{\pi^4}{90}$---from the complex logarithm $\ln(1 - e^{ix})$.
+
+\subsection{Fourier Sine Series of $(\pi - x)/2$}\label{fs:subsec:sawtooth_log}
+
+Let $y(t) = \ln(1 - t)$. Its derivatives at $t = 0$ are
+\begin{align*}
+y(t) &= \ln(1 - t), & y(0) &= 0, \\
+y'(t) &= -\frac{1}{1 - t}, & y'(0) &= -1, \\
+y''(t) &= -\frac{1}{(1 - t)^2}, & y''(0) &= -1, \\
+y'''(t) &= -\frac{2}{(1 - t)^3}, & y'''(0) &= -2, \\
+y^{(n)}(t) &= -\frac{(n-1)!}{(1 - t)^n}, & y^{(n)}(0) &= -(n-1)! \quad (n \ge 1).
+\end{align*}
+By Taylor's theorem at $t = 0$,
+\begin{equation}\label{fs:maclaurin_log}
+\ln(1 - t) = -\left(t + \frac{t^2}{2} + \frac{t^3}{3} + \cdots\right) = -\sum_{n=1}^{\infty} \frac{t^n}{n},
+\end{equation}
+which has radius of convergence $1$ and converges on the unit circle $|t| = 1$ away from $t = 1$. Substituting $t = e^{ix}$ for $0 < x < 2\pi$ gives
+\begin{equation}\label{fs:log_eix}
+w = \ln(1 - e^{ix}) = -\sum_{n=1}^{\infty} \frac{e^{inx}}{n} = -\sum_{n=1}^{\infty} \frac{\cos(nx)}{n} - i \sum_{n=1}^{\infty} \frac{\sin(nx)}{n},
+\end{equation}
+so that
+\begin{equation}\label{fs:im_w_series}
+\operatorname{Im}(w) = -\sum_{n=1}^{\infty} \frac{\sin(nx)}{n}.
+\end{equation}
+
+On the other hand, writing $w = a + ib$ with $a, b \in \R$, we have
+\[
+e^w = 1 - e^{ix} = (1 - \cos x) - i\sin x = e^a e^{ib} = e^a \cos b + i e^a \sin b.
+\]
+For $0 < x < 2\pi$, we have $1 - \cos x > 0$, so the principal imaginary part $b = \operatorname{Im}(w) \in (-\frac{\pi}{2}, \frac{\pi}{2})$ satisfies
+\[
+b = \arctan\!\left(\frac{e^a \sin b}{e^a \cos b}\right) = \arctan\!\left(\frac{-\sin x}{1 - \cos x}\right).
+\]
+Applying the half-angle identities $\sin x = 2\sin\!\left(\frac{x}{2}\right)\cos\!\left(\frac{x}{2}\right)$ and $1 - \cos x = 2\sin^2\!\left(\frac{x}{2}\right)$, together with the cofunction identity
+\[
+\frac{1}{\tan(x/2)} = \cot\!\left(\frac{x}{2}\right) = \frac{\cos(x/2)}{\sin(x/2)} = \frac{\sin(\frac{\pi}{2} - \frac{x}{2})}{\cos(\frac{\pi}{2} - \frac{x}{2})} = \tan\!\left(\frac{\pi}{2} - \frac{x}{2}\right),
+\]
+we compute
+\begin{align*}
+b &= \arctan\!\left(\frac{-2\sin(x/2)\cos(x/2)}{2\sin^2(x/2)}\right) \\
+  &= -\arctan\!\left(\frac{1}{\tan(x/2)}\right) \\
+  &= -\arctan\!\left(\tan\!\left(\frac{\pi}{2} - \frac{x}{2}\right)\right) = \frac{x}{2} - \frac{\pi}{2},
+\end{align*}
+since $\frac{\pi}{2} - \frac{x}{2} \in (-\frac{\pi}{2}, \frac{\pi}{2})$ for $0 < x < 2\pi$. Equating this with~\cref{fs:im_w_series} yields the Fourier sine series
+\begin{equation}\label{fs:sawtooth_sine_series}
+\boxed{\frac{\pi}{2} - \frac{x}{2} = \sum_{n=1}^{\infty} \frac{\sin(nx)}{n}}, \qquad 0 < x < 2\pi.
+\end{equation}
+
+\subsection{Evaluation of $\zeta(2)$ and $\zeta(4)$ by Repeated Integration}\label{fs:subsec:zeta2_zeta4}
+
+Integrating~\cref{fs:sawtooth_sine_series} term-by-term with respect to $x$ gives
+\begin{equation}\label{fs:int1}
+\frac{\pi}{2}x - \frac{x^2}{4} + C_1 = -\sum_{n=1}^{\infty} \frac{\cos(nx)}{n^2}.
+\end{equation}
+Evaluating at $x = 0$ yields $C_1 = -\sum_{n=1}^{\infty} \frac{1}{n^2} = -\zeta(2)$. Substituting $x = \pi$ into~\cref{fs:int1} (with $\cos(n\pi) = (-1)^n$) gives
+\[
+\frac{\pi^2}{2} - \frac{\pi^2}{4} - \zeta(2) = -\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2} = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2} = \eta(2),
+\]
+where the Dirichlet eta function satisfies $\eta(s) = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^s} = (1 - 2^{1-s})\zeta(s)$. At $s = 2$, we have $\eta(2) = \frac{1}{2}\zeta(2)$, and therefore
+\[
+\frac{1}{2}\zeta(2) = \frac{\pi^2}{4} - \zeta(2)
+\implies \frac{3}{2}\zeta(2) = \frac{\pi^2}{4}
+\implies \boxed{\zeta(2) = \frac{\pi^2}{6}}.
+\]
+
+This procedure can be extended to compute $\zeta(2m)$ for any positive integer $m$ by repeated integration. Integrating~\cref{fs:int1} (with $C_1 = -\zeta(2)$) once gives
+\[
+\frac{\pi x^2}{4} - \frac{x^3}{12} - x\zeta(2) + C_2 = -\sum_{n=1}^{\infty} \frac{\sin(nx)}{n^3},
+\]
+where evaluating at $x = 0$ gives $C_2 = 0$. Integrating a second time yields
+\begin{equation}\label{fs:int3}
+\frac{\pi x^3}{12} - \frac{x^4}{48} - \frac{x^2}{2}\zeta(2) + C_3 = \sum_{n=1}^{\infty} \frac{\cos(nx)}{n^4}.
+\end{equation}
+Setting $x = 0$ in~\cref{fs:int3} gives $C_3 = \sum_{n=1}^{\infty} \frac{1}{n^4} = \zeta(4)$. Now evaluating~\cref{fs:int3} at $x = \pi$ and substituting $\zeta(2) = \frac{\pi^2}{6}$, we find
+\[
+\frac{\pi^4}{12} - \frac{\pi^4}{48} - \frac{\pi^2}{2}\cdot\frac{\pi^2}{6} + \zeta(4) = \sum_{n=1}^{\infty} \frac{(-1)^n}{n^4} = -\eta(4) = (2^{1-4} - 1)\zeta(4) = -\frac{7}{8}\zeta(4).
+\]
+Combining terms gives
+\[
+\frac{\pi^4}{12}\left(1 - \frac{1}{4} - 1\right) = -\frac{15}{8}\zeta(4)
+\implies -\frac{\pi^4}{48} = -\frac{15}{8}\zeta(4),
+\]
+whence
+\begin{equation}\label{fs:zeta4}
+\boxed{\zeta(4) = \frac{8}{15} \cdot \frac{\pi^4}{48} = \frac{\pi^4}{90}}.
+\end{equation}
+
+\end{document}

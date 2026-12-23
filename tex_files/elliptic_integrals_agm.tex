@@ -1,0 +1,705 @@
+\documentclass[a4paper]{article}
+\input{preamble}
+\title{\textbf{The Arithmetic--Geometric Mean and Elliptic Integrals}\\[4pt]\large Gauss's AGM Theorem, Legendre's Identity, Landen's Transformation, and the Gauss--Legendre Algorithm for $\pi$}
+\author{Emil Kerimov}
+\date{\today}
+\begin{document}
+\maketitle
+\subfiletoc
+
+% ============================================================================
+\section{The Arithmetic--Geometric Mean (AGM)} \label{ell:sec:agm}
+% ============================================================================
+
+\begin{definition}[Arithmetic--Geometric Mean Sequences] \label{ell:def:agm}
+Given positive real numbers $a, b > 0$, define two coupled sequences $(a_n)_{n=0}^{\infty}$ and $(b_n)_{n=0}^{\infty}$ recursively by
+\[
+a_0 = a, \qquad b_0 = b, \qquad
+a_{n+1} = \frac{a_n + b_n}{2}, \qquad b_{n+1} = \sqrt{a_n b_n} \quad (n \ge 0).
+\]
+\end{definition}
+
+\begin{theorem}[Convergence and Quadratic Convergence Rate of the AGM] \label{ell:thm:agm-convergence}
+For any $a, b > 0$, the sequences $(a_n)$ and $(b_n)$ converge to a common limit, denoted $\operatorname{AGM}(a,b)$ or $M(a,b)$. Moreover, the convergence is quadratic: assuming without loss of generality that $a_0 \ge b_0 > 0$,
+\begin{equation} \label{ell:eq:agm-quad-step}
+a_{n+1} - b_{n+1} \le \frac{(a_n - b_n)^2}{8 b_0} \qquad (n \ge 0),
+\end{equation}
+and applying this relation recursively yields
+\begin{equation} \label{ell:eq:agm-quad-iter}
+a_{n+k} - b_{n+k} \le \frac{(a_n - b_n)^{2^k}}{(8 b_0)^{2^k - 1}} \qquad (k \ge 0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $a = b$, then $a_n = b_n = a$ for all $n \ge 0$ and the claims are immediate. Assume now that $a \neq b$. First we establish the base case $a_1 > b_1$: since $(\sqrt{a} - \sqrt{b})^2 > 0$, we have $a - 2\sqrt{ab} + b > 0$, which gives
+\[
+a_1 = \frac{a+b}{2} > \sqrt{ab} = b_1.
+\]
+Now suppose inductively that $b_n < a_n$ for some $n \ge 0$ (which holds for all $n \ge 1$, and also for $n=0$ if $a > b$). Then:
+\begin{enumerate}[label=(\roman*)]
+    \item $a_n + b_n < 2a_n \implies \dfrac{a_n + b_n}{2} < a_n \implies a_{n+1} < a_n$;
+    \item $b_n^2 < a_n b_n \implies b_n < \sqrt{a_n b_n} \implies b_n < b_{n+1}$;
+    \item $(\sqrt{a_n} - \sqrt{b_n})^2 > 0 \implies a_n - 2\sqrt{a_n b_n} + b_n > 0 \implies \dfrac{a_n + b_n}{2} > \sqrt{a_n b_n} \implies a_{n+1} > b_{n+1}$.
+\end{enumerate}
+Combining these inequalities yields the strict nesting
+\[
+a_n > a_{n+1} > b_{n+1} > b_n.
+\]
+Hence $(a_n)_{n \ge 1}$ is monotonically decreasing and bounded below by $b_1$ (and by $b_0$ if $a_0 \ge b_0$), while $(b_n)_{n \ge 1}$ is monotonically increasing and bounded above by $a_1$ (and by $a_0$ if $a_0 \ge b_0$). By \extref{sct:thm:mct}{the Monotone Convergence Theorem}, there exist real limits $A = \lim_{n \to \infty} a_n$ and $B = \lim_{n \to \infty} b_n$. Taking limits in the recurrence $a_{n+1} = \frac{a_n + b_n}{2}$ gives
+\[
+A = \frac{A + B}{2} \implies A = B.
+\]
+We denote this common limit by $\operatorname{AGM}(a,b)$ or $M(a,b)$.
+
+For the convergence rate, assuming $a_0 \ge b_0 > 0$ so that $a_n \ge b_n \ge b_0$ for all $n \ge 0$, we compute
+\begin{align*}
+a_{n+1} - b_{n+1}
+&= \frac{a_n + b_n}{2} - \sqrt{a_n b_n}
+= \frac{(\sqrt{a_n} - \sqrt{b_n})^2}{2} \\
+&= \frac{(a_n - b_n)^2}{2(\sqrt{a_n} + \sqrt{b_n})^2}
+\le \frac{(a_n - b_n)^2}{2 \cdot (2\sqrt{b_0})^2}
+= \frac{(a_n - b_n)^2}{8 b_0}.
+\end{align*}
+Rewriting~\eqref{ell:eq:agm-quad-step} as $\frac{a_{n+1} - b_{n+1}}{8 b_0} \le \left(\frac{a_n - b_n}{8 b_0}\right)^2$ and iterating $k$ times yields
+\[
+\frac{a_{n+k} - b_{n+k}}{8 b_0} \le \left(\frac{a_n - b_n}{8 b_0}\right)^{2^k}
+\implies a_{n+k} - b_{n+k} \le \frac{(a_n - b_n)^{2^k}}{(8 b_0)^{2^k - 1}}.
+\]
+Thus the convergence of $(a_n)$ and $(b_n)$ to $M(a,b)$ is quadratic.
+\end{proof}
+
+\subsection{Basic Properties of $M(a,b)$} \label{ell:subsec:agm-properties}
+
+\begin{proposition}[Properties of the AGM Function] \label{ell:prop:agm-properties}
+For all $a, b > 0$ and $k > 0$:
+\begin{enumerate}[label=\arabic*)]
+    \item $M(a,a) = a$.
+    \item $M(a,b) = M(b,a)$ (symmetry).
+    \item $M(a,b) = M(a_1, b_1) = M(a_2, b_2) = \cdots = M(a_n, b_n)$; in particular,
+    \[
+    M(a,b) = M\!\left(\frac{a+b}{2},\, \sqrt{ab}\right).
+    \]
+    \item $M(ka, kb) = k\, M(a,b)$ (homogeneity of degree $1$).
+    \item Inverting property~(3): for $a \ge b > 0$,
+    \[
+    M(a,b) = M\!\left(a + \sqrt{a^2 - b^2},\; a - \sqrt{a^2 - b^2}\right).
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Properties (1)--(4) follow directly from Definition~\ref{ell:def:agm}. To prove (5), given $a_1 = \frac{a+b}{2}$ and $b_1 = \sqrt{ab}$ with $a \ge b > 0$, we have
+\[
+b_1^2 = ab, \qquad a_1^2 = \frac{a^2}{4} + \frac{ab}{2} + \frac{b^2}{4},
+\]
+so that
+\[
+a_1^2 - b_1^2 = \left(\frac{a-b}{2}\right)^2 \implies \sqrt{a_1^2 - b_1^2} = \frac{a-b}{2}.
+\]
+Hence
+\[
+a_1 + \sqrt{a_1^2 - b_1^2} = a, \qquad a_1 - \sqrt{a_1^2 - b_1^2} = b.
+\]
+Replacing $(a_1, b_1)$ by $(a,b)$ in $M(a_1, b_1) = M(a,b)$ yields
+\[
+M(a,b) = M\!\left(a + \sqrt{a^2 - b^2},\; a - \sqrt{a^2 - b^2}\right). \qedhere
+\]
+\end{proof}
+
+\subsection{Gauss's Power Series Investigation} \label{ell:subsec:gauss-series}
+
+Gauss began his investigation of the AGM by examining $M(1+x, 1-x)$ for $0 \le x < 1$. Applying property~(5) and homogeneity~(4) of Proposition~\ref{ell:prop:agm-properties} gives
+\begin{align*}
+M(1+x, 1-x)
+&= M\!\Bigl(1+x + \sqrt{(1+2x+x^2) - (1-2x+x^2)}, \\
+&\qquad\qquad 1+x - \sqrt{(1+2x+x^2) - (1-2x+x^2)}\Bigr) \\
+&= M\!\left(1+x + 2\sqrt{x},\; 1+x - 2\sqrt{x}\right) \\
+&= (1+x)\, M\!\left(1 + \frac{2\sqrt{x}}{1+x},\; 1 - \frac{2\sqrt{x}}{1+x}\right).
+\end{align*}
+Taking reciprocals yields the functional equation
+\begin{equation} \label{ell:eq:gauss-func-eq}
+\frac{1}{M(1+x, 1-x)} = \frac{1}{1+x} \cdot \frac{1}{M\!\left(1 + \dfrac{2\sqrt{x}}{1+x},\; 1 - \dfrac{2\sqrt{x}}{1+x}\right)}.
+\end{equation}
+The key observation is that $\frac{1}{M(1+x, 1-x)}$ is an \emph{even} function of $x$ (by symmetry $M(1+x,1-x) = M(1-x,1+x)$). Expanding it as a power series in $x^2$,
+\[
+\frac{1}{M(1+x, 1-x)} = p_0 + p_1 x^2 + p_2 x^4 + p_3 x^6 + \cdots + p_n x^{2n} + \cdots,
+\]
+and evaluating at $x=0$ gives $p_0 = \frac{1}{M(1,1)} = 1$. Substituting this series into~\eqref{ell:eq:gauss-func-eq} yields
+\begin{align*}
+1 + p_1 x^2 + p_2 x^4 + \cdots + p_n x^{2n} + \cdots
+&= \frac{1}{1+x}\left(1 + \frac{4x p_1}{(1+x)^2} + \frac{2^4 x^2 p_2}{(1+x)^4} + \cdots\right. \\
+&\qquad\qquad \left.+ \frac{2^{2n} p_n x^n}{(1+x)^{2n}} + \cdots\right),
+\end{align*}
+that is,
+\[
+\sum_{n=0}^{\infty} p_n x^{2n}
+= \sum_{n=0}^{\infty} \frac{4^n x^n p_n}{(1+x)^{2n+1}}
+= \sum_{n=0}^{\infty} 4^n x^n p_n \sum_{k=0}^{\infty} \binom{-2n-1}{k} x^k.
+\]
+Matching coefficients of powers of $x$ can in principle be used to prove that
+\[
+p_n = \left(\frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)}\right)^2,
+\]
+but doing so algebraically is very lengthy. Instead, we introduce elliptic integrals to bypass this calculation and obtain the result far more cleanly.
+
+% ============================================================================
+\section{Complete Elliptic Integrals and Gauss's AGM Theorem} \label{ell:sec:complete-elliptic}
+% ============================================================================
+
+\begin{definition}[Symmetric Elliptic Integral $I(a,b)$] \label{ell:def:Iab}
+For $a, b > 0$, define the elliptic integral
+\begin{equation} \label{ell:eq:Iab-def}
+I(a,b) = \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Algebraic Forms and Properties of $I(a,b)$] \label{ell:prop:Iab-forms}
+For all $a, b > 0$ and $c > 0$:
+\begin{equation} \label{ell:eq:Iab-algebraic}
+\begin{aligned}
+I(a,b)
+&= \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}
+= \int_0^{\infty} \frac{\dd x}{\sqrt{x^2 + a^2}\sqrt{x^2 + b^2}} \\
+&= \int_0^{\infty} \frac{\dd y}{\sqrt{1 + y^2 a^2}\sqrt{1 + y^2 b^2}}.
+\end{aligned}
+\end{equation}
+Moreover, $I(a,b)$ satisfies the following properties (analogous to those of $M(a,b)$):
+\begin{enumerate}[label=\arabic*)]
+    \item $I(a,a) = \displaystyle\int_0^{\pi/2} \frac{1}{a}\dd\theta = \frac{\pi}{2a}$.
+    \item $I(a,b) = I(b,a)$.
+    \item $I(ca, cb) = \dfrac{1}{c}\, I(a,b)$, and in particular $a\, I(a,b) = I(1, b/a)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the integral $\int_0^{\infty} \frac{\dd x}{\sqrt{x^2+a^2}\sqrt{x^2+b^2}}$, make the substitution $x = b \tan\theta$, so that $\dd x = \frac{b}{\cos^2\theta}\dd\theta$, with $x = 0 \iff \theta = 0$ and $x = \infty \iff \theta = \pi/2$. Using $\sin^2\theta + \cos^2\theta = 1$ and $1 + \tan^2\theta = \frac{1}{\cos^2\theta}$, we obtain
+\begin{align*}
+\int_0^{\infty} \frac{\dd x}{\sqrt{x^2 + a^2}\sqrt{x^2 + b^2}}
+&= \int_0^{\pi/2} \frac{1}{\sqrt{\dfrac{b^2 \sin^2\theta}{\cos^2\theta} + a^2}} \cdot \frac{1}{\sqrt{b^2(1 + \tan^2\theta)}} \cdot \frac{b}{\cos^2\theta}\dd\theta \\
+&= \int_0^{\pi/2} \frac{1}{\sqrt{b^2 \sin^2\theta + a^2 \cos^2\theta}} \cdot \frac{b}{b}\dd\theta
+= I(a,b).
+\end{align*}
+Next, applying the substitution $x = 1/y$ ($\dd x = -\dd y / y^2$, mapping $x=0 \mapsto y=\infty$ and $x=\infty \mapsto y=0$) yields
+\[
+I(a,b)
+= \int_{\infty}^{0} \frac{-\dd y}{\sqrt{1/y^2 + a^2}\sqrt{1/y^2 + b^2}} \cdot \frac{1}{y^2}
+= \int_0^{\infty} \frac{\dd y}{\sqrt{1 + y^2 a^2}\sqrt{1 + y^2 b^2}}.
+\]
+Properties (1)--(3) follow immediately from~\eqref{ell:eq:Iab-def} and~\eqref{ell:eq:Iab-algebraic}.
+\end{proof}
+
+\subsection{The Complete Elliptic Integral of the First Kind $K(b)$} \label{ell:subsec:complete-K}
+
+\begin{definition}[Complete Elliptic Integral of the First Kind] \label{ell:def:complete-K}
+For $0 \le b < 1$, the \emph{complete elliptic integral of the first kind} is defined by
+\begin{equation} \label{ell:eq:K-def}
+K(b) = \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{1 - b^2 \sin^2\theta}}.
+\end{equation}
+\end{definition}
+
+Defining the complementary modulus $b^* = \sqrt{1 - b^2}$ (for $0 < b \le 1$), we immediately connect $K$ to $I$:
+\begin{align*}
+K(b^*)
+&= \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{1 - (1 - b^2)\sin^2\theta}}
+= \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{1 - \sin^2\theta + b^2 \sin^2\theta}} \\
+&= \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{\cos^2\theta + b^2 \sin^2\theta}}
+= I(1, b),
+\end{align*}
+so that
+\begin{equation} \label{ell:eq:K-I-rel}
+K\!\left(\sqrt{1 - b^2}\right) = I(1, b).
+\end{equation}
+Note also that $K(0) = \frac{\pi}{2}$. Furthermore, substituting $t = \sin\theta$ ($\dd t = \cos\theta\dd\theta$) gives the algebraic form of $K(b)$:
+\begin{equation} \label{ell:eq:K-algebraic}
+K(b) = \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{1 - b^2 \sin^2\theta}}
+= \int_0^{\pi/2} \frac{\cos\theta\dd\theta}{\sqrt{\cos^2\theta}\sqrt{1 - b^2 \sin^2\theta}}
+= \int_0^1 \frac{\dd t}{\sqrt{1 - t^2}\sqrt{1 - b^2 t^2}}.
+\end{equation}
+
+\begin{proposition}[Power Series Expansion of $K(b)$] \label{ell:prop:K-series}
+For $0 \le b < 1$,
+\begin{equation} \label{ell:eq:K-series}
+\frac{2}{\pi} K(b) = \sum_{n=0}^{\infty} d_{2n}\, b^{2n} = 1 + \frac{1}{4} b^2 + \frac{9}{64} b^4 + \cdots,
+\end{equation}
+where $d_0 = 1$ and
+\[
+d_{2n} = (a_{2n})^2 = \frac{1^2 \cdot 3^2 \cdot 5^2 \cdots (2n-1)^2}{2^2 \cdot 4^2 \cdot 6^2 \cdots (2n)^2} \qquad (n \ge 1).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $0 \le b < 1$, we have $|b^2 \sin^2\theta| \le b^2 < 1$ uniformly on $[0, \pi/2]$. Expanding $(1 - b^2 \sin^2\theta)^{-1/2}$ using \extref{sct:thm:binomial-series}{the Generalized Binomial Series} gives
+\[
+K(b) = \int_0^{\pi/2} (1 - b^2 \sin^2\theta)^{-1/2}\dd\theta
+= \int_0^{\pi/2} \left(1 + \sum_{n=1}^{\infty} a_{2n}\, b^{2n} \sin^{2n}\theta\right)\dd\theta,
+\]
+where $a_0 = 1$ and
+\[
+a_{2n} = (-1)^n \binom{-1/2}{n}
+= \frac{1}{n!}\left(\frac{1}{2}\right)\left(\frac{3}{2}\right)\cdots\left(n - \frac{1}{2}\right)
+= \frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)}.
+\]
+Integrating term-by-term (justified by uniform convergence) yields
+\[
+K(b) = \frac{\pi}{2} + \sum_{n=1}^{\infty} a_{2n}\, b^{2n} \int_0^{\pi/2} \sin^{2n}\theta\dd\theta.
+\]
+Recall from \extref{gf:subsec:relation-to-integral-of-powers-of-sin(x)-and-cos(x)}{Beta/Gamma trig integrals} that
+\[
+\int_0^{\pi/2} \sin^n x \cos^m x \dd x = \frac{1}{2}\,\frac{\Gamma\!\left(\frac{n+1}{2}\right)\Gamma\!\left(\frac{m+1}{2}\right)}{\Gamma\!\left(\frac{n+m}{2} + 1\right)}.
+\]
+Setting $n \mapsto 2n$ and $m = 0$, we evaluate
+\begin{align*}
+\int_0^{\pi/2} \sin^{2n}\theta\dd\theta
+&= \frac{1}{2}\,\frac{\Gamma\!\left(\frac{2n+1}{2}\right)\Gamma\!\left(\frac{1}{2}\right)}{\Gamma(n+1)}
+= \frac{1}{2}\,\frac{\Gamma\!\left(n + \frac{1}{2}\right)\Gamma\!\left(\frac{1}{2}\right)}{\Gamma(n+1)} \\
+&= \frac{1}{2} \cdot \frac{\dfrac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2^n}\sqrt{\pi} \cdot \sqrt{\pi}}{n!}
+= \frac{\pi}{2}\,\frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)}
+= \frac{\pi}{2}\, a_{2n}.
+\end{align*}
+Therefore,
+\[
+K(b) = \frac{\pi}{2} \sum_{n=0}^{\infty} (a_{2n})^2 b^{2n}. \qedhere
+\]
+\end{proof}
+
+\begin{example}[The Lemniscate Integral $I(\sqrt{2}, 1)$] \label{ell:ex:lemniscate}
+Substituting $x = \cos\theta$ ($\dd x = -\sin\theta\dd\theta$) in $\int_0^1 (1 - x^4)^{-1/2}\dd x$ gives
+\[
+\int_0^1 (1 - x^4)^{-1/2}\dd x
+= \int_0^{\pi/2} \frac{\sin\theta\dd\theta}{\sin\theta\sqrt{1 + \cos^2\theta}}
+= \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{2\cos^2\theta + \sin^2\theta}}
+= I(\sqrt{2}, 1).
+\]
+Recall the Beta function identity
+\[
+B(p,q) = \frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)} = \int_0^1 t^{p-1}(1-t)^{q-1}\dd t.
+\]
+Making the substitution $t = x^4$ ($\dd t = 4x^3\dd x$, mapping $(0,1) \to (0,1)$) yields
+\[
+B(p,q) = \int_0^1 x^{4p-4}(1 - x^4)^{q-1} \cdot 4x^3\dd x = 4 \int_0^1 x^{4p-1}(1 - x^4)^{q-1}\dd x.
+\]
+Choosing $p = \frac{1}{4}$ and $q = \frac{1}{2}$ and using Euler's reflection formula $\Gamma\!\left(\frac{1}{4}\right)\Gamma\!\left(\frac{3}{4}\right) = \sqrt{2}\,\pi$, we obtain
+\[
+I(\sqrt{2}, 1)
+= \frac{1}{4} B\!\left(\frac{1}{4}, \frac{1}{2}\right)
+= \frac{1}{4}\,\frac{\Gamma(1/4)\Gamma(1/2)}{\Gamma(3/4)}
+= \frac{\frac{1}{4}\,\Gamma(1/4)\sqrt{\pi}\,\Gamma(1/4)}{\sqrt{2}\,\pi}
+= \frac{\Gamma^2(1/4)}{4\sqrt{2\pi}}.
+\]
+\end{example}
+
+\subsection{Gauss's AGM--Elliptic Integral Theorem} \label{ell:subsec:gauss-agm}
+
+\begin{theorem}[Gauss's AGM--Elliptic Integral Theorem] \label{ell:thm:gauss-agm}
+For all $a, b > 0$, the integral $I(a,b)$ is invariant under the AGM transformation:
+\begin{equation} \label{ell:eq:I-invariance}
+I(a,b) = I\!\left(\frac{a+b}{2},\, \sqrt{ab}\right),
+\end{equation}
+and consequently
+\begin{equation} \label{ell:eq:gauss-agm}
+I(a,b) = \frac{\pi}{2 M(a,b)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $a_1 = \frac{1}{2}(a+b)$ and $b_1 = \sqrt{ab}$. By Proposition~\ref{ell:prop:Iab-forms} and the evenness of the integrand,
+\[
+I(a_1, b_1) = \int_0^{\infty} \frac{\dd x}{\sqrt{x^2 + a_1^2}\sqrt{x^2 + b_1^2}}
+= \frac{1}{2} \int_{-\infty}^{\infty} \frac{\dd x}{\sqrt{x^2 + a_1^2}\sqrt{x^2 + b_1^2}}.
+\]
+Apply the substitution
+\[
+2x = t - \frac{ab}{t} \qquad (t \in (0,\infty)),
+\]
+so that $2\dd x = \left(1 + \frac{ab}{t^2}\right)\dd t$, with $x \to \infty \iff t \to \infty$ and $x \to -\infty \iff t \to 0^+$. Then
+\begin{align*}
+x^2 + a_1^2
+&= \frac{1}{4}\left(t - \frac{ab}{t}\right)^2 + \frac{1}{4}(a+b)^2
+= \frac{1}{4}\left(t^2 - 2ab + \frac{a^2 b^2}{t^2} + a^2 + 2ab + b^2\right) \\
+&= \frac{1}{4t^2}\left(t^4 + t^2 a^2 + t^2 b^2 + a^2 b^2\right)
+= \frac{1}{4t^2}(t^2 + a^2)(t^2 + b^2),
+\end{align*}
+and
+\begin{align*}
+x^2 + b_1^2
+&= \frac{1}{4}\left(t - \frac{ab}{t}\right)^2 + ab
+= \frac{t^2}{4} - \frac{ab}{2} + \frac{a^2 b^2}{4t^2} + ab \\
+&= \frac{1}{4}\left(t^2 + 2ab + \frac{a^2 b^2}{t^2}\right)
+= \frac{1}{4}\left(t + \frac{ab}{t}\right)^2.
+\end{align*}
+Substituting these expressions into $I(a_1, b_1)$ gives
+\begin{align*}
+I(a_1, b_1)
+&= \frac{1}{2} \int_0^{\infty} \frac{\frac{1}{2}\!\left(1 + \frac{ab}{t^2}\right)\dd t}{\frac{1}{2t}\sqrt{t^2 + a^2}\sqrt{t^2 + b^2} \cdot \frac{1}{2}\!\left(t + \frac{ab}{t}\right)}
+= \int_0^{\infty} \frac{\dd t}{\sqrt{t^2 + a^2}\sqrt{t^2 + b^2}}
+= I(a,b),
+\end{align*}
+since $\frac{1}{2t} \cdot \frac{1}{2}\!\left(t + \frac{ab}{t}\right) = \frac{1}{4}\!\left(1 + \frac{ab}{t^2}\right)$ cancels the numerator factor exactly.
+
+Now note that if $a \ge b > 0$, then $b^2 \le a^2 \cos^2\theta + b^2 \sin^2\theta \le a^2$ for all $\theta$, so
+\[
+\frac{\pi}{2a} = \int_0^{\pi/2} \frac{\dd\theta}{a}
+\le I(a,b)
+= \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}
+\le \int_0^{\pi/2} \frac{\dd\theta}{b}
+= \frac{\pi}{2b}.
+\]
+By induction using~\eqref{ell:eq:I-invariance}, we have $I(a,b) = I(a_n, b_n)$ for all $n \ge 1$ (with $a_n \ge b_n$), and therefore
+\[
+\frac{\pi}{2 a_n} \le I(a,b) \le \frac{\pi}{2 b_n} \qquad (n \ge 1).
+\]
+Since $\lim_{n\to\infty} a_n = \lim_{n\to\infty} b_n = M(a,b)$, the Squeeze Theorem yields
+\[
+I(a,b) = \frac{\pi}{2 M(a,b)}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Power Series for $\frac{1}{M(1+x, 1-x)}$] \label{ell:cor:gauss-series}
+For $|x| < 1$,
+\[
+\frac{1}{M(1+x, 1-x)} = \frac{2}{\pi} K(|x|) = \sum_{n=0}^{\infty} \left(\frac{1 \cdot 3 \cdot 5 \cdots (2n-1)}{2 \cdot 4 \cdot 6 \cdots (2n)}\right)^2 x^{2n}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{ell:prop:agm-properties}(3), Theorem~\ref{ell:thm:gauss-agm}, equation~\eqref{ell:eq:K-I-rel}, and Proposition~\ref{ell:prop:K-series},
+\[
+\frac{1}{M(1+x, 1-x)} = \frac{1}{M(1, \sqrt{1-x^2})} = \frac{2}{\pi} I(1, \sqrt{1-x^2}) = \frac{2}{\pi} K(|x|) = \sum_{n=0}^{\infty} (a_{2n})^2 x^{2n}. \qedhere
+\]
+\end{proof}
+
+% ============================================================================
+\section{Incomplete Elliptic Integrals, Legendre's Identity, and Landen's Transformation} \label{ell:sec:incomplete-legendre}
+% ============================================================================
+
+\subsection{Incomplete Elliptic Integrals of the First and Second Kinds} \label{ell:subsec:incomplete-defs}
+
+\begin{definition}[Incomplete Elliptic Integrals] \label{ell:def:incomplete}
+Let $0 \le k < 1$ and $\phi \in [0, \pi/2]$ (with $x = \sin\phi \in [0,1]$).
+\begin{enumerate}[label=\arabic*)]
+    \item \textbf{First kind:}
+    \[
+    F(\phi, k) = \int_0^{\phi} \frac{\dd\theta}{\sqrt{1 - k^2 \sin^2\theta}}.
+    \]
+    Substituting $t = \sin\theta$ ($\sqrt{1-t^2} = \cos\theta$, $x = \sin\phi$) gives the algebraic form
+    \[
+    F(x, k) = \int_0^x \frac{\dd t / \cos\theta}{\sqrt{1 - k^2 t^2}} = \int_0^x \frac{\dd t}{\sqrt{1 - t^2}\sqrt{1 - k^2 t^2}}.
+    \]
+    When $\phi = \pi/2$ (or $x = 1$), this reduces to the complete elliptic integral $K(k)$. Its symmetrical form is
+    \[
+    I(\phi, a, b) = \int_0^{\phi} \frac{\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}.
+    \]
+    Setting $k^2 = 1 - b^2/a^2$ (for $a \ge b > 0$), we obtain
+    \[
+    F(\phi, k)
+    = \int_0^{\phi} \frac{\dd\theta}{\sqrt{1 - \sin^2\theta + \frac{b^2}{a^2}\sin^2\theta}}
+    = a \int_0^{\phi} \frac{\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}
+    \implies F(\phi, k) = a\, I(\phi, a, b).
+    \]
+
+    \item \textbf{Second kind:}
+    \[
+    E(\phi, k) = \int_0^{\phi} \sqrt{1 - k^2 \sin^2\theta}\dd\theta.
+    \]
+    Again substituting $t = \sin\theta$ and $x = \sin\phi$ gives
+    \[
+    E(x, k) = \int_0^x \frac{\sqrt{1 - k^2 t^2}}{\sqrt{1 - t^2}}\dd t.
+    \]
+    When $\phi = \pi/2$ (or $x = 1$), this reduces to the complete elliptic integral of the second kind, $E(k) = E(\pi/2, k)$. Its symmetrical form is
+    \[
+    J(\phi, a, b) = \int_0^{\phi} \sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}\dd\theta,
+    \]
+    and with $k^2 = 1 - b^2/a^2$ we again have
+    \[
+    J(\phi, a, b) = a\, E(\phi, k).
+    \]
+\end{enumerate}
+\end{definition}
+
+\subsection{Legendre's Identity} \label{ell:subsec:legendre-identity}
+
+\begin{theorem}[Legendre's Identity] \label{ell:thm:legendre-identity}
+Let $0 < k, k' < 1$ satisfy $k^2 + k'^2 = 1$. Then
+\begin{equation} \label{ell:eq:legendre-identity}
+K(k) E(k') + K(k') E(k) - K(k) K(k') = \frac{\pi}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof (Berndt)]
+Let $m = k^2$ and $m' = 1 - m = k'^2$, and write $K = K(k)$, $E = E(k)$, $K' = K(k')$, $E' = E(k')$. We first compute $\frac{\dd}{\dd m}(E - K)$:
+\begin{align*}
+\frac{\dd}{\dd m}(E - K)
+&= \frac{\dd}{\dd m}\left(\int_0^{\pi/2} \left(\sqrt{1 - m\sin^2\theta} - \frac{1}{\sqrt{1 - m\sin^2\theta}}\right)\dd\theta\right) \\
+&= \frac{\dd}{\dd m}\left(\int_0^{\pi/2} \frac{-m\sin^2\theta}{\sqrt{1 - m\sin^2\theta}}\dd\theta\right) \\
+&= \int_0^{\pi/2} \frac{\frac{1}{2}m\sin^2\theta\,(1 - m\sin^2\theta)^{-1/2}(-\sin^2\theta) - \sin^2\theta\,(1 - m\sin^2\theta)^{1/2}}{1 - m\sin^2\theta}\dd\theta \\
+&= \int_0^{\pi/2} \frac{-m\sin^4\theta - 2\sin^2\theta(1 - m\sin^2\theta)}{2(1 - m\sin^2\theta)^{3/2}}\dd\theta \\
+&= \int_0^{\pi/2} \frac{m\sin^4\theta - 2\sin^2\theta}{2(1 - m\sin^2\theta)^{3/2}}\dd\theta \\
+&= \int_0^{\pi/2} \frac{(1 + m^2\sin^4\theta - 2m\sin^2\theta) - 1}{2m(1 - m\sin^2\theta)^{3/2}}\dd\theta \\
+&= \int_0^{\pi/2} \frac{(1 - m\sin^2\theta)^2 - 1}{2m(1 - m\sin^2\theta)^{3/2}}\dd\theta \\
+&= \frac{1}{2m}\int_0^{\pi/2} \sqrt{1 - m\sin^2\theta}\dd\theta - \frac{1}{2m}\int_0^{\pi/2} \frac{\dd\theta}{(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{E}{2m} - \frac{1}{2m}\int_0^{\pi/2} \frac{\dd\theta}{(1 - m\sin^2\theta)^{3/2}}.
+\end{align*}
+To evaluate the remaining integral, compute the derivative
+\begin{align*}
+\frac{\dd}{\dd\theta}\!\left(\frac{\sin\theta\cos\theta}{\sqrt{1 - m\sin^2\theta}}\right)
+&= \frac{\cos^2\theta - \sin^2\theta}{\sqrt{1 - m\sin^2\theta}} + \frac{\sin\theta\cos\theta\left(-\frac{1}{2}\right)(-2m\sin\theta\cos\theta)}{(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{\cos^2\theta}{\sqrt{1 - m\sin^2\theta}} + \frac{-m\sin^2\theta + 1 - 1}{m\sqrt{1 - m\sin^2\theta}} + \frac{m\sin^2\theta\cos^2\theta}{(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{1}{m}\sqrt{1 - m\sin^2\theta} + \frac{m\cos^2\theta - 1}{m\sqrt{1 - m\sin^2\theta}} + \frac{m\sin^2\theta(1 - \sin^2\theta)}{(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{1}{m}\sqrt{1 - m\sin^2\theta} + \frac{m\cos^2\theta - m + m - 1}{m\sqrt{1 - m\sin^2\theta}} + \frac{m\sin^2\theta - m\sin^4\theta}{(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{1}{m}\sqrt{1 - m\sin^2\theta} - \frac{m\sin^2\theta + m'}{m\sqrt{1 - m\sin^2\theta}} + \frac{m\sin^2\theta - m\sin^4\theta}{(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{1}{m}\sqrt{1 - m\sin^2\theta} \\
+&\quad + \frac{(-m\sin^2\theta - (1-m))(1 - m\sin^2\theta) + m^2\sin^2\theta - m^2\sin^4\theta}{m(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{1}{m}\sqrt{1 - m\sin^2\theta} \\
+&\quad + \frac{-m\sin^2\theta + m^2\sin^4\theta - 1 + m\sin^2\theta + m - m^2\sin^2\theta + m^2\sin^2\theta - m^2\sin^4\theta}{m(1 - m\sin^2\theta)^{3/2}} \\
+&= \frac{1}{m}\sqrt{1 - m\sin^2\theta} - \frac{m'}{m(1 - m\sin^2\theta)^{3/2}}.
+\end{align*}
+Rearranging this identity gives
+\[
+\frac{1}{(1 - m\sin^2\theta)^{3/2}} = \frac{m}{m'}\left(\frac{1}{m}\sqrt{1 - m\sin^2\theta} - \frac{\dd}{\dd\theta}\!\left(\frac{\sin\theta\cos\theta}{\sqrt{1 - m\sin^2\theta}}\right)\right).
+\]
+Substituting this into our expression for $\frac{\dd}{\dd m}(E - K)$, we find
+\begin{align*}
+\frac{\dd}{\dd m}(E - K)
+&= \frac{E}{2m} - \frac{1}{2m}\int_0^{\pi/2} \frac{1}{m'}\sqrt{1 - m\sin^2\theta}\dd\theta \\
+&\quad + \frac{1}{2m'}\int_0^{\pi/2} \frac{\dd}{\dd\theta}\!\left(\frac{\sin\theta\cos\theta}{\sqrt{1 - m\sin^2\theta}}\right)\dd\theta \\
+&= \frac{E}{2m} - \frac{1}{2mm'}E + \frac{1}{2m'}(0 - 0) \\
+&= \frac{E}{2m}\left(1 - \frac{1}{m'}\right)
+= \frac{E}{2m}\left(\frac{m' - 1}{m'}\right)
+= \frac{-Em}{2mm'}
+= -\frac{E}{2m'}.
+\end{align*}
+By the symmetry of $m$ and $m'$, we also have $\frac{\dd}{\dd m'}(E' - K') = -\frac{E'}{2m}$. Since $m' = 1 - m$, we have $\frac{\dd}{\dd m} = -\frac{\dd}{\dd m'}$, and hence
+\begin{equation} \label{ell:eq:d-E-minus-K}
+\frac{\dd}{\dd m}(E - K) = -\frac{E}{2m'}, \qquad \frac{\dd}{\dd m}(E' - K') = \frac{E'}{2m}.
+\end{equation}
+Next, we compute $\frac{\dd E}{\dd m}$:
+\begin{align*}
+\frac{\dd E}{\dd m}
+&= \int_0^{\pi/2} \frac{\dd}{\dd m}\!\left(\sqrt{1 - m\sin^2\theta}\right)\dd\theta
+= \int_0^{\pi/2} \frac{-\sin^2\theta}{2\sqrt{1 - m\sin^2\theta}}\dd\theta \\
+&= \int_0^{\pi/2} \frac{(1 - m\sin^2\theta) - 1}{2m\sqrt{1 - m\sin^2\theta}}\dd\theta \\
+&= \frac{1}{2m}\int_0^{\pi/2}\sqrt{1 - m\sin^2\theta}\dd\theta - \frac{1}{2m}\int_0^{\pi/2}\frac{\dd\theta}{\sqrt{1 - m\sin^2\theta}}
+= \frac{1}{2m}(E - K).
+\end{align*}
+By symmetry and $\frac{\dd}{\dd m} = -\frac{\dd}{\dd m'}$, we have
+\begin{equation} \label{ell:eq:dE-dm}
+\frac{\dd E}{\dd m} = \frac{1}{2m}(E - K), \qquad \frac{\dd E'}{\dd m} = -\frac{1}{2m'}(E' - K').
+\end{equation}
+
+Now rewrite the left-hand side of Legendre's identity as
+\[
+L(m) = K E' + K' E - K K' = E E' - (E - K)(E' - K').
+\]
+Differentiating with respect to $m$ using~\eqref{ell:eq:d-E-minus-K} and~\eqref{ell:eq:dE-dm} gives
+\[
+\frac{\dd L}{\dd m}
+= \left(\frac{E - K}{2m}\right) E' - E\left(\frac{E' - K'}{2m'}\right) + \frac{E(E' - K')}{2m'} - \frac{(E - K)E'}{2m}
+= 0.
+\]
+Hence $L(m)$ is constant for $m \in (0,1)$. To determine this constant, write $L(m) = (E - K)K' + E' K$ and take $\lim_{m \to 0^+} L(m)$:
+\begin{itemize}
+    \item $E - K = -m \displaystyle\int_0^{\pi/2} \frac{\sin^2\theta}{\sqrt{1 - m\sin^2\theta}}\dd\theta = O(m)$ as $m \to 0^+$.
+    \item $K' = \displaystyle\int_0^{\pi/2} \frac{\dd\theta}{\sqrt{1 - m'\sin^2\theta}} = \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{\cos^2\theta + m\sin^2\theta}} = O(m^{-1/2})$ as $m \to 0^+$ (since $\cos^2\theta + m\sin^2\theta \ge m/2$ on $[0, \pi/2]$).
+    \item Consequently, $\lim_{m \to 0^+} (E - K)K' = O(m^{1/2}) = 0$.
+    \item $\lim_{m \to 0^+} E' = \lim_{m' \to 1^-} \displaystyle\int_0^{\pi/2} \sqrt{1 - m'\sin^2\theta}\dd\theta = \int_0^{\pi/2} \cos\theta\dd\theta = \sin\theta\Big|_0^{\pi/2} = 1$.
+    \item $\lim_{m \to 0^+} K = \lim_{m \to 0^+} \displaystyle\int_0^{\pi/2} \frac{\dd\theta}{\sqrt{1 - m\sin^2\theta}}\dd\theta = \int_0^{\pi/2} \dd\theta = \frac{\pi}{2}$.
+\end{itemize}
+Therefore $L(m) = \lim_{m \to 0^+} L(m) = 0 + 1 \cdot \frac{\pi}{2} = \frac{\pi}{2}$, which proves
+\[
+K E' + K' E - K K' = \frac{\pi}{2}. \qedhere
+\]
+\end{proof}
+
+\subsection{Landen's Transformation} \label{ell:subsec:landen}
+
+\begin{theorem}[Landen's Transformation] \label{ell:thm:landen}
+For $0 \le k < 1$,
+\begin{equation} \label{ell:eq:landen}
+(1 + k) K(k) = K\!\left(\frac{2\sqrt{k}}{1+k}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Recall the relations $K(\sqrt{1-b^2}) = I(1,b) = \frac{\pi}{2 M(1,b)}$, $M(a,b) = M\!\left(\frac{a+b}{2}, \sqrt{ab}\right)$, and $M(ca, cb) = c\, M(a,b)$. Setting $b = \frac{1-k}{1+k}$ in $K(\sqrt{1-b^2})$, we compute on the one hand
+\[
+K\!\left(\sqrt{1 - \left(\frac{1-k}{1+k}\right)^2}\right)
+= K\!\left(\sqrt{\frac{(1 + 2k + k^2) - (1 - 2k + k^2)}{(1+k)^2}}\right)
+= K\!\left(\frac{\sqrt{4k}}{1+k}\right)
+= K\!\left(\frac{2\sqrt{k}}{1+k}\right).
+\]
+On the other hand, using $K(\sqrt{1-b^2}) = I(1,b) = \frac{\pi}{2 M(1,b)}$ and the AGM properties,
+\begin{align*}
+I\!\left(1, \frac{1-k}{1+k}\right)
+&= \frac{\pi}{2 M\!\left(1, \dfrac{1-k}{1+k}\right)}
+= \frac{\pi}{2\left(\dfrac{1}{1+k}\right) M(1+k, 1-k)}
+= \frac{\pi(1+k)}{2 M(1+k, 1-k)} \\
+&= \frac{\pi(1+k)}{2 M\!\left(1, \sqrt{1-k^2}\right)}.
+\end{align*}
+Let $x = \sqrt{1 - k^2}$, so that $k = \sqrt{1 - x^2}$. Then
+\[
+\frac{(1+k)\pi}{2 M(1,x)} = (1+k)\, I(1,x) = (1+k)\, K\!\left(\sqrt{1-x^2}\right) = (1+k)\, K(k).
+\]
+Equating the two expressions yields $(1+k) K(k) = K\!\left(\frac{2\sqrt{k}}{1+k}\right)$.
+\end{proof}
+
+% ============================================================================
+\section{Elliptic Integral of the Second Kind and the Gauss--Legendre Algorithm for $\pi$} \label{ell:sec:gauss-legendre-pi}
+% ============================================================================
+
+\subsection{AGM Recurrence and Series for $J(a,b)$} \label{ell:subsec:Jab-series}
+
+For $a > b > 0$, define the complete symmetric elliptic integral of the second kind
+\begin{equation} \label{ell:eq:Jab-def}
+J(a,b) = \int_0^{\pi/2} \sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}\dd\theta,
+\end{equation}
+and recall $I(a,b) = \int_0^{\pi/2} \frac{\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}$. Introduce the auxiliary integral
+\begin{equation} \label{ell:eq:Lab-def}
+L(a,b) = (a^2 - b^2) \int_0^{\pi/2} \frac{\sin^2\theta\dd\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}.
+\end{equation}
+Observe that
+\begin{align}
+a^2 I(a,b) - J(a,b)
+&= \int_0^{\pi/2} \left(\frac{a^2}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}} - \sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}\right)\dd\theta \nonumber \\
+&= \int_0^{\pi/2} \frac{a^2 - a^2 \cos^2\theta - b^2 \sin^2\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}\dd\theta
+= \int_0^{\pi/2} \frac{(a^2 - b^2)\sin^2\theta}{\sqrt{a^2 \cos^2\theta + b^2 \sin^2\theta}}\dd\theta
+= L(a,b), \label{ell:eq:Lab-relation}
+\end{align}
+so $L(a,b) = a^2 I(a,b) - J(a,b)$.
+
+\begin{theorem}[AGM Series for $J(a,b)$] \label{ell:thm:Jab-agm-series}
+Let $a_0 = a > b_0 = b > 0$, and let $(a_n), (b_n)$ be the AGM sequences with $c_n^2 = a_n^2 - b_n^2$ for $n \ge 0$. Then
+\begin{equation} \label{ell:eq:Lab-recurrence}
+L(a,b) = \frac{1}{2}(a^2 - b^2) I(a,b) + 2 L(a_1, b_1),
+\end{equation}
+and consequently
+\begin{equation} \label{ell:eq:Jab-series}
+J(a,b) = \left(a^2 - \frac{1}{2}\sum_{n=0}^{\infty} 2^n c_n^2\right) I(a,b).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In~\eqref{ell:eq:Lab-def}, substitute $t^2 = a^2 \cos^2\theta + b^2 \sin^2\theta$ ($t > 0$). Then
+\[
+t^2 - b^2 = (a^2 - b^2)\cos^2\theta, \qquad a^2 - t^2 = (a^2 - b^2)\sin^2\theta.
+\]
+Differentiating gives
+\[
+2t\dd t = \bigl(-2a^2\sin\theta\cos\theta + 2b^2\sin\theta\cos\theta\bigr)\dd\theta
+= 2\sin\theta\cos\theta\,(b^2 - a^2)\dd\theta
+= -2\sqrt{(t^2 - b^2)(a^2 - t^2)}\dd\theta,
+\]
+so $t\dd t = -\sqrt{(a^2 - t^2)(t^2 - b^2)}\dd\theta$. As $\theta$ runs from $0$ to $\pi/2$, $t$ runs from $a$ down to $b$; flipping the limits using the minus sign yields
+\[
+L(a,b) = \int_b^a \frac{a^2 - t^2}{t} \cdot \frac{t\dd t}{\sqrt{(a^2 - t^2)(t^2 - b^2)}}
+= \int_b^a \sqrt{\frac{a^2 - t^2}{t^2 - b^2}}\dd t,
+\]
+and similarly $I(a,b) = \int_b^a \frac{\dd t}{\sqrt{(a^2 - t^2)(t^2 - b^2)}}$.
+
+Now make the substitution $x = \frac{1}{2}\!\left(t + \frac{ab}{t}\right)$ with $a_1 = \frac{a+b}{2}$ and $b_1 = \sqrt{ab}$. A direct calculation gives
+\[
+a_1^2 - x^2 = \frac{(a^2 - t^2)(t^2 - b^2)}{4t^2}, \qquad
+x^2 - b_1^2 = \frac{(t^2 - ab)^2}{4t^2}, \qquad
+\frac{\dd x}{\dd t} = \frac{t^2 - ab}{2t^2},
+\]
+so that
+\[
+\frac{\dd t}{\sqrt{(a^2 - t^2)(t^2 - b^2)}} = \pm \frac{1}{2}\,\frac{\dd x}{\sqrt{(a_1^2 - x^2)(x^2 - b_1^2)}},
+\]
+with the $+$ sign on $t \in [b_1, a]$ (where $x$ increases from $b_1$ to $a_1$) and the $-$ sign on $t \in [b, b_1]$ (where $x$ decreases from $a_1$ to $b_1$). Solving $t^2 - 2xt + ab = 0$ gives the two branches
+\[
+t = x \pm \sqrt{x^2 - b_1^2} = x \pm \sqrt{x^2 - ab}.
+\]
+Splitting $L(a,b) = \int_b^{b_1} + \int_{b_1}^a$ and combining both branches over $x \in [b_1, a_1]$, we obtain
+\[
+L(a,b) = \int_b^a \frac{(a^2 - t^2)\dd t}{\sqrt{(a^2 - t^2)(t^2 - b^2)}}
+= \frac{1}{2}\int_{b_1}^{a_1} \frac{\Psi(x)}{\sqrt{(a_1^2 - x^2)(x^2 - b_1^2)}}\dd x,
+\]
+where
+\begin{align*}
+\Psi(x)
+&= \Bigl(a^2 - \bigl(x + \sqrt{x^2 - ab}\bigr)^2\Bigr) + \Bigl(a^2 - \bigl(x - \sqrt{x^2 - ab}\bigr)^2\Bigr) \\
+&= \bigl(a^2 - x^2 - 2x\sqrt{x^2 - ab} - x^2 + ab\bigr) \\
+&\quad + \bigl(a^2 - x^2 + 2x\sqrt{x^2 - ab} - x^2 + ab\bigr) \\
+&= 2a^2 - 4x^2 + 2ab \\
+&= (a^2 - b^2) - 4x^2 + (a^2 + 2ab + b^2) \\
+&= (a^2 - b^2) - 4x^2 + (a+b)^2
+= (a^2 - b^2) + 4(a_1^2 - x^2).
+\end{align*}
+Therefore,
+\begin{align*}
+L(a,b)
+&= \frac{a^2 - b^2}{2}\int_{b_1}^{a_1} \frac{\dd x}{\sqrt{(a_1^2 - x^2)(x^2 - b_1^2)}} + 2\int_{b_1}^{a_1} \sqrt{\frac{a_1^2 - x^2}{x^2 - b_1^2}}\dd x \\
+&= \frac{1}{2}(a^2 - b^2) I(a_1, b_1) + 2 L(a_1, b_1).
+\end{align*}
+Since $I(a_1, b_1) = I(a,b)$ by Theorem~\ref{ell:thm:gauss-agm}, this proves~\eqref{ell:eq:Lab-recurrence}.
+
+Dividing~\eqref{ell:eq:Lab-recurrence} by $I(a,b)$ and setting $c_n^2 = a_n^2 - b_n^2$, we have
+\[
+\frac{L(a,b)}{I(a,b)} = \frac{1}{2} c_0^2 + 2\,\frac{L(a_1, b_1)}{I(a,b)}.
+\]
+Iterating using $I(a_n, b_n) = I(a,b)$ gives
+\begin{align*}
+\frac{L(a,b)}{I(a,b)}
+&= \frac{1}{2} c_0^2 + 2\left(\frac{1}{2} c_1^2 + 2\,\frac{L(a_2, b_2)}{I(a,b)}\right) \\
+&= \frac{1}{2}(c_0^2 + 2c_1^2) + 2^2\,\frac{L(a_2, b_2)}{I(a,b)} \\
+&= \cdots
+= \frac{1}{2}\left(c_0^2 + 2c_1^2 + \cdots + 2^{n-1} c_{n-1}^2\right) + 2^n\,\frac{L(a_n, b_n)}{I(a,b)}.
+\end{align*}
+Because $a_n - b_n$ converges quadratically to $0$ (Theorem~\ref{ell:thm:agm-convergence}), we have $2^n(a_n^2 - b_n^2) \to 0$ as $n \to \infty$. Since $0 \le L(a_n, b_n) \le (a_n^2 - b_n^2) I(a_n, b_n) = (a_n^2 - b_n^2) I(a,b)$, it follows that $2^n L(a_n, b_n) \to 0$. Letting $n \to \infty$ gives
+\[
+L(a,b) = \frac{1}{2}\left(\sum_{n=0}^{\infty} 2^n c_n^2\right) I(a,b).
+\]
+Finally, substituting this into $J(a,b) = a^2 I(a,b) - L(a,b)$ yields~\eqref{ell:eq:Jab-series}.
+\end{proof}
+
+\subsection{The Gauss--Legendre / Brent--Salamin Formula for $\pi$} \label{ell:subsec:brent-salamin}
+
+\begin{theorem}[Gauss--Legendre / Brent--Salamin Formula for $\pi$] \label{ell:thm:brent-salamin}
+Let $(a_n), (b_n)$ be the AGM sequences initialized at $a_0 = 1$ and $b_0 = \frac{1}{\sqrt{2}}$. Then
+\begin{equation} \label{ell:eq:brent-salamin}
+\pi = \frac{2\bigl(M(1, 1/\sqrt{2})\bigr)^2}{\displaystyle 1 - \sum_{n=0}^{\infty} 2^n (a_n^2 - b_n^2)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In Legendre's identity (Theorem~\ref{ell:thm:legendre-identity}), set $k = k' = \frac{1}{\sqrt{2}}$ to obtain
+\begin{equation} \label{ell:eq:legendre-sym}
+2 K\!\left(\frac{1}{\sqrt{2}}\right) E\!\left(\frac{1}{\sqrt{2}}\right) - K^2\!\left(\frac{1}{\sqrt{2}}\right) = \frac{\pi}{2}.
+\end{equation}
+Recall from Definition~\ref{ell:def:incomplete} and Theorem~\ref{ell:thm:gauss-agm} that for $k^2 = 1 - b^2/a^2$,
+\[
+J(a,b) = a\, E(k), \qquad I(a,b) = \frac{1}{a} K(k), \qquad K(k) = \frac{\pi}{2 M(1, k')}.
+\]
+Setting $k = \frac{1}{\sqrt{2}}$, $a = 1$, and $b = \frac{1}{\sqrt{2}}$ (so $a_0 = 1, b_0 = 1/\sqrt{2}$), Theorem~\ref{ell:thm:Jab-agm-series} gives
+\[
+E\!\left(\frac{1}{\sqrt{2}}\right)
+= J\!\left(1, \frac{1}{\sqrt{2}}\right)
+= \left(1 - \frac{1}{2}\sum_{n=0}^{\infty} 2^n (a_n^2 - b_n^2)\right) I\!\left(1, \frac{1}{\sqrt{2}}\right)
+= X \cdot K\!\left(\frac{1}{\sqrt{2}}\right),
+\]
+where
+\[
+X = 1 - \frac{1}{2}\sum_{n=0}^{\infty} 2^n (a_n^2 - b_n^2).
+\]
+Substituting $E(1/\sqrt{2}) = X \cdot K(1/\sqrt{2})$ into~\eqref{ell:eq:legendre-sym} yields
+\[
+2 X K^2\!\left(\frac{1}{\sqrt{2}}\right) - K^2\!\left(\frac{1}{\sqrt{2}}\right)
+= K^2\!\left(\frac{1}{\sqrt{2}}\right)(2X - 1)
+= \frac{\pi}{2}.
+\]
+Using $K(1/\sqrt{2}) = \frac{\pi}{2 M(1, 1/\sqrt{2})}$, this becomes
+\[
+(2X - 1)\,\frac{\pi^2}{4 M^2(1, 1/\sqrt{2})} = \frac{\pi}{2}
+\implies \pi = \frac{2 M^2(1, 1/\sqrt{2})}{2X - 1}.
+\]
+Since $2X - 1 = 1 - \sum_{n=0}^{\infty} 2^n (a_n^2 - b_n^2)$, we conclude
+\[
+\pi = \frac{2\bigl(M(1, 1/\sqrt{2})\bigr)^2}{\displaystyle 1 - \sum_{n=0}^{\infty} 2^n (a_n^2 - b_n^2)}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Super-Fast Convergence for $\pi$] \label{ell:rem:fast-pi}
+Because the AGM sequences $(a_n)$ and $(b_n)$ converge quadratically (Theorem~\ref{ell:thm:agm-convergence}), the number of accurate decimal digits of $\pi$ obtained from~\eqref{ell:eq:brent-salamin} roughly doubles with every single iteration of the AGM recurrence.
+\end{remark}
+
+\end{document}
