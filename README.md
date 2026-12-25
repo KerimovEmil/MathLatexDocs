@@ -12,7 +12,7 @@ All 40 standalone chapters are aggregated into a single `book`-class compendium 
 
 ### I. Foundations of Real Analysis, Series & Probability
 * **Real Analysis Foundations** ([`real_analysis_foundations.tex`](tex_files/real_analysis_foundations.tex)) — Axioms of $\mathbb{R}$, completeness, Archimedean property, countability, Cantor diagonalization, and the Riemann/Darboux integral.
-* **Series Convergence Tests & Generalized Binomial Series** ([`series_convergence_tests.tex`](tex_files/series_convergence_tests.tex)) — Six proofs of harmonic series divergence, $e$ and $e^x$, Monotone Convergence Theorem, Cauchy & Schlömilch condensation tests, Ratio & Raabe's tests, and the generalized binomial series.
+* **Series Convergence Tests & Generalized Binomial Series** ([`series_convergence_tests.tex`](tex_files/series_convergence_tests.tex)) — Six proofs of harmonic series divergence, $e$ and $e^x$, Monotone Convergence Theorem, Cauchy & Schlömilch condensation tests, Ratio, Raabe's & Kummer's tests, and the generalized binomial series.
 * **Measure Theory and Probability** ([`measure_theory_probability.tex`](tex_files/measure_theory_probability.tex)) — $\sigma$-algebras, Borel & Lebesgue measures, Kolmogorov axioms, inclusion–exclusion, CDF correspondence, Dominated Convergence Theorem, and Jensen's inequality.
 * **The Gaussian Integral and Normal Distribution** ([`gaussian_and_normal_distribution.tex`](tex_files/gaussian_and_normal_distribution.tex)) — Polar-coordinate proof, higher moments, complex-shifted & generalized $\int_0^\infty e^{-ax^b}\,dx$ integrals, and the Herschel–Maxwell dartboard derivation of the Normal distribution.
 

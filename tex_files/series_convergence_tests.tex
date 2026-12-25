@@ -2,7 +2,7 @@
 
 \input{preamble}
 
-\title{\textbf{Series Convergence Tests and the Generalized Binomial Series}\\[4pt]\large Harmonic Series, Condensation Tests, Ratio and Raabe's Tests, and Binomial Expansions}
+\title{\textbf{Series Convergence Tests and the Generalized Binomial Series}\\[4pt]\large Harmonic Series, Condensation Tests, Ratio, Raabe's, and Kummer's Tests, and Binomial Expansions}
 \author{Emil Kerimov}
 \date{\today}
 
@@ -338,7 +338,7 @@ and $\frac{\Delta s(k+1)}{\Delta s(k)} = 2 \in \R$. Thus \cref{sct:thm:cauchy-co
 \end{remark}
 
 % ====================================================================
-\section{The Ratio Test and Raabe's Test}\label{sct:sec:ratio-raabe}
+\section{The Ratio Test, Raabe's Test, and Kummer's Test}\label{sct:sec:ratio-raabe}
 % ====================================================================
 
 \subsection{The Ratio Test}\label{sct:subsec:ratio-test}
@@ -421,6 +421,108 @@ As $n \to \infty$, the right-hand side converges to $p$, whereas the left-hand s
 \]
 Hence $a_n \ge \frac{N a_N}{n}$ for all $n \ge N$. Since the harmonic series $\sum \frac{1}{n}$ diverges (\cref{sct:thm:harmonic-divergence}), $\sum a_n$ diverges.
 \end{proof}
+
+\subsection{Kummer's Test}\label{sct:subsec:kummer-test}
+
+Both the Ratio Test and Raabe's Test are special cases of a unified criterion due to Ernst Kummer, which introduces an arbitrary positive auxiliary sequence $\{p_n\}_{n=1}^{\infty}$.
+
+\begin{theorem}[Kummer's Test]\label{sct:thm:kummer-test}
+Let $\sum_{n=1}^{\infty} a_n$ be a series of positive terms ($a_n > 0$ for all $n \ge 1$), and let $\{p_n\}_{n=1}^{\infty}$ be a sequence of positive real numbers. Define
+\[
+  K_n \coloneqq p_n \frac{a_n}{a_{n+1}} - p_{n+1}.
+\]
+\begin{enumerate}
+  \item \textbf{Convergence:} If there exist a constant $c > 0$ and an index $N \ge 1$ such that
+  \[
+    K_n = p_n \frac{a_n}{a_{n+1}} - p_{n+1} \ge c \qquad \text{for all } n \ge N,
+  \]
+  then $\sum_{n=1}^{\infty} a_n$ converges. In particular, if $K = \lim_{n \to \infty} K_n$ exists in $[-\infty, \infty]$ and $K > 0$ (or more generally $\liminf_{n \to \infty} K_n > 0$), then $\sum_{n=1}^{\infty} a_n$ converges.
+  \item \textbf{Divergence:} If $\sum_{n=1}^{\infty} \frac{1}{p_n} = \infty$ and there exists an index $N \ge 1$ such that
+  \[
+    K_n = p_n \frac{a_n}{a_{n+1}} - p_{n+1} \le 0 \qquad \text{for all } n \ge N,
+  \]
+  then $\sum_{n=1}^{\infty} a_n$ diverges. In particular, if $\sum_{n=1}^{\infty} \frac{1}{p_n} = \infty$ and $K = \lim_{n \to \infty} K_n < 0$ (or more generally $\limsup_{n \to \infty} K_n < 0$), then $\sum_{n=1}^{\infty} a_n$ diverges.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part 1 (Convergence):} Suppose there exist $c > 0$ and $N \ge 1$ such that
+\[
+  p_n \frac{a_n}{a_{n+1}} - p_{n+1} \ge c \qquad \text{for all } n \ge N.
+\]
+Multiplying both sides by $a_{n+1} > 0$ gives
+\[
+  p_n a_n - p_{n+1} a_{n+1} \ge c a_{n+1}
+  \implies a_{n+1} \le \frac{1}{c}\bigl(p_n a_n - p_{n+1} a_{n+1}\bigr).
+\]
+For any integer $M > N$, summing this inequality from $n = N$ to $M - 1$ causes the right-hand side to telescope:
+\begin{align*}
+  \sum_{k=N+1}^{M} a_k
+  = \sum_{n=N}^{M-1} a_{n+1}
+  &\le \frac{1}{c} \sum_{n=N}^{M-1} \bigl(p_n a_n - p_{n+1} a_{n+1}\bigr) \\
+  &= \frac{1}{c}\bigl(p_N a_N - p_M a_M\bigr)
+   < \frac{p_N a_N}{c},
+\end{align*}
+where the last inequality uses $p_M a_M > 0$. Hence the partial sums $\sum_{k=N+1}^{M} a_k$ form a nondecreasing sequence bounded above by $\frac{p_N a_N}{c}$. By the Monotone Convergence Theorem (\cref{sct:thm:mct}), the tail $\sum_{k=N+1}^{\infty} a_k$ converges, and therefore $\sum_{n=1}^{\infty} a_n$ converges.
+
+If $\liminf_{n \to \infty} K_n > 0$ (in particular, if $\lim_{n \to \infty} K_n = K > 0$), choosing any $c$ with $0 < c < \liminf_{n \to \infty} K_n$ guarantees an index $N$ such that $K_n \ge c$ for all $n \ge N$, so $\sum_{n=1}^{\infty} a_n$ converges.
+
+\medskip
+\noindent\textbf{Part 2 (Divergence):} Suppose $\sum_{n=1}^{\infty} \frac{1}{p_n} = \infty$ and there exists $N \ge 1$ such that
+\[
+  p_n \frac{a_n}{a_{n+1}} - p_{n+1} \le 0 \qquad \text{for all } n \ge N.
+\]
+Multiplying both sides by $a_{n+1} > 0$ yields
+\[
+  p_n a_n \le p_{n+1} a_{n+1} \qquad \text{for all } n \ge N.
+\]
+Thus the sequence $\{p_n a_n\}_{n \ge N}$ is nondecreasing, so for every $n \ge N$,
+\[
+  p_n a_n \ge p_N a_N \implies a_n \ge \frac{p_N a_N}{p_n}.
+\]
+Since $p_N a_N > 0$ and $\sum_{n=N}^{\infty} \frac{1}{p_n}$ diverges, the comparison test implies that $\sum_{n=1}^{\infty} a_n$ diverges.
+
+If $\limsup_{n \to \infty} K_n < 0$ (in particular, if $\lim_{n \to \infty} K_n = K < 0$), then there exists an index $N$ such that $K_n \le 0$ for all $n \ge N$, so $\sum_{n=1}^{\infty} a_n$ diverges whenever $\sum_{n=1}^{\infty} \frac{1}{p_n} = \infty$.
+\end{proof}
+
+\begin{corollary}[Recovering the Ratio Test and Raabe's Test]\label{sct:cor:kummer-special-cases}
+Both the Ratio Test (\cref{sct:thm:ratio-test}) and Raabe's Test (\cref{sct:thm:raabe-test}) follow directly from Kummer's Test (\cref{sct:thm:kummer-test}) by choosing the auxiliary sequence $\{p_n\}$ appropriately:
+\begin{enumerate}
+  \item \textbf{Setting $p_n = 1$ yields the Ratio Test.}
+  Here $p_n = 1 > 0$ and $\sum_{n=1}^{\infty} \frac{1}{p_n} = \sum_{n=1}^{\infty} 1 = \infty$, so both parts of \cref{sct:thm:kummer-test} apply. For a series of positive terms $a_n > 0$ (or replacing $a_n$ by $|a_n|$ to test for absolute convergence), Kummer's expression simplifies to
+  \[
+    K_n = 1 \cdot \frac{a_n}{a_{n+1}} - 1 = \frac{a_n}{a_{n+1}} - 1.
+  \]
+  If $L = \lim_{n \to \infty} \frac{a_{n+1}}{a_n}$ exists in $[0, \infty]$, then
+  \[
+    \lim_{n \to \infty} K_n = \lim_{n \to \infty} \left(\frac{a_n}{a_{n+1}} - 1\right) = \frac{1}{L} - 1
+  \]
+  (with the conventions $1/0 = \infty$ and $1/\infty = 0$). Therefore:
+  \begin{itemize}
+    \item if $L < 1$, then $\lim_{n \to \infty} K_n = \frac{1}{L} - 1 > 0$, so $\sum_{n=1}^{\infty} a_n$ converges (absolutely for general terms when applied to $|a_n|$);
+    \item if $L > 1$, then $\lim_{n \to \infty} K_n = \frac{1}{L} - 1 < 0$, so $\sum_{n=1}^{\infty} a_n$ diverges (and for general terms, $|a_{n+1}| > |a_n|$ eventually, so $a_n \not\to 0$ and $\sum_{n=1}^{\infty} a_n$ diverges).
+  \end{itemize}
+
+  \item \textbf{Setting $p_n = n$ yields Raabe's Test.}
+  Here $p_n = n > 0$ and $\sum_{n=1}^{\infty} \frac{1}{p_n} = \sum_{n=1}^{\infty} \frac{1}{n} = \infty$ by the divergence of the harmonic series (\cref{sct:thm:harmonic-divergence}), so both parts of \cref{sct:thm:kummer-test} again apply. Kummer's expression simplifies to
+  \[
+    K_n = n \frac{a_n}{a_{n+1}} - (n + 1) = n\left(\frac{a_n}{a_{n+1}} - 1\right) - 1.
+  \]
+  If $L = \lim_{n \to \infty} n\left(\frac{a_n}{a_{n+1}} - 1\right)$ exists in $[-\infty, \infty]$, then
+  \[
+    \lim_{n \to \infty} K_n = L - 1.
+  \]
+  Therefore:
+  \begin{itemize}
+    \item if $L > 1$, then $\lim_{n \to \infty} K_n = L - 1 > 0$, so $\sum_{n=1}^{\infty} a_n$ converges;
+    \item if $L < 1$, then $\lim_{n \to \infty} K_n = L - 1 < 0$, so $\sum_{n=1}^{\infty} a_n$ diverges.
+  \end{itemize}
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}\label{sct:rem:kummer-bertrand}
+Continuing this hierarchy with slower-growing divergent reciprocals produces successively sharper tests: for instance, setting $p_n = n \ln n$ (whose reciprocal series $\sum_{n=2}^{\infty} \frac{1}{n \ln n}$ diverges by \cref{sct:ex:bertrand-series}) yields Bertrand's Test.
+\end{remark}
 
 % ====================================================================
 \section{The Generalized Binomial Series}\label{sct:sec:binomial-series}
