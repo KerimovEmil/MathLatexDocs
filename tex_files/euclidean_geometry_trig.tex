@@ -154,14 +154,14 @@ In a circle, an inscribed angle $\varphi$ subtending a given arc is half the cen
       \coordinate (O) at (0,0);
       \coordinate (V) at ({-\R*cos(35)},{-\R*sin(35)});
       \coordinate (D) at ({\R*cos(35)},{\R*sin(35)});
-      \coordinate (P) at ({\R*cos(85)},{\R*sin(85)});
-      \coordinate (Q) at ({\R*cos(-5)},{\R*sin(-5)});
+      \coordinate (P) at ({\R*cos(90)},{\R*sin(90)});
+      \coordinate (Q) at ({\R*cos(-18)},{\R*sin(-18)});
 
       \draw[thick] (O) circle (\R);
       \draw[thick] (V) -- (P);
       \draw[thick] (V) -- (Q);
-      \draw[thick, blue!70!black] (O) -- (P) node[midway, left] {$r$};
-      \draw[thick, blue!70!black] (O) -- (Q) node[midway, below] {$r$};
+      \draw[thick, blue!70!black] (O) -- (P) node[pos=0.42, left] {$r$};
+      \draw[thick, blue!70!black] (O) -- (Q) node[pos=0.45, below] {$r$};
       \draw[dashed, gray] (V) -- (D);
       \draw[thick, blue!70!black] (V) -- (O) node[midway, above left] {$r$};
 
@@ -172,11 +172,11 @@ In a circle, an inscribed angle $\varphi$ subtending a given arc is half the cen
 
       % Angle labels
       \node[font=\footnotesize] at (-0.82,-0.32) {$\varphi_1$};
-      \node[font=\footnotesize] at (-0.68,-0.78) {$\varphi_2$};
-      \node[font=\footnotesize] at (0.36,0.52) {$\theta_1$};
-      \node[font=\footnotesize] at (0.58,0.12) {$\theta_2$};
-      \node[font=\footnotesize] at (0.04,1.22) {$\varphi_1$};
-      \node[font=\footnotesize] at (1.12,-0.30) {$\varphi_2$};
+      \node[font=\footnotesize] at (-0.52,-0.62) {$\varphi_2$};
+      \node[font=\footnotesize] at (0.34,0.52) {$\theta_1$};
+      \node[font=\footnotesize] at (0.58,0.06) {$\theta_2$};
+      \node[font=\footnotesize] at (-0.15,1.02) {$\varphi_1$};
+      \node[font=\footnotesize] at (1.06,-0.48) {$\varphi_2$};
 
       \node[below] at (0,-1.85) {Case 1: Center inside $\varphi$};
     \end{scope}
@@ -187,8 +187,8 @@ In a circle, an inscribed angle $\varphi$ subtending a given arc is half the cen
       \coordinate (O) at (0,0);
       \coordinate (V) at ({-\R*cos(45)},{-\R*sin(45)});
       \coordinate (D) at ({\R*cos(45)},{\R*sin(45)});
-      \coordinate (P) at ({\R*cos(105)},{\R*sin(105)});
-      \coordinate (Q) at ({\R*cos(65)},{\R*sin(65)});
+      \coordinate (P) at ({\R*cos(120)},{\R*sin(120)});
+      \coordinate (Q) at ({\R*cos(68)},{\R*sin(68)});
 
       \draw[thick] (O) circle (\R);
       \draw[thick] (V) -- (P);
@@ -203,10 +203,10 @@ In a circle, an inscribed angle $\varphi$ subtending a given arc is half the cen
       \fill (Q) circle (1.3pt);
 
       % Angle labels
-      \node[font=\footnotesize] at (-0.98,-0.45) {$\varphi_1$};
-      \node[font=\footnotesize] at (-0.42,-0.65) {$\varphi_2$};
-      \node[font=\footnotesize] at (0.08,0.72) {$\theta_1$};
-      \node[font=\footnotesize] at (0.50,0.68) {$\theta_2$};
+      \node[font=\footnotesize] at (-0.78,-0.25) {$\varphi_1$};
+      \node[font=\footnotesize] at (-0.34,-0.60) {$\varphi_2$};
+      \node[font=\footnotesize] at (-0.12,0.88) {$\theta_1$};
+      \node[font=\footnotesize] at (0.52,0.72) {$\theta_2$};
 
       \node[below] at (0,-1.85) {Case 2: Center outside $\varphi_1$};
     \end{scope}
@@ -341,7 +341,7 @@ Given a positive length $a > 0$, construct a diameter of total length $a + 1$ by
     % Perpendicular x and chords l, h
     \draw[thick, blue!70!black] (J) -- (P) node[midway, left] {$x$};
     \draw[thick] (A) -- (P) node[midway, above left] {$\ell$};
-    \draw[thick] (B) -- (P) node[midway, above right] {$h$};
+    \draw[thick] (B) -- (P) node[midway, below left] {$h$};
 
     % Right-angle marker at J
     \draw (\aLen,0.22) -- ({\aLen-0.22},0.22) -- ({\aLen-0.22},0);

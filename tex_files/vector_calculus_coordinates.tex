@@ -61,14 +61,15 @@ where $\phi = \arctan(y/x)$ is understood with the appropriate quadrant adjustme
     \node[red!75!black] at (-0.05,-0.92) {$\phi$};
 
     % Point P and local basis vectors at P
-    \fill (P) circle (1.8pt) node[above right] {$P(r,\phi,z)$};
+    \fill (P) circle (1.8pt);
+    \node[right] at (1.48,1.88) {$P(r,\phi,z)$};
     \draw[->, thick, blue!75!black] (P) -- ++(0.95,-0.45) node[right] {$\hat{r}$};
-    \draw[->, thick, green!55!black] (P) -- ++(0.65,0.45) node[right] {$\hat{\phi}$};
+    \draw[->, thick, green!55!black] (P) -- ++(0.60,0.60) node[above right] {$\hat{\phi}$};
     \draw[->, thick, purple!75!black] (P) -- ++(0,0.85) node[above] {$\hat{z}$};
   \end{scope}
 
   % --- Right panel: xy-plane projection showing unit vectors ---
-  \begin{scope}[shift={(5.4,0.5)}]
+  \begin{scope}[shift={(5.6,0.5)}]
     % Axes
     \draw[->, thick] (-0.5,0) -- (2.6,0) node[right] {$x$};
     \draw[->, thick] (0,-0.5) -- (0,2.4) node[above] {$y$};
@@ -76,12 +77,12 @@ where $\phi = \arctan(y/x)$ is understood with the appropriate quadrant adjustme
     % Point Q in xy-plane (angle ~35 deg)
     \coordinate (O2) at (0,0);
     \coordinate (Q2) at (1.55,1.08);
-    \draw[->, thick, blue!75!black] (O2) -- (Q2) node[midway, below right] {$\vec{r}$};
+    \draw[->, thick, blue!75!black] (O2) -- (Q2) node[midway, above left] {$\vec{r}$};
     \fill (Q2) circle (1.8pt);
 
     % Angle phi
     \draw[->, thick, red!75!black] (0.75,0) arc[start angle=0, end angle=35, radius=0.75];
-    \node[red!75!black] at (1.0,0.3) {$\phi$};
+    \node[red!75!black] at (1.02,0.28) {$\phi$};
 
     % Unit vectors r-hat and phi-hat at Q2
     \draw[->, thick, blue!75!black] (Q2) -- ++(0.82,0.57) node[above right] {$\hat{r}$};

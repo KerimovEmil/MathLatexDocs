@@ -657,11 +657,12 @@ Consequently, all non-trivial zeros lie strictly in the interior $0 < \operatorn
     \draw[thick, gray] (2.5, -4.5) -- (2.5, 4.5) node[below right, font=\footnotesize] {$\operatorname{Re}(s) = 1$};
     
     % Critical line
-    \draw[thick, blue!80!black, dashed] (1.25, -4.5) -- (1.25, 4.5) node[above, font=\footnotesize] {Critical Line $\operatorname{Re}(s) = \frac{1}{2}$};
+    \draw[thick, blue!80!black, dashed] (1.25, -4.5) -- (1.25, 4.5);
+    \node[above, align=center, blue!80!black, font=\footnotesize] at (1.25, 4.52) {Critical Line\\$\operatorname{Re}(s) = \frac{1}{2}$};
     
     % Axes
     \draw[->, thick] (-5.5, 0) -- (5.5, 0) node[right] {$\operatorname{Re}(s)$};
-    \draw[->, thick] (0, -4.5) -- (0, 4.8) node[above] {$\operatorname{Im}(s)$};
+    \draw[->, thick] (0, -4.5) -- (0, 4.9) node[above left, xshift=4pt] {$\operatorname{Im}(s)$};
     
     % Simple pole at s = 1
     \draw[red, very thick] (2.4, -0.1) -- (2.6, 0.1);
@@ -677,25 +678,24 @@ Consequently, all non-trivial zeros lie strictly in the interior $0 < \operatorn
     \node[below, font=\footnotesize] at (-5.0, 0) {$-6$};
     \node[above, red!80!black, font=\footnotesize] at (-3.2, 0.2) {Trivial Zeros $\zeta(-2m) = 0$};
     
-    % Non-trivial zeros on the critical line
-    \fill[blue!90!black] (1.25, 1.4) circle (2.2pt);
-    \fill[blue!90!black] (1.25, -1.4) circle (2.2pt);
-    \fill[blue!90!black] (1.25, 2.1) circle (2.2pt);
-    \fill[blue!90!black] (1.25, -2.1) circle (2.2pt);
-    \fill[blue!90!black] (1.25, 2.6) circle (2.2pt);
-    \fill[blue!90!black] (1.25, -2.6) circle (2.2pt);
-    
-    \node[right, blue!90!black, font=\footnotesize] at (1.35, 1.4) {$\rho_1 \approx \frac{1}{2} + 14.13 i$};
-    \node[right, blue!90!black, font=\footnotesize] at (1.35, -1.4) {$\bar{\rho}_1 \approx \frac{1}{2} - 14.13 i$};
-    \node[right, blue!90!black, font=\footnotesize] at (1.35, 2.1) {$\rho_2 \approx \frac{1}{2} + 21.02 i$};
-    \node[right, blue!90!black, font=\footnotesize] at (1.35, -2.1) {$\bar{\rho}_2 \approx \frac{1}{2} - 21.02 i$};
-    \node[right, blue!90!black, font=\footnotesize] at (1.35, 2.6) {$\rho_3 \approx \frac{1}{2} + 25.01 i$};
-    \node[right, blue!90!black, font=\footnotesize] at (1.35, -2.6) {$\bar{\rho}_3 \approx \frac{1}{2} - 25.01 i$};
+    % Non-trivial zeros on the critical line (labels placed outside Re(s)=1 with guide lines)
+    \foreach \y/\lbl in {
+      1.4/{$\rho_1 \approx \frac{1}{2} + 14.13 i$},
+      2.1/{$\rho_2 \approx \frac{1}{2} + 21.02 i$},
+      2.8/{$\rho_3 \approx \frac{1}{2} + 25.01 i$},
+      -1.4/{$\bar{\rho}_1 \approx \frac{1}{2} - 14.13 i$},
+      -2.1/{$\bar{\rho}_2 \approx \frac{1}{2} - 21.02 i$},
+      -2.8/{$\bar{\rho}_3 \approx \frac{1}{2} - 25.01 i$}
+    }{
+      \fill[blue!90!black] (1.25, \y) circle (2.2pt);
+      \draw[thin, blue!45, densely dotted] (1.35, \y) -- (2.68, \y);
+      \node[right, blue!90!black, font=\footnotesize] at (2.68, \y) {\lbl};
+    }
     
     % Annotations
-    \node[align=center, font=\footnotesize, fill=white, inner sep=2pt] at (5.5, 2.6) {$\operatorname{Re}(s) > 1$\\\textbf{No zeros}\\\scriptsize(Euler Product)};
+    \node[align=center, font=\footnotesize, fill=white, inner sep=2pt] at (5.2, 4.0) {$\operatorname{Re}(s) > 1$\\\textbf{No zeros}\\\scriptsize(Euler Product)};
     \node[align=center, font=\footnotesize, fill=white, inner sep=2pt] at (-3.7, 2.6) {$\operatorname{Re}(s) < 0$\\\textbf{Only trivial zeros}\\\scriptsize(Functional eq.)};
-    \node[blue!70!black, font=\bfseries\footnotesize] at (1.25, -4.1) {Critical Strip};
+    \node[blue!70!black, font=\bfseries\footnotesize, fill=blue!10, inner sep=2pt] at (1.25, -4.1) {Critical Strip};
 \end{tikzpicture}
 \caption{The complex $s$-plane: trivial zeros on the negative real axis, the pole at $s=1$, the critical strip $0 < \operatorname{Re}(s) < 1$, and non-trivial zeros lying symmetrically on the critical line $\operatorname{Re}(s) = \frac{1}{2}$.}
 \label{zf:fig:critical-strip}
