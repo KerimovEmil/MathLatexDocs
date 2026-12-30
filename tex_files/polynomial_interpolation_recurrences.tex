@@ -135,7 +135,7 @@ Unique solution & $x \equiv \sum y_m e_m \pmod M$ & $P_n(x) = \sum y_m l_m(x) \p
 \section{Algebraic and Binomial Identities from Lagrange Interpolation} \label{pir:sec:identities}
 % ============================================================================
 
-Applying \cref{pir:thm:lagrange-interpolation} to simple polynomials such as $P_n(x) = x^n$ and $P_n(x) \equiv 1$ produces striking symmetric algebraic and binomial identities.
+Applying \cref{pir:thm:lagrange-interpolation} to simple polynomials such as $P_n(x) = x^n$ and $P_n(x) \equiv 1$---and varying the choice of nodes and extracted coefficients---produces striking symmetric polynomial, Stirling, harmonic, inverse binomial, and trigonometric identities.
 
 \subsection{Symmetric Rational Identities from \texorpdfstring{$P_n(x) = x^n$}{Pn(x) = x\^{}n}} \label{pir:subsec:power-identities}
 
@@ -259,6 +259,200 @@ Setting $x = 0$ and cancelling the minus sign in each factor $\frac{-\lambda_j}{
     \end{align*}
 \end{enumerate}
 \end{example}
+
+\subsection{Complete Homogeneous Symmetric Polynomials and Stirling Numbers} \label{pir:subsec:power-spectrum}
+
+For any $n + 1$ pairwise distinct nodes $a_0, a_1, \dots, a_n$, define the \emph{nodal polynomial}
+\[
+M(x) = \prod_{k=0}^{n} (x - a_k),
+\]
+whose derivative at each node is $M'(a_j) = \prod_{k \neq j} (a_j - a_k)$. The Lagrange basis polynomials take the compact form $l_j(x) = \frac{M(x)}{M'(a_j)(x - a_j)}$. Applying \cref{pir:thm:lagrange-interpolation} to $P(x) \equiv 1$ and dividing both sides by $M(x)$ immediately yields the partial fraction decomposition
+\begin{equation} \label{pir:eq:partial-fraction}
+\frac{1}{M(x)} = \sum_{j=0}^{n} \frac{1}{M'(a_j)(x - a_j)}.
+\end{equation}
+Expanding \eqref{pir:eq:partial-fraction} at infinity extends \cref{pir:prop:vanishing-sum} from the single exponent $m = n - 1$ to every non-negative integer $m$.
+
+\begin{proposition}[Full Power Spectrum and Complete Homogeneous Symmetric Polynomials] \label{pir:prop:power-spectrum}
+For any integer $n \ge 1$, any pairwise distinct complex numbers $a_0, a_1, \dots, a_n$, and any integer $m \ge 0$,
+\begin{equation} \label{pir:eq:power-spectrum}
+\sum_{j=0}^{n} \frac{a_j^m}{\prod_{\substack{k=0 \\ k \neq j}}^{n} (a_j - a_k)} = \begin{cases}
+0 & \text{if } 0 \le m < n, \\
+1 & \text{if } m = n, \\
+h_{m-n}(a_0, \dots, a_n) & \text{if } m > n,
+\end{cases}
+\end{equation}
+where $h_0 = 1$ and $h_d(a_0, \dots, a_n) = \sum_{0 \le i_1 \le \dots \le i_d \le n} a_{i_1} \cdots a_{i_d}$ is the $d$-th \emph{complete homogeneous symmetric polynomial} (with $0^0 = 1$ when $m = 0$).
+\end{proposition}
+
+\begin{proof}
+For $|x| > \max_{0 \le k \le n} |a_k|$, expanding each term $\frac{1}{x - a_j} = \sum_{m=0}^{\infty} \frac{a_j^m}{x^{m+1}}$ on the right-hand side of \eqref{pir:eq:partial-fraction} gives
+\[
+\frac{1}{M(x)} = \sum_{m=0}^{\infty} \left(\sum_{j=0}^{n} \frac{a_j^m}{M'(a_j)}\right) \frac{1}{x^{m+1}}.
+\]
+On the other hand, factoring $x^{n+1}$ out of $M(x)$ yields
+\[
+\frac{1}{M(x)} = \frac{1}{x^{n+1}} \prod_{k=0}^{n} \frac{1}{1 - a_k / x}
+= \frac{1}{x^{n+1}} \prod_{k=0}^{n} \left(\sum_{r=0}^{\infty} \frac{a_k^r}{x^r}\right)
+= \sum_{d=0}^{\infty} \frac{h_d(a_0, \dots, a_n)}{x^{n+1+d}}.
+\]
+Equating coefficients of $x^{-(m+1)}$ on both sides establishes \eqref{pir:eq:power-spectrum}. Note that for $0 \le m \le n$, the same result also follows purely algebraically (over any field) by comparing the leading coefficient $[x^n]$ on both sides of $x^m = \sum_{j=0}^{n} a_j^m l_j(x)$.
+\end{proof}
+
+\begin{corollary}[Finite Differences and Stirling Numbers of the Second Kind] \label{pir:cor:stirling}
+For all integers $n \ge 1$ and $m \ge 0$,
+\begin{equation} \label{pir:eq:stirling-formula}
+\sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} k^m = \begin{cases}
+0 & \text{if } 0 \le m < n, \\
+n! & \text{if } m = n, \\
+n!\, S(m, n) & \text{if } m > n,
+\end{cases}
+\end{equation}
+where $S(m, n)$ denotes the Stirling number of the second kind (the number of partitions of an $m$-element set into $n$ non-empty blocks), with $0^0 = 1$.
+\end{corollary}
+
+\begin{proof}
+Set $a_k = k$ for $k = 0, 1, \dots, n$ in \eqref{pir:eq:power-spectrum}. As in the proof of \cref{pir:cor:binomial-identities}, $M'(k) = (-1)^{n-k} k!(n-k)! = (-1)^{n-k} n! / \binom{n}{k}$, so multiplying \eqref{pir:eq:power-spectrum} by $n!$ gives
+\[
+\sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} k^m = \begin{cases}
+0 & \text{if } 0 \le m < n, \\
+n! & \text{if } m = n, \\
+n!\, h_{m-n}(0, 1, \dots, n) & \text{if } m > n.
+\end{cases}
+\]
+Clearly $h_{m-n}(0, 1, \dots, n) = h_{m-n}(1, \dots, n)$. To identify this with $S(m, n)$, recall the combinatorial recurrence $S(m, n) = n S(m-1, n) + S(m-1, n-1)$ for $m > n \ge 1$, with $S(n, n) = 1$ and $S(m, 0) = 0$ for $m \ge 1$. Defining $F_n(t) = \sum_{m=n}^{\infty} S(m, n) t^{m-n}$, the recurrence translates to $(1 - nt) F_n(t) = F_{n-1}(t)$ with $F_1(t) = (1 - t)^{-1}$, so by induction
+\[
+\sum_{m=n}^{\infty} S(m, n) t^{m-n} = \prod_{k=1}^{n} \frac{1}{1 - kt} = \sum_{d=0}^{\infty} h_d(1, \dots, n) t^d.
+\]
+Comparing the coefficient of $t^{m-n}$ yields $h_{m-n}(1, \dots, n) = S(m, n)$, completing the proof.
+\end{proof}
+
+\begin{remark}[Finite Fields $\F_p$: Modular Power Sums and Wilson's Theorem] \label{pir:rem:finite-field}
+Since \cref{pir:thm:lagrange-interpolation} holds over any field (cf.~\cref{pir:rem:crt-connection}), we may take $F = \F_p$ ($p$ prime) with the $p$ distinct nodes $a \in \F_p$. By Fermat's Little Theorem, $M(x) = \prod_{a \in \F_p}(x - a) = x^p - x$ in $\F_p[x]$, so its formal derivative is $M'(x) = p x^{p-1} - 1 = -1$ identically in $\F_p[x]$.
+\begin{enumerate}[label=(\alph*)]
+    \item Evaluating $M'(0) = \prod_{b=1}^{p-1} (-b) = (-1)^{p-1}(p-1)! = -1$ in $\F_p$ gives \emph{Wilson's Theorem}: $(p - 1)! \equiv -1 \pmod{p}$ (for odd $p$, $(-1)^{p-1} = 1$; for $p = 2$, $1! \equiv -1 \pmod{2}$).
+    \item Comparing the leading coefficient $[x^{p-1}]$ in $x^m = \sum_{a \in \F_p} a^m l_a(x)$ for $0 \le m \le p - 1$ gives $\sum_{a \in \F_p} a^m / (-1) = \delta_{m, p-1}$, hence the classic modular power sum
+    \[
+    \sum_{a=0}^{p-1} a^m \equiv \begin{cases}
+    0 \pmod{p} & \text{if } 0 \le m \le p - 2, \\
+    -1 \pmod{p} & \text{if } m = p - 1
+    \end{cases}
+    \]
+    (with $0^0 = 1$).
+\end{enumerate}
+\end{remark}
+
+\subsection{Harmonic Number and Inverse Binomial Identities} \label{pir:subsec:harmonic-inverse-binom}
+
+Specializing the partition of unity $1 = \sum_{k=0}^{n} l_k(x)$ to the integer nodes $a_k = k$ ($k = 0, 1, \dots, n$) yields two classical families of combinatorial identities: one by expanding around $x = 0$, and another by evaluating at $x = -t$.
+
+\begin{proposition}[Alternating Binomial Sums for Harmonic Numbers] \label{pir:prop:harmonic-identities}
+For every integer $n \ge 1$, let $H_n = \sum_{k=1}^{n} \frac{1}{k}$ and $H_n^{(2)} = \sum_{k=1}^{n} \frac{1}{k^2}$ denote the first- and second-order harmonic numbers. Then
+\begin{equation} \label{pir:eq:harmonic-first}
+H_n = \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}\binom{n}{k}
+\end{equation}
+and
+\begin{equation} \label{pir:eq:harmonic-second}
+H_n^2 + H_n^{(2)} = 2 \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^2}\binom{n}{k}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Applying \cref{pir:thm:lagrange-interpolation} to $P(x) \equiv 1$ on the $n + 1$ nodes $0, 1, \dots, n$ gives $1 = l_0(x) + \sum_{k=1}^{n} l_k(x)$. For $k = 0$,
+\[
+l_0(x) = \prod_{j=1}^{n} \frac{x - j}{-j} = \prod_{j=1}^{n} \left(1 - \frac{x}{j}\right)
+= 1 - H_n x + \left(\sum_{1 \le i < j \le n} \frac{1}{ij}\right) x^2 + O(x^3).
+\]
+Since $2 \sum_{1 \le i < j \le n} \frac{1}{ij} = \bigl(\sum_{j=1}^{n} \frac{1}{j}\bigr)^2 - \sum_{j=1}^{n} \frac{1}{j^2} = H_n^2 - H_n^{(2)}$, the coefficient of $x^2$ in $l_0(x)$ is $\frac{1}{2}\bigl(H_n^2 - H_n^{(2)}\bigr)$.
+
+For each $k \in \{1, \dots, n\}$, factoring $-j$ out of each factor $(x - j)$ with $j \neq 0, k$ gives
+\begin{align*}
+l_k(x) &= \frac{x \prod_{\substack{j=1 \\ j \neq k}}^{n} (x - j)}{(-1)^{n-k} k!(n-k)!} \\
+       &= \frac{(-1)^{n-1} n! / k}{(-1)^{n-k} k!(n-k)!}\, x \prod_{\substack{j=1 \\ j \neq k}}^{n} \left(1 - \frac{x}{j}\right)
+        = \frac{(-1)^{k-1}}{k}\binom{n}{k}\, x \prod_{\substack{j=1 \\ j \neq k}}^{n} \left(1 - \frac{x}{j}\right).
+\end{align*}
+Expanding the remaining product to first order in $x$ yields
+\[
+l_k(x) = \frac{(-1)^{k-1}}{k}\binom{n}{k}\left[x - \left(H_n - \frac{1}{k}\right) x^2 + O(x^3)\right].
+\]
+Comparing the coefficient of $x^1$ on both sides of $1 = l_0(x) + \sum_{k=1}^{n} l_k(x)$ gives
+\[
+0 = -H_n + \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}\binom{n}{k},
+\]
+which proves \eqref{pir:eq:harmonic-first}. Comparing the coefficient of $x^2$ and substituting \eqref{pir:eq:harmonic-first} gives
+\begin{align*}
+0 &= \frac{H_n^2 - H_n^{(2)}}{2} - H_n \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}\binom{n}{k} + \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^2}\binom{n}{k} \\
+  &= \frac{H_n^2 - H_n^{(2)}}{2} - H_n^2 + \sum_{k=1}^{n} \frac{(-1)^{k-1}}{k^2}\binom{n}{k},
+\end{align*}
+which rearranges directly to \eqref{pir:eq:harmonic-second}.
+\end{proof}
+
+\begin{proposition}[Inverse Binomial Partial Fraction Identity] \label{pir:prop:inverse-binom}
+For every integer $n \ge 0$ and any $t \in \C \setminus \{0, -1, \dots, -n\}$,
+\begin{equation} \label{pir:eq:inverse-binom}
+\sum_{k=0}^{n} \frac{(-1)^k \binom{n}{k}}{t + k} = \frac{n!}{t(t+1)\cdots(t+n)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $a_k = k$ ($k = 0, 1, \dots, n$) in \eqref{pir:eq:partial-fraction}, where $M(x) = \prod_{k=0}^{n}(x - k)$ and $M'(k) = (-1)^{n-k} n! / \binom{n}{k}$. Evaluating at $x = -t$ gives
+\begin{align*}
+\frac{1}{(-1)^{n+1} t(t+1)\cdots(t+n)}
+&= \sum_{k=0}^{n} \frac{\binom{n}{k}}{(-1)^{n-k} n!\, (-t - k)} \\
+&= \frac{1}{(-1)^{n+1} n!} \sum_{k=0}^{n} \frac{(-1)^k \binom{n}{k}}{t + k}.
+\end{align*}
+Multiplying both sides by $(-1)^{n+1} n!$ yields \eqref{pir:eq:inverse-binom}.
+\end{proof}
+
+\begin{example}[Special Evaluations at $t = 1$ and $t = 1/2$] \label{pir:ex:inverse-binom}
+\begin{enumerate}[label=(\alph*)]
+    \item Setting $t = 1$ in \eqref{pir:eq:inverse-binom} gives
+    \[
+    \sum_{k=0}^{n} \frac{(-1)^k}{k + 1}\binom{n}{k} = \frac{n!}{(n+1)!} = \frac{1}{n + 1}.
+    \]
+    \item Setting $t = \frac{1}{2}$ in \eqref{pir:eq:inverse-binom} and dividing both sides by $2$ gives
+    \[
+    \sum_{k=0}^{n} \frac{(-1)^k}{2k + 1}\binom{n}{k}
+    = \frac{1}{2} \cdot \frac{n!}{\frac{1}{2} \cdot \frac{3}{2} \cdots \frac{2n+1}{2}}
+    = \frac{2^n n!}{1 \cdot 3 \cdot 5 \cdots (2n+1)}
+    = \frac{4^n (n!)^2}{(2n+1)!}.
+    \]
+\end{enumerate}
+\end{example}
+
+\subsection{Cotangent Multiplication Identity via Roots of Unity} \label{pir:subsec:cotangent}
+
+Placing the interpolation nodes on the unit circle bridges polynomial interpolation to trigonometry.
+
+\begin{proposition}[Cotangent Multiplication Formula] \label{pir:prop:cotangent-mult}
+For every integer $N \ge 1$ and every real $\alpha$ with $N\alpha \notin \pi\Z$,
+\begin{equation} \label{pir:eq:cotangent-mult}
+N\cot(N\alpha) = \sum_{k=0}^{N-1} \cot\!\left(\alpha + \frac{k\pi}{N}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\omega = e^{2\pi i / N}$ and choose the $N$ distinct nodes $a_k = \omega^k$ ($k = 0, 1, \dots, N-1$). Then $M(x) = \prod_{k=0}^{N-1}(x - \omega^k) = x^N - 1$, so $M'(\omega^k) = N \omega^{k(N-1)} = N \omega^{-k}$. Substituting into \eqref{pir:eq:partial-fraction} and multiplying by $N$ yields
+\[
+\frac{N}{x^N - 1} = \sum_{k=0}^{N-1} \frac{\omega^k}{x - \omega^k} = \sum_{k=0}^{N-1} \frac{1}{x \omega^{-k} - 1}.
+\]
+Observe that for any real $\phi \notin \pi\Z$,
+\[
+\frac{1}{e^{2i\phi} - 1}
+= \frac{e^{-i\phi}}{e^{i\phi} - e^{-i\phi}}
+= \frac{\cos\phi - i\sin\phi}{2i\sin\phi}
+= -\frac{1}{2} - \frac{i}{2}\cot\phi.
+\]
+Evaluating at $x = e^{2i\alpha}$ (so $x^N = e^{2iN\alpha}$ and $x\omega^{-k} = e^{2i(\alpha - k\pi/N)}$) gives
+\[
+N\left(-\frac{1}{2} - \frac{i}{2}\cot(N\alpha)\right)
+= \sum_{k=0}^{N-1} \left(-\frac{1}{2} - \frac{i}{2}\cot\!\left(\alpha - \frac{k\pi}{N}\right)\right).
+\]
+Equating imaginary parts yields $N\cot(N\alpha) = \sum_{k=0}^{N-1} \cot\!\left(\alpha - \frac{k\pi}{N}\right)$. Since $\cot$ has period $\pi$, replacing $k$ by $N - k$ for $1 \le k \le N - 1$ (while keeping $k = 0$ fixed) transforms $\cot(\alpha - k\pi/N) = \cot(\alpha + (N-k)\pi/N)$ and produces \eqref{pir:eq:cotangent-mult}.
+\end{proof}
+
+\begin{remark}[Connection to Partial Fractions of $\cot$ and the Basel Problem] \label{pir:rem:cot-basel}
+Iterating \eqref{pir:eq:cotangent-mult} (for instance with $N = 2$, $\cot\alpha + \cot(\alpha + \pi/2) = 2\cot(2\alpha)$) is the key step in Herglotz's elementary proof of the partial fraction expansion of $\cot x$, which in turn yields \extref{spf:basel}{the Basel problem} $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$.
+\end{remark}
 
 % ============================================================================
 \section{Cauchy's Exponential Functional Equation} \label{pir:sec:cauchy-exp}
